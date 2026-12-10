@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  --color-background: #fff;
+  --color-foreground: #19231f;
+  --color-card: #fff;
+  --color-card-foreground: #19231f;
+  --color-popover: #fff;
+  --color-popover-foreground: #19231f;
+  --color-primary: #245747;
+  --color-primary-foreground: #fff;
+  --color-secondary: #edf3ef;
+  --color-secondary-foreground: #2d5145;
+  --color-muted: #f3f6f4;
+  --color-muted-foreground: #51645d;
+  --color-accent: #eef4f1;
+  --color-accent-foreground: #2c5246;
+  --color-destructive: #b42318;
+  --color-border: #dbe4df;
+  --color-input: #dbe4df;
+  --color-ring: #699889;
+  --color-sidebar: #f5f8f6;
+  --color-sidebar-foreground: #263a32;
+  --color-sidebar-primary: #245747;
+  --color-sidebar-primary-foreground: #fff;
+  --color-sidebar-accent: #e6efea;
+  --color-sidebar-accent-foreground: #244f42;
+  --color-sidebar-border: #dbe4df;
+  --color-sidebar-ring: #699889;
+}
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+.field { @apply flex flex-col gap-2 text-sm font-medium; }
+.field select { @apply h-9 w-full rounded-md border bg-background px-2 text-sm; }
+.surface { @apply space-y-4 rounded-xl border bg-background p-4 sm:p-5; }
+.surface h2 { @apply text-lg font-semibold; }
+.document { @apply space-y-3 break-words text-sm leading-7; }
+.document h1 { @apply text-2xl font-semibold; }
+.document h2 { @apply mt-4 text-xl font-semibold; }
+.document h3 { @apply mt-3 text-lg font-semibold; }
+.document ul { @apply list-disc pl-5; }
+.document ol { @apply list-decimal pl-5; }
+.document a { @apply text-primary underline; }
+.document pre { @apply overflow-auto rounded-md bg-muted p-3; }
+.document table { @apply w-full text-left; }
+.document th, .document td { @apply border px-2 py-1; }

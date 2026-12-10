@@ -1,0 +1,317 @@
+{
+  "sqlite": "3.50.1",
+  "checked": [
+    {
+      "id": "T01",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true
+      }
+    },
+    {
+      "id": "T02",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "group_1_total": true,
+        "group_2_total": true
+      }
+    },
+    {
+      "id": "T03",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "rank_1_sku": true,
+        "rank_1_sales": true,
+        "rank_2_sku": true,
+        "rank_2_sales": true
+      }
+    },
+    {
+      "id": "T04",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true,
+        "delta": true,
+        "growth_percent": true
+      }
+    },
+    {
+      "id": "T05",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true
+      }
+    },
+    {
+      "id": "T06",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true
+      }
+    },
+    {
+      "id": "T07",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "group_1_total": true,
+        "group_2_total": true
+      }
+    },
+    {
+      "id": "T08",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "rank_1_sku": true,
+        "rank_1_sales": true,
+        "rank_2_sku": true,
+        "rank_2_sales": true
+      }
+    },
+    {
+      "id": "T09",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true,
+        "delta": true,
+        "growth_percent": true
+      }
+    },
+    {
+      "id": "T10",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true
+      }
+    },
+    {
+      "id": "T11",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true
+      }
+    },
+    {
+      "id": "T12",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "group_1_total": true,
+        "group_2_total": true
+      }
+    },
+    {
+      "id": "T13",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "rank_1_sku": true,
+        "rank_1_sales": true,
+        "rank_2_sku": true,
+        "rank_2_sales": true
+      }
+    },
+    {
+      "id": "T14",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true,
+        "delta": true,
+        "growth_percent": true
+      }
+    },
+    {
+      "id": "T15",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true
+      }
+    },
+    {
+      "id": "T16",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true
+      }
+    },
+    {
+      "id": "T17",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "group_1_total": true,
+        "group_2_total": true
+      }
+    },
+    {
+      "id": "T18",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "rank_1_sku": true,
+        "rank_1_sales": true,
+        "rank_2_sku": true,
+        "rank_2_sales": true
+      }
+    },
+    {
+      "id": "T19",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true,
+        "delta": true,
+        "growth_percent": true
+      }
+    },
+    {
+      "id": "T20",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true
+      }
+    },
+    {
+      "id": "T21",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true
+      }
+    },
+    {
+      "id": "T22",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "group_1_total": true,
+        "group_2_total": true
+      }
+    },
+    {
+      "id": "T23",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "rank_1_sku": true,
+        "rank_1_sales": true,
+        "rank_2_sku": true,
+        "rank_2_sales": true
+      }
+    },
+    {
+      "id": "T24",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true,
+        "delta": true,
+        "growth_percent": true
+      }
+    },
+    {
+      "id": "T25",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true
+      }
+    },
+    {
+      "id": "T26",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true
+      }
+    },
+    {
+      "id": "T27",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "group_1_total": true,
+        "group_2_total": true
+      }
+    },
+    {
+      "id": "T28",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "rank_1_sku": true,
+        "rank_1_sales": true,
+        "rank_2_sku": true,
+        "rank_2_sales": true
+      }
+    },
+    {
+      "id": "T29",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true,
+        "delta": true,
+        "growth_percent": true
+      }
+    },
+    {
+      "id": "T30",
+      "fields_match": {
+        "rows": true,
+        "sales_total": true,
+        "sales_mean": true,
+        "day_1_sales": true,
+        "day_2_sales": true
+      }
+    }
+  ]
+}

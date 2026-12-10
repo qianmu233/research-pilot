@@ -1,13 +1,77 @@
 """Explicit schemas for user inputs and research output."""
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_serializer,
+    model_validator,
+)
+
+Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+Detail = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+Query = Detail
+
+
+class SubtaskSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    objective: Detail
+    scope: Detail
+    dimensions: list[Label] = Field(min_length=1, max_length=8)
+    constraints: list[Detail] = Field(max_length=4)
+    queries: list[Query] = Field(min_length=1, max_length=2)
+
+
+class TableAnalysis(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    group: Label | None = None
+    date: Label | None = None
+    value: Label | None = None
+    period: Literal["day", "month"] = "month"
+
+
+class ResearchOptions(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    document_ids: list[str] = Field(default_factory=list, max_length=24)
+    model_calls: int | None = Field(default=None, ge=3, le=16)
+    top_k: int | None = Field(default=None, ge=1, le=5)
+    rounds: int | None = Field(default=None, ge=1, le=3)
+    supplements: int | None = Field(default=None, ge=0, le=2)
+    cloud_consent: bool = False
+    fixed_plan: list[SubtaskSpec] | None = Field(default=None, min_length=1, max_length=6)
+    strategy: Literal["legacy", "generic_fixed", "controlled"] | None = None
+    use_erp: bool = False
+    erp_with_documents: bool = False
+    skill: str | None = Field(default=None, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=64)
+    analysis_file: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
+    analysis_plan: TableAnalysis | None = None
+    analysis_model_plan: bool = False
 
 
 class CreateTask(BaseModel):
     question: str = Field(min_length=8, max_length=2000)
     scope: str = Field(default="", max_length=500)
     mode: Literal["single", "multi"] = "single"
+    options: ResearchOptions | None = None
+
+    @model_validator(mode="after")
+    def fixed_plan_requires_multi(self):
+        if self.options and self.options.use_erp and (self.mode != "multi" or self.options.fixed_plan):
+            raise ValueError("ERP tools require multi mode without a supplied plan")
+        if self.mode == "single" and self.options and self.options.fixed_plan is not None:
+            raise ValueError("Fixed plans require multi mode")
+        if self.options and self.options.strategy in {"generic_fixed", "controlled"} and (
+            self.mode != "multi" or self.options.fixed_plan is not None
+        ):
+            raise ValueError("Public planning strategies require multi mode without a supplied plan")
+        return self
+
+
+class FileUpload(BaseModel):
+    name: str = Field(min_length=1, max_length=150)
+    content_base64: str = Field(min_length=1, max_length=8_388_608)
 
 
 class IngestText(BaseModel):
@@ -28,6 +92,14 @@ class Evidence(BaseModel):
     chunk_id: str | None = None
     source_ref: str | None = None
     score: float | None = None
+    provenance: dict | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize_evidence(self, handler):
+        data = handler(self)
+        if self.provenance is None:
+            data.pop("provenance", None)
+        return data
 
 
 class SubtaskView(BaseModel):
@@ -56,6 +128,7 @@ class SubtaskView(BaseModel):
     open_questions: list[str] = Field(default_factory=list)
     source_ids: list[str] = Field(default_factory=list)
     supplement: dict | None = None
+    facts: list[dict] = Field(default_factory=list)
 
 
 class MultiProgress(BaseModel):
@@ -76,7 +149,7 @@ class TaskView(BaseModel):
     id: str
     question: str
     scope: str
-    status: Literal["pending", "running", "completed", "failed", "interrupted", "timed_out"]
+    status: Literal["pending", "running", "completed", "failed", "interrupted", "timed_out", "cancelled"]
     phase: str
     created_at: str
     updated_at: str
@@ -88,7 +161,11 @@ class TaskView(BaseModel):
     evidence_status: Literal["unassessed", "no_evidence", "unverified"] = "unassessed"
     research: dict = Field(default_factory=dict)
     model_calls: int = 0
+    external_calls: list[dict] = Field(default_factory=list)
     model_events: list[dict] = Field(default_factory=list)
+    options: dict | None = None
+    usage: dict = Field(default_factory=dict)
+    budget: dict = Field(default_factory=dict)
     mode: Literal["single", "multi"] = "single"
     progress: MultiProgress | None = None
 

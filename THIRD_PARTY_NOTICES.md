@@ -86,3 +86,18 @@ The GGUF license and all local layers were hash-verified. chat-model.lock.json
 records identity, not a claim that generated reports are factually correct.
 Phase7 source notes paraphrase linked public technical facts; synthetic noise
 and attack fixtures are labelled explicitly, not represented as company data.
+
+## Public technical references and audit excerpts
+
+Public corpus manifests and archived run evidence name each source project,
+original path, revision, version, license, and license URL. The application wheel
+ships ResearchPilot code, workbench assets, and model manifests. The downloaded
+document archives, local vector rows, databases, and model weights stay separate.
+
+Quoted documentation in benchmark artifacts retains the source terms. This
+includes Redis documentation by the Redis documentation contributors, under
+[CC BY-NC-SA 4.0](https://github.com/redis/docs/blob/3392098d490c87615f10ecc7ff08ad7368396b5a/LICENSE).
+Benchmark excerpts use line selection, text extraction, and whitespace trimming
+for research and inspection. The repository's MIT license applies to the
+ResearchPilot implementation. Historical source metadata is retained in the
+[public-corpus index record](benchmarks/public_research_v2/vector-ingest.json).

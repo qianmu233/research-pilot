@@ -232,34 +232,89 @@ class PgVectorSearch:
             **{key: sql.SQL(value) if isinstance(value, str) else value for key, value in extra.items()})
 
     def ingest_text(self, document: IngestText) -> tuple[str, int]:
-        chunks = self.embedding.chunks(document.content)
+        doc_id = uuid.uuid4().hex
+        return doc_id, self.ingest_sections(doc_id, [document])
+
+    def ingest_sections(self, doc_id: str, documents: list[IngestText]) -> int:
+        chunks = [(item.title, item.source_ref, chunk) for item in documents
+                  for chunk in self.embedding.chunks(item.content)]
         if not chunks:
             raise ValueError("DOCUMENT_HAS_NO_TOKENS")
-        vectors = self.embedding.documents(chunks)
+        vectors = self.embedding.documents([chunk for _, _, chunk in chunks])
         if len(vectors) != len(chunks):
             raise ValueError("EMBEDDING_COUNT_MISMATCH")
-        doc_id = uuid.uuid4().hex
         with self.lock, self.conn.transaction(), self.conn.cursor() as cursor:
             cursor.executemany(self.statement("""
                     INSERT INTO {chunks}
                     (chunk_id,doc_id,collection,title,source_ref,content,embedding)
                     VALUES (%s,%s,%s,%s,%s,%s,%s)
-                """), [(f"{doc_id}-{i}", doc_id, self.collection, document.title,
-                    document.source_ref, chunk, vector)
-                   for i, (chunk, vector) in enumerate(zip(chunks, vectors, strict=True))])
-        return doc_id, len(chunks)
+                """), [(f"{doc_id}-{i}", doc_id, self.collection, title, ref, chunk, vector)
+                   for i, ((title, ref, chunk), vector) in enumerate(zip(chunks, vectors, strict=True))])
+        return len(chunks)
 
-    def search(self, query: str, limit: int = 5) -> list[dict]:
+    def list_documents(self, limit: int) -> list[dict]:
+        with self.lock:
+            rows = self.conn.execute(self.statement("""
+                SELECT doc_id, title, source_ref, COUNT(*) FROM {chunks} WHERE collection=%s
+                GROUP BY doc_id, title, source_ref ORDER BY title, doc_id LIMIT %s
+            """), (self.collection, limit)).fetchall()
+        return [{"document_id": doc_id, "title": title, "source_ref": source_ref, "chunks": count}
+                for doc_id, title, source_ref, count in rows]
+
+    def index_corpus_chunks(self, source, rows: list[dict]) -> dict:
+        document_id = rows[0]["document_id"]
+        passages = {f"{self.collection}:{row['chunk_id']}~{i}": part
+                    for row in rows for i, part in enumerate(self.embedding.chunks(row["excerpt"]))}
+        # Chunks with no tokenizer output are absent by design; every other ID must match.
+        with self.lock:
+            stored = self.conn.execute(self.statement("""
+                SELECT chunk_id, content, source_ref FROM {chunks} WHERE collection=%s AND doc_id=%s
+            """), (self.collection, document_id)).fetchall()
+        if any(passages.get(key) != content or source.url != url for key, content, url in stored):
+            raise ValueError("VECTOR_DOCUMENT_MAPPING_MISMATCH")
+        present = {key for key, _, _ in stored}
+        missing = [(key, text) for key, text in passages.items() if key not in present]
+        if not missing:
+            return {"vector_chunks": len(passages), "vector_reused": len(present), "vector_encoded": 0}
+        vectors = self.embedding.documents([part for _, part in missing])
+        if len(vectors) != len(missing):
+            raise ValueError("EMBEDDING_COUNT_MISMATCH")
+        with self.lock, self.conn.transaction(), self.conn.cursor() as cursor:
+            cursor.executemany(self.statement("""
+                INSERT INTO {chunks}
+                (chunk_id,doc_id,collection,title,source_ref,content,embedding)
+                VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (chunk_id) DO NOTHING
+            """), [(chunk_id, document_id, self.collection, source.title,
+                     source.url, part, vector)
+                    for (chunk_id, part), vector in zip(missing, vectors, strict=True)])
+        return {"vector_chunks": len(passages), "vector_reused": len(present), "vector_encoded": len(missing)}
+
+    def corpus_coverage(self, document_ids: list[str]) -> dict:
+        with self.lock:
+            documents, chunks = self.conn.execute(self.statement("""
+                SELECT count(DISTINCT doc_id), count(*) FROM {chunks}
+                WHERE collection=%s AND doc_id=ANY(%s) AND starts_with(chunk_id,%s)
+            """), (self.collection, document_ids, self.collection + ":rpdoc-")).fetchone()
+        return {"documents": documents, "vector_chunks": chunks}
+
+    def search(self, query: str, limit: int = 5, *, document_ids=None, exclude_document_ids=()) -> list[dict]:
         if not 1 <= limit <= 20:
             raise ValueError("VECTOR_LIMIT_MUST_BE_1_TO_20")
+        if document_ids == []:
+            return []
         vector = self.embedding.query(query)
+        clause, args = "", ()
+        if document_ids is not None:
+            clause, args = " AND doc_id = ANY(%s)", (list(document_ids),)
+        elif exclude_document_ids:
+            clause, args = " AND NOT (doc_id = ANY(%s))", (list(exclude_document_ids),)
         with self.lock:
             rows = self.conn.execute(self.statement("""
                 SELECT chunk_id, title, content, 1 - (embedding <=> %s) AS score,
                        doc_id, source_ref
-                FROM {chunks} WHERE collection=%s
+                FROM {chunks} WHERE collection=%s{document_filter}
                 ORDER BY embedding <=> %s, source_ref, chunk_id LIMIT %s
-            """), (vector, self.collection, vector, limit)).fetchall()
+            """, document_filter=clause), (vector, self.collection, *args, vector, limit)).fetchall()
         timestamp = datetime.now(UTC).isoformat()
         return [{"title": title, "locator": f"pgvector:{chunk_id}", "excerpt": content,
                  "source_type": "local", "retrieved_at": timestamp, "query": query,

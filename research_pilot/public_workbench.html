@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResearchPilot 公开资料调研</title>
+<style>
+  :root { color-scheme: light; font-family: "Segoe UI","Microsoft YaHei",sans-serif; color: #183044; background: #f1f5f8; }
+  body { margin: 0; }
+  main { max-width: 1050px; margin: auto; padding: 32px 22px 54px; }
+  h1 { margin: 0; font-size: 31px; }
+  h2 { font-size: 17px; margin: 0 0 14px; }
+  header { border-bottom: 1px solid #c9d6e0; padding-bottom: 18px; margin-bottom: 20px; }
+  header p { color: #475e70; margin: 10px 0 0; }
+  section, form { background: white; border: 1px solid #d5e0e8; border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+  .columns { display: grid; grid-template-columns: .85fr 1.15fr; gap: 14px; align-items: start; }
+  textarea, input { display: block; box-sizing: border-box; width: 100%; margin: 8px 0 12px; padding: 9px; }
+  textarea { resize: vertical; min-height: 90px; }
+  button, select, textarea, input { font: inherit; border: 1px solid #aabdc9; border-radius: 5px; }
+  button, select { padding: 7px 12px; margin: 3px 3px 3px 0; background: white; color: inherit; }
+  button[type=submit] { color: white; background: #075c67; border-color: #075c67; }
+  button:disabled { opacity: .48; }
+  input[type=checkbox] { display: inline; width: auto; margin: 0 6px 0 0; }
+  a { color: #075c67; overflow-wrap: anywhere; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.58; margin-bottom: 0; }
+  ul { padding-inline-start: 20px; }
+  li { margin: 7px 0; overflow-wrap: anywhere; }
+  #summary { color: #475e70; }
+  #error { color: #9d2525; min-height: 1em; margin: 6px 0 0; }
+  #execution-chart { display: block; max-width: 100%; height: auto; }
+  #skill-fields > label { display: block; }
+  #operator-tools { margin: 12px 0; }
+  #table-fields { border: 1px solid #d5e0e8; padding: 12px; margin: 12px 0; }
+  @media (max-width: 740px) { .columns { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header><h1>ResearchPilot 公开资料调研</h1><p id="environment">正在读取服务配置</p></header>
+  <div class="columns">
+    <div>
+      <form id="create">
+        <h2>提交调研</h2>
+        <label for="question">研究问题</label>
+        <textarea id="question" minlength="8" maxlength="2000" required>基于 FastAPI 和 LangGraph 设计可恢复的 AI 调研任务，核对后台执行、线程检查点和副作用重放。</textarea>
+        <label for="scope">研究范围</label>
+        <input id="scope" maxlength="500" value="维度：后台执行、检查点恢复、副作用重放。注明技术版本与证据缺口。">
+        <label for="mode">执行方式</label>
+        <select id="mode"><option value="multi">原动态多 Agent</option><option value="single">单 Agent</option></select>
+        <p id="supplement-option" hidden><label><input type="checkbox" id="supplement-enabled">允许对明确的证据缺口补查一次</label></p>
+        <div id="skill-fields" hidden>
+          <label for="skill">研究技能</label>
+          <select id="skill"><option value="auto">自动匹配</option><option value="default">默认调研</option></select>
+          <p id="skill-description"></p>
+          <div id="paper-fields" hidden>
+            <label for="paper">导入论文</label>
+            <input id="paper" type="file" accept=".pdf,.md,.txt">
+          </div>
+          <p id="erp-fields" hidden><label><input type="checkbox" id="erp-documents">同时调研公开文档</label></p>
+          <fieldset id="table-fields" hidden>
+            <legend>表格分析</legend>
+            <label for="table-file">CSV 或 Excel 文件</label><input id="table-file" type="file" accept=".csv,.xlsx">
+            <label for="table-value">数值列</label><input id="table-value" maxlength="100">
+            <label for="table-group">分类列</label><input id="table-group" maxlength="100">
+            <label for="table-date">日期列</label><input id="table-date" maxlength="100">
+            <label for="table-period">时间粒度</label>
+            <select id="table-period"><option value="month">按月</option><option value="day">按日</option></select>
+          </fieldset>
+        </div>
+        <details id="operator-tools" hidden>
+          <summary>授权业务工具与本地文件分析</summary>
+          <label for="operator-token">本地操作者令牌</label>
+          <input id="operator-token" type="password" autocomplete="off">
+          <div id="erp-tools" hidden>
+            <button id="erp-refresh" type="button">检查 ERP 工具</button>
+            <p id="erp-status" aria-live="polite">等待检查</p>
+            <ul id="erp-catalog"></ul>
+          </div>
+        </details>
+        <button type="submit">开始调研</button>
+        <p id="cloud-option" hidden><label><input type="checkbox" id="cloud-consent">允许将题面和公开证据交给已配置模型</label></p>
+        <p id="error" role="alert"></p>
+      </form>
+      <section>
+        <h2>任务与调用预算</h2>
+        <label for="history">历史任务</label>
+        <select id="history"><option value="">选择任务</option></select>
+        <p id="summary" aria-live="polite">等待提交任务</p>
+        <button id="cancel" type="button" disabled>取消</button>
+        <button id="resume" type="button" disabled>恢复</button>
+        <ul id="workers"></ul>
+        <details id="fact-panel" hidden><summary id="fact-count">结构化事实</summary><ul id="facts"></ul></details>
+        <details id="grounding" hidden><summary>引用与结论支持</summary><ul id="verdicts"></ul></details>
+        <details><summary>执行轨迹与模型事件</summary><pre id="trace"></pre></details>
+      </section>
+    </div>
+    <div>
+      <section><h2>调研报告</h2>
+        <div id="sandbox-output" hidden><h2>计算图表</h2><p id="execution-details"></p>
+          <img id="execution-chart" alt="本次分析生成的统计图">
+        </div>
+        <pre id="report">任务完成后显示</pre>
+      </section>
+      <section><h2>原文证据</h2><ul id="sources"></ul></section>
+      <section id="business-output" hidden><h2>历史业务数据</h2><ul id="business-sources"></ul></section>
+    </div>
+  </div>
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  const post = (path, data) => request(path, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: data ? JSON.stringify(data) : undefined });
+  let current = "";
+  let cloud = false;
+  let skills = [];
+  let services = {};
+  let chartUrl = "";
+  let chartTask = "";
+  let uploadedPaper = {};
+  let uploadedTable = {};
+  const statuses = { pending: "排队", running: "执行中", completed: "已完成",
+    interrupted: "已中断", cancelled: "已取消", failed: "失败", timed_out: "超时", insufficient: "证据不足" };
+  const qualities = { full: "完整", partial: "部分完成", insufficient: "证据不足", invalid: "校验失败" };
+  const verdictLabels = { supported: "获证", related: "相关", unsupported: "未获证", conflict: "冲突", pending: "待核对" };
+  const strategyLabels = { controlled: "受控动态", generic_fixed: "通用固定" };
+  const skillLabels = { "technology-research": "技术选型", "academic-research": "学术文献",
+    "business-analysis": "企业经营分析", "data-analysis": "表格数据分析" };
+  async function authorizedFetch(path, options = {}) {
+    const headers = new Headers(options.headers);
+    const token = el("operator-token").value.trim();
+    if (token) headers.set("Authorization", "Bearer " + token);
+    return fetch(path, {...options, headers, redirect: "error", cache: "no-store"});
+  }
+  async function request(path, options) {
+    const response = await authorizedFetch(path, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "请求参数无效");
+    return data;
+  }
+  function updateSkillControls() {
+    const skill = el("skill").value;
+    el("paper-fields").hidden = skill !== "academic-research";
+    el("erp-fields").hidden = skill !== "business-analysis" || !services.erp_enabled;
+    el("table-fields").hidden = skill !== "data-analysis" || !services.sandbox_enabled;
+    el("skill-description").textContent = skills.find(item => item.name === skill)?.description || "";
+  }
+  function listItem(value) {
+    const item = document.createElement("li");
+    item.textContent = value;
+    return item;
+  }
+  async function upload(input, endpoint, cache) {
+    const file = el(input).files[0];
+    if (!file) return null;
+    if (file === cache.file) return cache.info;
+    if (file.size > 6 * 1024 * 1024) throw new Error("文件大小不能超过 6 MiB");
+    const encoded = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = () => reject(new Error("无法读取文件"));
+      reader.readAsDataURL(file);
+    });
+    const info = await post(endpoint, {name: file.name, content_base64: encoded});
+    if (info.error) throw new Error(info.error);
+    Object.assign(cache, {file, info});
+    return info;
+  }
+  async function chart(task) {
+    const sandbox = task.research?.sandbox;
+    const image = el("execution-chart");
+    if (!sandbox?.files?.includes("chart.png") || chartTask !== task.id) {
+      if (chartUrl) URL.revokeObjectURL(chartUrl);
+      image.removeAttribute("src");
+      el("sandbox-output").hidden = true;
+      chartTask = "";
+      chartUrl = "";
+    }
+    if (!sandbox?.files?.includes("chart.png") || chartTask === task.id) return;
+    chartTask = task.id;
+    try {
+      const response = await authorizedFetch(`/api/tasks/${task.id}/artifacts/chart.png`);
+      if (!response.ok) throw new Error("无法读取计算图表");
+      const blob = await response.blob();
+      if (current !== task.id || chartTask !== task.id) return;
+      chartUrl = URL.createObjectURL(blob);
+      image.src = chartUrl;
+      el("execution-details").textContent = `Docker ${(sandbox.elapsed_ms / 1000).toFixed(2)} s · 容器已回收`;
+      el("sandbox-output").hidden = false;
+    } catch (error) {
+      if (chartTask === task.id) chartTask = "";
+      throw error;
+    }
+  }
+  async function history() {
+    const tasks = await request("/api/tasks");
+    el("history").replaceChildren(new Option("选择任务", ""), ...tasks.map(task =>
+      new Option(`${statuses[task.status] || task.status} · ${task.question.slice(0, 30)}`, task.id)));
+    el("history").value = current;
+  }
+  function render(task) {
+    const usage = task.usage?.input_tokens == null ? "Token 暂无计量" :
+      `输入 ${task.usage.input_tokens}，输出 ${task.usage.output_tokens} Token`;
+    const quality = qualities[task.research?.quality];
+    const model = task.research?.model?.model;
+    const skill = task.research?.skill;
+    const external = task.external_calls || [];
+    el("summary").textContent = [statuses[task.status] || task.status, quality, model,
+      skill?.name ? `${skillLabels[skill.name] || skill.name} v${skill.version}` : "",
+      strategyLabels[task.research?.strategy], task.phase, `模型 ${task.model_calls} 次`,
+      `剩余 ${task.budget.remaining_model_calls} 次`, `工具 ${external.length} 次`, usage].filter(Boolean).join(" · ");
+    el("cancel").disabled = !["running", "pending", "interrupted"].includes(task.status);
+    el("resume").disabled = !["interrupted", "failed", "running"].includes(task.status);
+    el("trace").textContent = [...task.trace, ...task.model_events.map(event =>
+      `#${event.call} ${event.stage} ${event.status} ${event.elapsed_seconds ?? "–"} s`),
+      ...external.map(event => `${event.kind} · ${event.name} · ${event.status} · ${event.started_at}`),
+      ...(task.tool_errors || [])].join("\n");
+    el("workers").replaceChildren(...(task.progress?.subtasks || []).map(worker => {
+      const item = document.createElement("li");
+      const queries = worker.rounds.flatMap(round => round.queries).join(" / ");
+      const elapsed = worker.started_at && worker.completed_at ?
+        ` · ${((Date.parse(worker.completed_at) - Date.parse(worker.started_at)) / 1000).toFixed(1)} s` : "";
+      item.textContent = `${worker.objective} · ${statuses[worker.status] || worker.status} · ${worker.retrieval_rounds} 轮` +
+        elapsed + (worker.supplement ? " · 定向补查" : "") + (queries ? ` · ${queries}` : "");
+      return item;
+    }));
+    const facts = task.research?.facts || [];
+    el("fact-panel").hidden = !facts.length;
+    el("fact-count").textContent = `结构化事实 ${facts.length} 条`;
+    el("facts").replaceChildren(...facts.map(fact => {
+      const item = document.createElement("li");
+      item.textContent = [fact.dimension, fact.entity, `[${fact.source_id}] ${fact.statement}`,
+        fact.version, verdictLabels[fact.support_status] || "待复核"].filter(Boolean).join(" · ");
+      return item;
+    }));
+    const grounding = task.research?.grounding;
+    el("grounding").hidden = !grounding;
+    if (grounding) {
+      const items = [`获证维度 ${grounding.covered_dimensions.length}/${grounding.required_dimensions.length}`,
+        ...(grounding.gaps || []),
+        ...grounding.claims.map(c => `[${c.source_id}] ${verdictLabels[c.verdict] || c.verdict} · ${c.text}`)];
+      el("verdicts").replaceChildren(...items.map(text => {
+        const item = document.createElement("li"); item.textContent = text; return item;
+      }));
+    }
+    el("report").textContent = task.report || (task.error_code ?? "任务完成后显示");
+    const business = task.research?.business_evidence || [];
+    el("business-output").hidden = !business.length;
+    el("business-sources").replaceChildren(...business.map(item =>
+      listItem(`[${item.id}] ${item.tool} · ${item.queried_at || ""} · ${item.request_id || ""} · ${JSON.stringify(item.arguments || {})}`)));
+    el("sources").replaceChildren(...task.sources.map(source => {
+      const item = document.createElement("li");
+      const label = `[${source.source_id}] ${source.title}${source.provenance ? " · " + source.provenance.version : ""}`;
+      if (source.locator.startsWith("https://")) {
+        const link = document.createElement("a");
+        link.href = source.locator; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = label;
+        item.append(link);
+      } else item.textContent = label;
+      return item;
+    }));
+  }
+  async function refresh() {
+    if (!current) return;
+    const selected = current;
+    const task = await request(`/api/tasks/${selected}`);
+    if (current === selected) { render(task); await chart(task); }
+  }
+  async function handle(action) {
+    el("error").textContent = "";
+    try { await action(); }
+    catch (error) { el("error").textContent = error.message; }
+  }
+  el("create").addEventListener("submit", event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector("button[type=submit]");
+    button.disabled = true;
+    handle(async () => {
+      const mode = el("mode").value;
+      const strategy = strategyLabels[mode] ? mode : null;
+      const skill = services.skills_enabled ? el("skill").value : "";
+      const options = strategy || cloud || skill ? { cloud_consent: cloud && el("cloud-consent").checked } : null;
+      if (skill) options.skill = skill;
+      if (skill === "academic-research") {
+        const paper = await upload("paper", "/api/files", uploadedPaper);
+        if (paper) options.document_ids = [paper.document_id];
+      }
+      if (skill === "business-analysis") options.erp_with_documents = el("erp-documents").checked;
+      if (skill === "data-analysis") {
+        const table = await upload("table-file", "/api/sandbox/uploads", uploadedTable);
+        if (!table) throw new Error("请选择 CSV 或 Excel 文件");
+        options.analysis_file = table.file_id;
+        options.analysis_plan = {period: el("table-period").value};
+        for (const field of ["value", "group", "date"]) {
+          const value = el("table-" + field).value.trim();
+          if (value) options.analysis_plan[field] = value;
+        }
+      }
+      if (strategy) {
+        options.strategy = strategy;
+        options.supplements = strategy === "controlled" && el("supplement-enabled").checked ? 1 : 0;
+      }
+      const task = await post("/api/tasks", { question: el("question").value, mode: strategy ? "multi" : mode,
+        scope: el("scope").value, ...(options ? {options} : {}) });
+      current = task.task_id; await history(); await refresh();
+    }).finally(() => { button.disabled = false; });
+  });
+  el("history").addEventListener("change", () => { current = el("history").value; handle(refresh); });
+  el("skill").addEventListener("change", updateSkillControls);
+  el("operator-token").addEventListener("change", () => handle(history));
+  el("erp-refresh").addEventListener("click", () => handle(async () => {
+    el("erp-catalog").replaceChildren();
+    el("erp-status").textContent = "正在连接";
+    try {
+      const data = await request("/api/erp/tools?refresh=true");
+      el("erp-status").textContent = `已连接，协议 ${data.protocol}，${data.tools.length} 个授权工具`;
+      el("erp-catalog").replaceChildren(...data.tools.map(tool => listItem(tool.name)));
+    } catch (error) {
+      el("erp-status").textContent = "连接不可用";
+      throw error;
+    }
+  }));
+  el("mode").addEventListener("change", () => {
+    el("supplement-option").hidden = el("mode").value !== "controlled" || el("supplement-enabled").disabled;
+  });
+  for (const action of ["cancel", "resume"]) el(action).addEventListener("click", () =>
+    handle(async () => { await post(`/api/tasks/${current}/${action}`); await refresh(); }));
+  handle(async () => {
+    const health = await request("/health");
+    services = health;
+    el("operator-tools").hidden = !health.erp_enabled && !health.sandbox_enabled;
+    el("erp-tools").hidden = !health.erp_enabled;
+    if (health.skills_enabled) {
+      skills = (await request("/api/skills")).skills.filter(item => item.enabled &&
+        (item.capability !== "erp" || health.erp_enabled) && (item.capability !== "sandbox" || health.sandbox_enabled));
+      el("skill").append(...skills.map(item => new Option(skillLabels[item.name] || item.name, item.name)));
+      el("skill-fields").hidden = false;
+    }
+    cloud = health.model_backend === "deepseek";
+    el("cloud-option").hidden = !cloud;
+    if (health.controlled_research) {
+      for (const [strategy, label] of Object.entries(strategyLabels)) el("mode").add(new Option(`${label}多 Agent`, strategy));
+      el("supplement-enabled").disabled = !health.max_supplement_rounds;
+      el("mode").value = "controlled";
+      el("mode").dispatchEvent(new Event("change"));
+    }
+    const corpus = health.corpus_enabled ? await request("/api/corpus") : { documents: 0, chunks: 0 };
+    const model = health.model_backend === "mock" ? "Mock 演示" : health.model_name;
+    el("environment").textContent = `${model} · ${health.retrieval_backend} · ${corpus.documents} 篇文档 · ${corpus.chunks} 个切片`;
+    await history();
+  });
+  setInterval(() => { if (current) refresh().catch(error => { el("error").textContent = error.message; }); }, 1250);
+</script>
+</html>

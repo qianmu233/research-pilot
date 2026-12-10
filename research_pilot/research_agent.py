@@ -1,6 +1,7 @@
 """Isolated LangGraph worker with SQLite cursors at node boundaries."""
 from __future__ import annotations
 
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import Context
@@ -56,13 +57,26 @@ class WorkerState(TypedDict):
 
 
 def new_queries(queries: list[str], rounds: list[dict]) -> list[str]:
-    used = {q.casefold() for round_info in rounds for q in round_info["queries"]}
+    def normalized(query):
+        return re.sub(r"[\W_]+", "", query.casefold())
+
+    used = {normalized(q) for round_info in rounds for q in round_info["queries"]}
     fresh = []
     for query in queries:
-        if query.casefold() not in used:
+        key = normalized(query)
+        if key and key not in used:
             fresh.append(query)
-            used.add(query.casefold())
+            used.add(key)
     return fresh
+
+
+def anchored_queries(queries: list[str], seeds: list[str], dimensions: list[str]) -> list[str]:
+    from .retrieval import terms
+
+    anchor = seeds[0] if seeds else ""
+    vocabulary = set(terms(" ".join(seeds + dimensions)))
+    return [query if terms(query).keys() & vocabulary else (anchor + " " + query).strip()[:300]
+            for query in queries[:2]]
 
 
 def missing_dimensions(spec: dict, progress: dict) -> list[str]:
@@ -92,34 +106,96 @@ def build_worker(tools, store, generate, io: ResearchIO):
     def retrieve(state: WorkerState) -> dict:
         progress = state["progress"]
         limits = state["limits"]
-        deadline = time.monotonic() + limits["step_timeout_seconds"]
-        incoming, errors = [], []
-        for query in progress["queries"]:
+        started = time.monotonic()
+        deadline = started + limits["step_timeout_seconds"]
+        scope = store.retrieval_options(state["task_id"]) if limits.get("workbench_mode") else {}
+        incoming, errors, pools = [], [], []
+        cells = progress.get("active_cells")
+        candidates = dict(progress.get("candidates_by_cell", {}))
+        searches = [(cell["id"], cell["query"]) for cell in cells] if cells else [
+            (None, query) for query in progress["queries"]]
+        for cell_id, query in searches:
             timeout = min(deadline - time.monotonic(),
                           store.remaining_seconds(state["task_id"], limits["task_timeout_seconds"]))
             if timeout <= 0:
                 raise TimeoutError("WORKER_RETRIEVAL_TIMEOUT")
             found, failures = io.call(
-                timeout, lambda _, query=query: tools.search([query], limits["max_sources"]),
+                timeout, lambda _, query=query: tools.search([query], limits["max_sources"], **scope),
             )
             store.check_task_deadline(state["task_id"], limits["task_timeout_seconds"])
             incoming.extend(found)
             errors.extend(failures)
+            if cell_id:
+                pools.append(found)
+                candidates[cell_id] = list(dict.fromkeys([
+                    *candidates.get(cell_id, []), *(s.get("chunk_id") or s["locator"] for s in found)]))
         previous = progress["sources"]
-        sources = merge_sources(previous, incoming, limits["max_sources"])
+        if cells:
+            from .controlled import retain_worker_candidates
+
+            sources = retain_worker_candidates(previous, pools, progress.get("facts", []), limits["max_sources"])
+        else:
+            sources = merge_sources(previous, incoming, limits["max_sources"])
+        before = {(s["locator"], s["excerpt"]) for s in previous}
         rounds = [*progress["rounds"], {
-            "generation": progress["generation"], "queries": progress["queries"],
-            "new_source_ids": [source["source_id"] for source in sources[len(previous):]],
+            "generation": progress["generation"], "queries": [q for _, q in searches],
+            "elapsed_ms": round((time.monotonic() - started) * 1000, 2),
+            "candidate_count": len(incoming),
+            "new_source_ids": [s["source_id"] for s in sources if (s["locator"], s["excerpt"]) not in before],
+            **({"query_cells": [c["id"] for c in cells],
+                "candidate_locators": [s["locator"] for s in incoming]} if cells else {}),
         }]
         return save(state, sources=sources, rounds=rounds, errors=progress.get("errors", []) + errors,
+                    **({"candidates_by_cell": candidates} if cells else {}),
                     step="assess")
+
+    def assess_facts(state, spec, progress):
+        from .controlled import (
+            EXTRACT_INSTRUCTION,
+            FactExtraction,
+            extract_facts,
+            extraction_payload,
+        )
+
+        cells = progress["active_cells"]
+        old = {fact["id"]: fact for fact in progress.get("facts", [])}
+        rejected = []
+        error = None
+        if progress["sources"] and progress["rounds"][-1]["new_source_ids"]:
+            payload, refs = extraction_payload(spec, progress["sources"], cells, progress["candidates_by_cell"])
+            try:
+                parsed = generate(state, "worker_facts", FactExtraction, EXTRACT_INSTRUCTION, payload,
+                                  subtask_id=spec["id"], keep_calls=2)
+                facts, rejected = extract_facts(parsed, refs, cells, progress["sources"],
+                                                progress["candidates_by_cell"])
+                for fact in facts:
+                    old.setdefault(fact["id"], fact)
+            except ModelCallBudgetExceeded:
+                error = "WORKER_BUDGET_RESERVED"
+            except ContextBudgetExceeded:
+                error = "WORKER_CONTEXT_LIMIT"
+        facts = list(old.values())
+        covered = list(dict.fromkeys(f["dimension"] for f in facts))
+        missing = missing_dimensions(spec, {"covered_dimensions": covered})
+        retained = {f["locator"] for f in facts}
+        source_ids = [s["source_id"] for s in progress["sources"] if s["locator"] in retained]
+        rounds = [*progress["rounds"][:-1], {**progress["rounds"][-1],
+                   "new_fact_count": len(facts) - len(progress.get("facts", [])),
+                   "rejected_fact_reasons": rejected}]
+        return save(state, facts=facts, rounds=rounds, covered_dimensions=covered, source_ids=source_ids,
+                    open_questions=missing, status="completed" if facts and not missing else "insufficient",
+                    step="done", completed_at=now_iso(), error_code=error)
 
     def assess(state: WorkerState) -> dict:
         spec = state["spec"]
         progress = state["progress"]
+        if progress.get("active_cells"):
+            return assess_facts(state, spec, progress)
         assessment = None
         error = None
-        unchanged = progress["generation"] > 0 and not progress["rounds"][-1]["new_source_ids"]
+        quality = bool(state["limits"].get("evidence_quality"))
+        unchanged = (progress["generation"] > 0 or state["limits"].get("workbench_mode")) and not (
+            progress["rounds"][-1]["new_source_ids"])
         if progress["sources"] and not (unchanged and "source_ids" in progress):
             try:
                 assessment = generate(
@@ -131,9 +207,9 @@ def build_worker(tools, store, generate, io: ResearchIO):
                     {"objective": spec["objective"], "scope": spec["scope"],
                      "dimensions": spec["dimensions"], "constraints": spec["constraints"],
                      "seen_queries": [q for item in progress["rounds"] for q in item["queries"]],
-                     "sources": [{**source, "excerpt": source["excerpt"][:260]}
+                     "sources": [source if quality else {**source, "excerpt": source["excerpt"][:260]}
                                  for source in evidence_payload(progress["sources"])]},
-                    subtask_id=spec["id"], keep_calls=2,
+                    subtask_id=spec["id"], keep_calls=2 + int(quality),
                 )
             except ModelCallBudgetExceeded:
                 error = "WORKER_BUDGET_RESERVED"
@@ -153,10 +229,14 @@ def build_worker(tools, store, generate, io: ResearchIO):
                        "next_queries": []}
         combined = {**progress, **updates}
         missing = missing_dimensions(spec, combined)
-        fresh = new_queries(updates.get("next_queries", []), progress["rounds"])
+        queries = updates.get("next_queries", [])
+        if state["limits"].get("workbench_mode"):
+            queries = anchored_queries(queries, spec["queries"], spec["dimensions"])
+        fresh = new_queries(queries, progress["rounds"])
         # Keep one round available for a Supervisor-directed supplement.
-        local_limit = max(1, state["limits"]["max_rounds"] - 1)
-        if progress["generation"] == 0 and missing and fresh and len(progress["rounds"]) < local_limit:
+        local_limit = max(1, state["limits"]["max_rounds"] -
+                          min(1, state["limits"].get("max_supplement_rounds", 1)))
+        if not quality and progress["generation"] == 0 and missing and fresh and len(progress["rounds"]) < local_limit:
             return save(state, **updates, queries=fresh, step="retrieve")
         status = "completed" if not missing and combined.get("source_ids") and not error else "insufficient"
         return save(state, **updates, status=status, step="done", completed_at=now_iso(), error_code=error)
@@ -189,6 +269,8 @@ def build_worker(tools, store, generate, io: ResearchIO):
                         "queries": assignment["queries"]}
             if generation:
                 progress["supplement"] = {"reason": assignment["reason"], "queries": assignment["queries"]}
+        if state["spec"].get("cells"):
+            progress["active_cells"] = assignment.get("cells", state["spec"]["cells"])
         progress = {**progress, "status": "running", "attempts": progress["attempts"] + 1,
                     "total_attempts": progress.get("total_attempts", 0) + 1,
                     "started_at": progress.get("started_at") or now_iso(),

@@ -1,0 +1,36 @@
+{
+  "label_source": "Fixed public upstream source, developer checked, independent human review pending. Prepared before any v3 holdout call.",
+  "completion_rule": "The live report must be full, cite exact source excerpts, and hit every predeclared reference fact. Human accuracy remains unmeasured.",
+  "tasks": [
+    {
+      "id": "streams-worker-handoff",
+      "question": "我们用 Redis Streams 消费组处理异步工单。消费者拿到任务后可能退出。请说明如何观测组内未确认消息、如何让替代消费者接管长期空闲的消息、处理成功后的确认对组内和流中记录有什么影响。",
+      "dimensions": ["未确认消息观测", "空闲消息接管", "确认后的记录边界"],
+      "reference_facts": [
+        {"dimension": "未确认消息观测", "fact": "XPENDING 可查看消费组待处理消息，是只读操作，不改变消息归属。", "source": "redis/docs:content/develop/data-types/streams/_index.md", "version": "Documentation snapshot, multi-version", "anchors": ["XPENDING", "read.only|只读", "not change ownership|不改变.{0,12}(归属|所有权)"]},
+        {"dimension": "空闲消息接管", "fact": "Redis 6.2 增加 XAUTOCLAIM，按空闲条件接管待处理消息并把归属转移给消费者。", "source": "redis/docs:content/develop/data-types/streams/_index.md", "version": "Redis 6.2+", "anchors": ["XAUTOCLAIM", "6\\.2", "idle|空闲", "transfers ownership|转移.{0,12}(归属|所有权)"]},
+        {"dimension": "确认后的记录边界", "fact": "XACK 从该消费组的 PEL 移除条目引用，流中的消息条目仍存在。", "source": "redis/docs:content/develop/data-types/streams/_index.md", "version": "Documentation snapshot, multi-version", "anchors": ["XACK", "Pending Entries List|PEL", "remained in the stream|仍.{0,10}(保留|存在).{0,10}(流|Stream)"]}
+      ]
+    },
+    {
+      "id": "stream-table-cache",
+      "question": "团队在 Kafka Streams 4.0 维护一个按键聚合的 KTable，又在考虑改用 Processor API。请调研 KTable 缓存合并同键更新的行为、什么时候把缓存写入状态存储并向下游转发、Processor API 对向下游转发的行为有什么不同。",
+      "dimensions": ["KTable 同键缓存行为", "刷新触发条件", "Processor API 下游行为"],
+      "reference_facts": [
+        {"dimension": "KTable 同键缓存行为", "fact": "官方 KTable 聚合示例中，启用缓存时同键的多次更新可压缩为一条输出。", "source": "apache/kafka:docs/streams/developer-guide/memory-mgmt.html", "version": "4.0.0", "anchors": ["With caching|启用缓存", "a single output record|一条输出|一次输出", "compacted|压缩|合并"]},
+        {"dimension": "刷新触发条件", "fact": "文档描述达到提交时间间隔或缓存压力，先发生的条件触发刷新，写状态存储并转发。", "source": "apache/kafka:docs/streams/developer-guide/memory-mgmt.html", "version": "4.0.0 文档快照中的参数拼写", "anchors": ["commit\\.interval\\.ms", "cache\\.max\\.bytes\\.buffering|缓存压力|缓存.{0,8}(满|上限)", "earliest|先发生|先达到|先触发"]},
+        {"dimension": "Processor API 下游行为", "fact": "Processor API 可缓存状态存储写入，但向下游转发的记录不经过此缓存和压缩。", "source": "apache/kafka:docs/streams/developer-guide/memory-mgmt.html", "version": "4.0.0", "anchors": ["Processor API", "downstream|下游", "does not cache or compact|不.{0,9}(缓存|压缩)"]}
+      ]
+    },
+    {
+      "id": "spring-conversation-memory",
+      "question": "客服系统要在 Spring AI 1.0 中为不同会话维持简短上下文。请核查默认消息窗口的大小和淘汰规则、可以持久化到关系数据库的内置方式、以及在 ChatClient 请求中如何将历史关联到指定会话。",
+      "dimensions": ["默认窗口与淘汰", "关系数据库持久化", "请求指定会话"],
+      "reference_facts": [
+        {"dimension": "默认窗口与淘汰", "fact": "MessageWindowChatMemory 默认窗口为 20 条消息，超出时移除旧消息并保留系统消息。", "source": "spring-projects/spring-ai:spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc", "version": "1.0.0", "anchors": ["MessageWindowChatMemory", "20", "preserving system messages|保留系统消息"]},
+        {"dimension": "关系数据库持久化", "fact": "JdbcChatMemoryRepository 使用 JDBC 在关系数据库中持久化聊天记忆。", "source": "spring-projects/spring-ai:spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc", "version": "1.0.0", "anchors": ["JdbcChatMemoryRepository", "relational database|关系.{0,4}数据库", "persistent|持久"]},
+        {"dimension": "请求指定会话", "fact": "MessageChatMemoryAdvisor 可以通过请求的 ChatMemory.CONVERSATION_ID 参数加载相应会话历史。", "source": "spring-projects/spring-ai:spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc", "version": "1.0.0", "anchors": ["MessageChatMemoryAdvisor", "ChatMemory\\.CONVERSATION_ID", "conversation history|会话历史|对话历史"]}
+      ]
+    }
+  ]
+}

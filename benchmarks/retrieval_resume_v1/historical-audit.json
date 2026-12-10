@@ -1,0 +1,329 @@
+{
+  "archives": [
+    {
+      "archive": "initial-115",
+      "matrix_path": "benchmarks/public_research_v1/retrieval-results.json",
+      "matrix_sha256": "e354f88b57b0dafb43ee37f01d4ea7a51e3f4d5c53e19c94fdb3152ed51deef4",
+      "queries_path": "benchmarks/public_research_v1/retrieval-pairs.tsv",
+      "queries_sha256": "9d86eb21cc0970ced5b027f06233a9b9e070b7d46e20c48c90958b9d8817d3e2",
+      "embedding": "BAAI/bge-small-zh-v1.5",
+      "score_floor": 0.42,
+      "vector_coverage_where_reported": null,
+      "runs": [
+        {
+          "scale": "small",
+          "mode": "keyword",
+          "documents": 50,
+          "chunks": 1861,
+          "queries": 50,
+          "answerable": 46,
+          "no_answer": 4,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@5": 0.861231884057971,
+          "p95_ms": 26.3831
+        },
+        {
+          "scale": "small",
+          "mode": "vector",
+          "documents": 50,
+          "chunks": 1861,
+          "queries": 50,
+          "answerable": 46,
+          "no_answer": 4,
+          "recall@5": 0.5652173913043478,
+          "recall@10": 0.6739130434782609,
+          "mrr@5": 0.4543478260869565,
+          "p95_ms": 31.1061
+        },
+        {
+          "scale": "small",
+          "mode": "hybrid",
+          "documents": 50,
+          "chunks": 1861,
+          "queries": 50,
+          "answerable": 46,
+          "no_answer": 4,
+          "recall@5": 0.9565217391304348,
+          "recall@10": 0.9782608695652174,
+          "mrr@5": 0.7634057971014493,
+          "p95_ms": 40.9584
+        },
+        {
+          "scale": "small",
+          "mode": "rerank",
+          "documents": 50,
+          "chunks": 1861,
+          "queries": 50,
+          "answerable": 46,
+          "no_answer": 4,
+          "recall@5": 0.9782608695652174,
+          "recall@10": 0.9782608695652174,
+          "mrr@5": 0.8206521739130435,
+          "p95_ms": 44.592
+        },
+        {
+          "scale": "full",
+          "mode": "keyword",
+          "documents": 115,
+          "chunks": 4955,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.8921568627450981,
+          "recall@10": 0.9313725490196079,
+          "mrr@5": 0.7761437908496732,
+          "p95_ms": 13.7181
+        },
+        {
+          "scale": "full",
+          "mode": "vector",
+          "documents": 115,
+          "chunks": 4955,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.5098039215686274,
+          "recall@10": 0.6176470588235294,
+          "mrr@5": 0.37303921568627446,
+          "p95_ms": 50.178
+        },
+        {
+          "scale": "full",
+          "mode": "hybrid",
+          "documents": 115,
+          "chunks": 4955,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.8725490196078431,
+          "recall@10": 0.9411764705882353,
+          "mrr@5": 0.6665032679738562,
+          "p95_ms": 54.8091
+        },
+        {
+          "scale": "full",
+          "mode": "rerank",
+          "documents": 115,
+          "chunks": 4955,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.9215686274509803,
+          "recall@10": 0.9607843137254902,
+          "mrr@5": 0.7671568627450981,
+          "p95_ms": 57.2931
+        }
+      ]
+    },
+    {
+      "archive": "expanded-keyword",
+      "matrix_path": "benchmarks/public_research_v1/retrieval-expanded-results.json",
+      "matrix_sha256": "fdef53a5a5c046a72f89fb3729fda68a9339532ea235cb99283711bc7a9e1264",
+      "queries_path": "benchmarks/public_research_v1/retrieval-pairs.tsv",
+      "queries_sha256": "9d86eb21cc0970ced5b027f06233a9b9e070b7d46e20c48c90958b9d8817d3e2",
+      "embedding": null,
+      "score_floor": null,
+      "vector_coverage_where_reported": null,
+      "runs": [
+        {
+          "scale": "small",
+          "mode": "keyword",
+          "documents": 115,
+          "chunks": 2862,
+          "queries": 26,
+          "answerable": 22,
+          "no_answer": 4,
+          "recall@5": 0.9090909090909091,
+          "recall@10": 0.9545454545454546,
+          "mrr@5": 0.8863636363636364,
+          "p95_ms": 65.2581
+        },
+        {
+          "scale": "full",
+          "mode": "keyword",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.8137254901960784,
+          "recall@10": 0.8529411764705882,
+          "mrr@5": 0.6468954248366013,
+          "p95_ms": 107.2985
+        }
+      ]
+    },
+    {
+      "archive": "matched-r2-106",
+      "matrix_path": "benchmarks/public_research_v2/retrieval-106.json",
+      "matrix_sha256": "9447978f33e978960740bf25326e12ea84b195991eb7a69f65c38188ac39551e",
+      "queries_path": "benchmarks/public_research_v1/retrieval-pairs.tsv",
+      "queries_sha256": "9d86eb21cc0970ced5b027f06233a9b9e070b7d46e20c48c90958b9d8817d3e2",
+      "embedding": "BAAI/bge-small-zh-v1.5",
+      "score_floor": 0.42,
+      "vector_coverage_where_reported": {
+        "documents": 533,
+        "vector_chunks": 14300
+      },
+      "runs": [
+        {
+          "scale": "full",
+          "mode": "keyword",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.8137254901960784,
+          "recall@10": 0.8529411764705882,
+          "mrr@5": 0.6468954248366013,
+          "p95_ms": 72.4644
+        },
+        {
+          "scale": "full",
+          "mode": "vector",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.38235294117647056,
+          "recall@10": 0.47058823529411764,
+          "mrr@5": 0.23741830065359476,
+          "p95_ms": 253.6086
+        },
+        {
+          "scale": "full",
+          "mode": "hybrid",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.7745098039215687,
+          "recall@10": 0.8725490196078431,
+          "mrr@5": 0.5599673202614379,
+          "p95_ms": 247.1787
+        },
+        {
+          "scale": "full",
+          "mode": "rerank",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 106,
+          "answerable": 102,
+          "no_answer": 4,
+          "recall@5": 0.8627450980392157,
+          "recall@10": 0.8921568627450981,
+          "mrr@5": 0.6741830065359476,
+          "p95_ms": 227.6462
+        }
+      ]
+    },
+    {
+      "archive": "r2-holdout-26",
+      "matrix_path": "benchmarks/public_research_v2/retrieval-holdout.json",
+      "matrix_sha256": "1a128f307230994917cba5e63ac3e5a45ad0d73725695c97c9ddca881e27f3e9",
+      "queries_path": "benchmarks/public_research_v2/retrieval-holdout.tsv",
+      "queries_sha256": "16f524544d035bdb38a30e291c7830bd293e379756477ae3db05d70ce862a53b",
+      "embedding": "BAAI/bge-small-zh-v1.5",
+      "score_floor": 0.42,
+      "vector_coverage_where_reported": {
+        "documents": 533,
+        "vector_chunks": 14300
+      },
+      "runs": [
+        {
+          "scale": "full",
+          "mode": "keyword",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 26,
+          "answerable": 24,
+          "no_answer": 2,
+          "recall@5": 0.75,
+          "recall@10": 0.8333333333333334,
+          "mrr@5": 0.6645833333333333,
+          "p95_ms": 45.5536
+        },
+        {
+          "scale": "full",
+          "mode": "vector",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 26,
+          "answerable": 24,
+          "no_answer": 2,
+          "recall@5": 0.20833333333333334,
+          "recall@10": 0.3333333333333333,
+          "mrr@5": 0.12638888888888888,
+          "p95_ms": 205.9175
+        },
+        {
+          "scale": "full",
+          "mode": "hybrid",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 26,
+          "answerable": 24,
+          "no_answer": 2,
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.75,
+          "mrr@5": 0.5222222222222223,
+          "p95_ms": 220.684
+        },
+        {
+          "scale": "full",
+          "mode": "rerank",
+          "documents": 533,
+          "chunks": 13648,
+          "queries": 26,
+          "answerable": 24,
+          "no_answer": 2,
+          "recall@5": 0.75,
+          "recall@10": 0.8333333333333334,
+          "mrr@5": 0.6138888888888888,
+          "p95_ms": 212.0519
+        }
+      ]
+    }
+  ],
+  "group_sizes": {
+    "historical_106": {
+      "queries": 106,
+      "answerable": 102,
+      "no_answer": 4
+    },
+    "previous_holdout_26": {
+      "queries": 26,
+      "answerable": 24,
+      "no_answer": 2
+    },
+    "new_holdout": {
+      "queries": 108,
+      "answerable": 104,
+      "no_answer": 4
+    }
+  },
+  "group_overlaps": [
+    {
+      "a": "historical_106",
+      "b": "previous_holdout_26",
+      "same_qrels": 2,
+      "exact_duplicate_queries": 0
+    },
+    {
+      "a": "historical_106",
+      "b": "new_holdout",
+      "same_qrels": 0,
+      "exact_duplicate_queries": 0
+    },
+    {
+      "a": "previous_holdout_26",
+      "b": "new_holdout",
+      "same_qrels": 0,
+      "exact_duplicate_queries": 0
+    }
+  ]
+}

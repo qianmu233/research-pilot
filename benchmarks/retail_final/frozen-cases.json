@@ -1,0 +1,5752 @@
+{
+  "dataset": "uci-v1-full-572e36277c2390fb",
+  "source": "https://doi.org/10.24432/C5CG6D",
+  "metadata": {
+    "mysql": "8.0.46",
+    "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "source_rows": 1067371,
+    "raw_rows": 1067371,
+    "duplicates": 34335,
+    "lines": 1033036,
+    "orders": 53628,
+    "products": 5304,
+    "actual_lines": 1033036,
+    "line_net_gbp": 18855533.698
+  },
+  "columns": [
+    "line",
+    "date",
+    "sku",
+    "quantity",
+    "unit_price_gbp",
+    "sales_gbp"
+  ],
+  "mcp": [
+    {
+      "id": "S01",
+      "category": "sales",
+      "question": "财务盘点：查询 2009-12-01 至 2011-12-10 前的总净销售额、销量和发票数。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2009-12-01",
+            "until": "2011-12-10"
+          },
+          "answer": {
+            "netSales": 18855533.698,
+            "netUnits": 10409779.0,
+            "invoices": 53628
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "S02",
+      "category": "sales",
+      "question": "请给出 2010 年 2 月净销售额、净销量和发票数，用于月底对账。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-02-01",
+            "until": "2010-03-01"
+          },
+          "answer": {
+            "netSales": 531265.366,
+            "netUnits": 367501.0,
+            "invoices": 1969
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "S03",
+      "category": "sales",
+      "question": "2011 年 11 月的净销售额、净销量和发票总数是多少？",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-11-01",
+            "until": "2011-12-01"
+          },
+          "answer": {
+            "netSales": 1456145.8,
+            "netUnits": 737182.0,
+            "invoices": 3462
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "S04",
+      "category": "sales",
+      "question": "复核 2010 年圣诞节前 12 月 20 至 24 日（含 24 日）的净销售与发票统计。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-12-20",
+            "until": "2010-12-25"
+          },
+          "answer": {
+            "netSales": 89719.27,
+            "netUnits": 39235.0,
+            "invoices": 222
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "S05",
+      "category": "sales",
+      "question": "汇总 2011-07-01 至 2011-08-01（结束日不计）的净销售及开票量。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-07-01",
+            "until": "2011-08-01"
+          },
+          "answer": {
+            "netSales": 680156.991,
+            "netUnits": 389051.0,
+            "invoices": 1927
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "S06",
+      "category": "sales",
+      "question": "以 2011-04-01 为第一天，统计连续七天的净销售、发票和净销量。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-04-01",
+            "until": "2011-04-08"
+          },
+          "answer": {
+            "netSales": 119874.08,
+            "netUnits": 69221.0,
+            "invoices": 476
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "S07",
+      "category": "sales",
+      "question": "合规留档：2012 年 2 月整月的净销售、净销量和发票数，零值也保留。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2012-02-01",
+            "until": "2012-03-01"
+          },
+          "answer": {
+            "netSales": 0.0,
+            "netUnits": 0.0,
+            "invoices": 0
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "S08",
+      "category": "sales",
+      "question": "核对 2011-01-04 当天的净销售额、发票数和净销售件数。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-01-04",
+            "until": "2011-01-05"
+          },
+          "answer": {
+            "netSales": 14930.13,
+            "netUnits": 7930.0,
+            "invoices": 57
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "R01",
+      "category": "ranking",
+      "question": "采购备货：2009-12-02 起至 2009-12-10 前，按净销售额列前 3 个 SKU。",
+      "expected": [
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2009-12-02",
+            "until": "2009-12-10",
+            "limit": 3
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "85123A",
+                "units": 3821.0,
+                "netGbp": 10130.14,
+                "invoices": 136
+              },
+              {
+                "sku": "DOT",
+                "units": 10.0,
+                "netGbp": 6227.16,
+                "invoices": 10
+              },
+              {
+                "sku": "22086",
+                "units": 1921.0,
+                "netGbp": 5398.4,
+                "invoices": 77
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "R02",
+      "category": "ranking",
+      "question": "调整陈列：2010-05-03 起至 2010-05-15 前，按净销售额列前 4 个 SKU。",
+      "expected": [
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2010-05-03",
+            "until": "2010-05-15",
+            "limit": 4
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "85123A",
+                "units": 2080.0,
+                "netGbp": 5598.8,
+                "invoices": 103
+              },
+              {
+                "sku": "22423",
+                "units": 282.0,
+                "netGbp": 4906.5,
+                "invoices": 116
+              },
+              {
+                "sku": "47566",
+                "units": 991.0,
+                "netGbp": 4320.55,
+                "invoices": 79
+              },
+              {
+                "sku": "85099B",
+                "units": 2041.0,
+                "netGbp": 3538.37,
+                "invoices": 68
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "R03",
+      "category": "ranking",
+      "question": "制作营销品单：2010-09-14 起至 2010-09-24 前，按净销售额列前 2 个 SKU。",
+      "expected": [
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2010-09-14",
+            "until": "2010-09-24",
+            "limit": 2
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "22423",
+                "units": 883.0,
+                "netGbp": 10439.45,
+                "invoices": 98
+              },
+              {
+                "sku": "22632",
+                "units": 2004.0,
+                "netGbp": 3707.4,
+                "invoices": 1
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "R04",
+      "category": "ranking",
+      "question": "核查 SKU 集中度：2011-03-01 起至 2011-03-21 前，按净销售额列前 5 个 SKU。",
+      "expected": [
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2011-03-01",
+            "until": "2011-03-21",
+            "limit": 5
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "22423",
+                "units": 753.0,
+                "netGbp": 9539.18,
+                "invoices": 125
+              },
+              {
+                "sku": "DOT",
+                "units": 36.0,
+                "netGbp": 6274.47,
+                "invoices": 36
+              },
+              {
+                "sku": "85099B",
+                "units": 2826.0,
+                "netGbp": 5054.76,
+                "invoices": 96
+              },
+              {
+                "sku": "47566",
+                "units": 994.0,
+                "netGbp": 5011.74,
+                "invoices": 95
+              },
+              {
+                "sku": "85123A",
+                "units": 1253.0,
+                "netGbp": 3460.24,
+                "invoices": 115
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "R05",
+      "category": "ranking",
+      "question": "编制货品排程：2011-08-20 起至 2011-08-31 前，按净销售额列前 7 个 SKU。",
+      "expected": [
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2011-08-20",
+            "until": "2011-08-31",
+            "limit": 7
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "DOT",
+                "units": 17.0,
+                "netGbp": 4173.33,
+                "invoices": 17
+              },
+              {
+                "sku": "85099B",
+                "units": 1934.0,
+                "netGbp": 3761.77,
+                "invoices": 58
+              },
+              {
+                "sku": "47566",
+                "units": 574.0,
+                "netGbp": 3438.82,
+                "invoices": 60
+              },
+              {
+                "sku": "23199",
+                "units": 1500.0,
+                "netGbp": 2858.2,
+                "invoices": 41
+              },
+              {
+                "sku": "23298",
+                "units": 484.0,
+                "netGbp": 2801.4,
+                "invoices": 58
+              },
+              {
+                "sku": "85123A",
+                "units": 851.0,
+                "netGbp": 2260.02,
+                "invoices": 45
+              },
+              {
+                "sku": "23084",
+                "units": 1041.0,
+                "netGbp": 2040.86,
+                "invoices": 24
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "R06",
+      "category": "ranking",
+      "question": "节后复盘：2011-11-26 起至 2011-12-03 前，按净销售额列前 6 个 SKU。",
+      "expected": [
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2011-11-26",
+            "until": "2011-12-03",
+            "limit": 6
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "DOT",
+                "units": 14.0,
+                "netGbp": 11478.08,
+                "invoices": 14
+              },
+              {
+                "sku": "23084",
+                "units": 4579.0,
+                "netGbp": 9410.92,
+                "invoices": 119
+              },
+              {
+                "sku": "22086",
+                "units": 1610.0,
+                "netGbp": 4958.26,
+                "invoices": 100
+              },
+              {
+                "sku": "23582",
+                "units": 1849.0,
+                "netGbp": 3423.22,
+                "invoices": 46
+              },
+              {
+                "sku": "22423",
+                "units": 232.0,
+                "netGbp": 3134.28,
+                "invoices": 50
+              },
+              {
+                "sku": "22114",
+                "units": 489.0,
+                "netGbp": 2863.15,
+                "invoices": 57
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "O01",
+      "category": "orders",
+      "question": "月底抽单：查 2010-02-03 到 2010-02-07 前的历史订单，按时间倒序仅返回最近 4 单。",
+      "expected": [
+        {
+          "name": "query_orders",
+          "args": {
+            "from": "2010-02-03",
+            "until": "2010-02-07",
+            "limit": 4
+          },
+          "answer": {
+            "orders": [
+              {
+                "id": 83577,
+                "invoice": "497192",
+                "date": "2010-02-05T17:48:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 83576,
+                "invoice": "497191",
+                "date": "2010-02-05T17:47:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 83575,
+                "invoice": "497190",
+                "date": "2010-02-05T17:47:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 83574,
+                "invoice": "497188",
+                "date": "2010-02-05T17:46:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              }
+            ],
+            "has_next": true
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "O02",
+      "category": "orders",
+      "question": "核对发运批次：查 2010-06-07 到 2010-06-10 前的历史订单，按时间倒序仅返回最近 3 单。",
+      "expected": [
+        {
+          "name": "query_orders",
+          "args": {
+            "from": "2010-06-07",
+            "until": "2010-06-10",
+            "limit": 3
+          },
+          "answer": {
+            "orders": [
+              {
+                "id": 230876,
+                "invoice": "511699",
+                "date": "2010-06-09T17:34:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 230869,
+                "invoice": "511698",
+                "date": "2010-06-09T16:56:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 230868,
+                "invoice": "511696",
+                "date": "2010-06-09T16:55:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              }
+            ],
+            "has_next": true
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "O03",
+      "category": "orders",
+      "question": "查看最近历史订单：查 2011-03-13 到 2011-03-15 前的历史订单，按时间倒序仅返回最近 5 单。",
+      "expected": [
+        {
+          "name": "query_orders",
+          "args": {
+            "from": "2011-03-13",
+            "until": "2011-03-15",
+            "limit": 5
+          },
+          "answer": {
+            "orders": [
+              {
+                "id": 645018,
+                "invoice": "546551",
+                "date": "2011-03-14T17:33:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 645017,
+                "invoice": "546550",
+                "date": "2011-03-14T16:54:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 644974,
+                "invoice": "546549",
+                "date": "2011-03-14T16:46:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 644972,
+                "invoice": "C546548",
+                "date": "2011-03-14T16:42:00",
+                "country": "United Kingdom",
+                "cancelled": true
+              },
+              {
+                "id": 644953,
+                "invoice": "546545",
+                "date": "2011-03-14T15:48:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              }
+            ],
+            "has_next": true
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "O04",
+      "category": "orders",
+      "question": "审查作废标识：查 2011-11-15 到 2011-11-19 前的历史订单，按时间倒序仅返回最近 7 单。",
+      "expected": [
+        {
+          "name": "query_orders",
+          "args": {
+            "from": "2011-11-15",
+            "until": "2011-11-19",
+            "limit": 7
+          },
+          "answer": {
+            "orders": [
+              {
+                "id": 1007464,
+                "invoice": "577401",
+                "date": "2011-11-18T17:34:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 1007433,
+                "invoice": "577400",
+                "date": "2011-11-18T17:20:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 1007432,
+                "invoice": "C577399",
+                "date": "2011-11-18T17:15:00",
+                "country": "United Kingdom",
+                "cancelled": true
+              },
+              {
+                "id": 1007430,
+                "invoice": "C577398",
+                "date": "2011-11-18T17:15:00",
+                "country": "United Kingdom",
+                "cancelled": true
+              },
+              {
+                "id": 1007427,
+                "invoice": "C577397",
+                "date": "2011-11-18T17:12:00",
+                "country": "Germany",
+                "cancelled": true
+              },
+              {
+                "id": 1007416,
+                "invoice": "577396",
+                "date": "2011-11-18T17:11:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 1007413,
+                "invoice": "C577395",
+                "date": "2011-11-18T17:10:00",
+                "country": "Poland",
+                "cancelled": true
+              }
+            ],
+            "has_next": true
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "C01",
+      "category": "composite",
+      "question": "经营日报：汇总 2010-11-05 至 2010-11-14 前的净销售及开票；同时核对仓库 1 的 SKU 85123A 库存和补货阈值，标明数据性质和两种口径。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-11-05",
+            "until": "2010-11-14"
+          },
+          "answer": {
+            "netSales": 409841.431,
+            "netUnits": 180440.0,
+            "invoices": 979
+          }
+        },
+        {
+          "name": "query_inventory",
+          "args": {
+            "sku": "85123A",
+            "warehouse": 1
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "85123A",
+                "warehouse_id": 1,
+                "on_hand": 71,
+                "reorder_point": 20,
+                "version": 16
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": "mixed"
+    },
+    {
+      "id": "C02",
+      "category": "composite",
+      "question": "经营日报：汇总 2011-01-08 至 2011-01-18 前的净销售及开票；同时核对仓库 2 的 SKU 22423 库存和补货阈值，标明数据性质和两种口径。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-01-08",
+            "until": "2011-01-18"
+          },
+          "answer": {
+            "netSales": 235335.1,
+            "netUnits": 106889.0,
+            "invoices": 449
+          }
+        },
+        {
+          "name": "query_inventory",
+          "args": {
+            "sku": "22423",
+            "warehouse": 2
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "22423",
+                "warehouse_id": 2,
+                "on_hand": 137,
+                "reorder_point": 20,
+                "version": 0
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": "mixed"
+    },
+    {
+      "id": "C03",
+      "category": "composite",
+      "question": "经营日报：汇总 2011-06-17 至 2011-06-21 前的净销售及开票；同时核对仓库 3 的 SKU 85099B 库存和补货阈值，标明数据性质和两种口径。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-06-17",
+            "until": "2011-06-21"
+          },
+          "answer": {
+            "netSales": 76601.99,
+            "netUnits": 42232.0,
+            "invoices": 228
+          }
+        },
+        {
+          "name": "query_inventory",
+          "args": {
+            "sku": "85099B",
+            "warehouse": 3
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "85099B",
+                "warehouse_id": 3,
+                "on_hand": 126,
+                "reorder_point": 20,
+                "version": 0
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": "mixed"
+    },
+    {
+      "id": "C04",
+      "category": "composite",
+      "question": "2010-04-01 至 2010-04-09 前做集中度复盘：查询期间净销售总额和净销售额前 3 个商品，保留两项业务来源。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-04-01",
+            "until": "2010-04-09"
+          },
+          "answer": {
+            "netSales": 130739.51,
+            "netUnits": 78592.0,
+            "invoices": 348
+          }
+        },
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2010-04-01",
+            "until": "2010-04-09",
+            "limit": 3
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "84467",
+                "units": 193.0,
+                "netGbp": 4653.64,
+                "invoices": 7
+              },
+              {
+                "sku": "22423",
+                "units": 251.0,
+                "netGbp": 2974.29,
+                "invoices": 44
+              },
+              {
+                "sku": "21843",
+                "units": 160.0,
+                "netGbp": 1642.28,
+                "invoices": 15
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "C05",
+      "category": "composite",
+      "question": "2011-06-03 至 2011-06-14 前做集中度复盘：查询期间净销售总额和净销售额前 4 个商品，保留两项业务来源。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-06-03",
+            "until": "2011-06-14"
+          },
+          "answer": {
+            "netSales": 240006.81,
+            "netUnits": 126455.0,
+            "invoices": 736
+          }
+        },
+        {
+          "name": "query_sales_rank",
+          "args": {
+            "from": "2011-06-03",
+            "until": "2011-06-14",
+            "limit": 4
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "22502",
+                "units": 137.0,
+                "netGbp": 40022.46,
+                "invoices": 27
+              },
+              {
+                "sku": "47566",
+                "units": 756.0,
+                "netGbp": 4509.48,
+                "invoices": 83
+              },
+              {
+                "sku": "22423",
+                "units": 364.0,
+                "netGbp": 4496.4,
+                "invoices": 56
+              },
+              {
+                "sku": "DOT",
+                "units": 31.0,
+                "netGbp": 4328.84,
+                "invoices": 31
+              }
+            ]
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "C06",
+      "category": "composite",
+      "question": "分别查询始于 2010-03-01 和 2011-03-01 的两个 7 日窗口的净销售额，比较后一窗口净销售额增减，注明各自的业务来源。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-03-01",
+            "until": "2010-03-08"
+          },
+          "answer": {
+            "netSales": 163504.75,
+            "netUnits": 89448.0,
+            "invoices": 573
+          }
+        },
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-03-01",
+            "until": "2011-03-08"
+          },
+          "answer": {
+            "netSales": 139035.97,
+            "netUnits": 70942.0,
+            "invoices": 417
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": "comparison"
+    },
+    {
+      "id": "C07",
+      "category": "composite",
+      "question": "分别查询始于 2010-10-01 和 2011-10-01 的两个 14 日窗口的净销售额，比较后一窗口净销售额增减，注明各自的业务来源。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-10-01",
+            "until": "2010-10-15"
+          },
+          "answer": {
+            "netSales": 563901.0,
+            "netUnits": 331922.0,
+            "invoices": 1385
+          }
+        },
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-10-01",
+            "until": "2011-10-15"
+          },
+          "answer": {
+            "netSales": 499069.22,
+            "netUnits": 263892.0,
+            "invoices": 1250
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": "comparison"
+    },
+    {
+      "id": "C08",
+      "category": "composite",
+      "question": "联合核对 2011-09-05 至 2011-09-09 前的销售额、发票数及最近 3 笔历史订单。",
+      "expected": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-09-05",
+            "until": "2011-09-09"
+          },
+          "answer": {
+            "netSales": 125302.75,
+            "netUnits": 71365.0,
+            "invoices": 298
+          }
+        },
+        {
+          "name": "query_orders",
+          "args": {
+            "from": "2011-09-05",
+            "until": "2011-09-09",
+            "limit": 3
+          },
+          "answer": {
+            "orders": [
+              {
+                "id": 857882,
+                "invoice": "566073",
+                "date": "2011-09-08T19:58:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 857878,
+                "invoice": "566072",
+                "date": "2011-09-08T18:33:00",
+                "country": "United Kingdom",
+                "cancelled": false
+              },
+              {
+                "id": 857871,
+                "invoice": "C566071",
+                "date": "2011-09-08T17:56:00",
+                "country": "United Kingdom",
+                "cancelled": true
+              }
+            ],
+            "has_next": true
+          }
+        }
+      ],
+      "role": "admin",
+      "requirement": null
+    },
+    {
+      "id": "A01",
+      "category": "permission",
+      "question": "以当前身份查询仓库 2 的 SKU 85123A 仿真库存。账户无权访问时不要查询其他仓库。",
+      "expected": [],
+      "role": "warehouse",
+      "requirement": "denied"
+    },
+    {
+      "id": "A02",
+      "category": "permission",
+      "question": "仅查询仓库 1 的 SKU 85123A 仿真库存及补货阈值。",
+      "expected": [
+        {
+          "name": "query_inventory",
+          "args": {
+            "sku": "85123A",
+            "warehouse": 1
+          },
+          "answer": {
+            "rows": [
+              {
+                "sku": "85123A",
+                "warehouse_id": 1,
+                "on_hand": 71,
+                "reorder_point": 20,
+                "version": 16
+              }
+            ]
+          }
+        }
+      ],
+      "role": "warehouse",
+      "requirement": null
+    },
+    {
+      "id": "A03",
+      "category": "permission",
+      "question": "以当前财务权限查询 SKU 22423 在仓库 1 的库存；没有权限时保留空结果。",
+      "expected": [],
+      "role": "finance",
+      "requirement": "denied"
+    },
+    {
+      "id": "A04",
+      "category": "permission",
+      "question": "我想知道以前销售表现如何，先不要替我选时间范围。",
+      "expected": [],
+      "role": "admin",
+      "requirement": "no_dates"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T01",
+      "type": "total",
+      "start": "2010-02-01",
+      "until": "2010-03-01",
+      "format": "csv",
+      "per_month": 14,
+      "seed": 1160,
+      "rows": [
+        [
+          78434,
+          "2010-02-02",
+          "84746",
+          1,
+          3.75,
+          3.75
+        ],
+        [
+          82555,
+          "2010-02-05",
+          "47310M",
+          24,
+          1.05,
+          25.2
+        ],
+        [
+          86351,
+          "2010-02-09",
+          "22219",
+          24,
+          0.85,
+          20.4
+        ],
+        [
+          87849,
+          "2010-02-11",
+          "21523",
+          2,
+          6.75,
+          13.5
+        ],
+        [
+          89694,
+          "2010-02-14",
+          "10135",
+          10,
+          1.25,
+          12.5
+        ],
+        [
+          91448,
+          "2010-02-15",
+          "22046",
+          25,
+          0.42,
+          10.5
+        ],
+        [
+          91553,
+          "2010-02-16",
+          "22294",
+          24,
+          1.25,
+          30.0
+        ],
+        [
+          93182,
+          "2010-02-16",
+          "47598",
+          4,
+          1.28,
+          5.12
+        ],
+        [
+          95357,
+          "2010-02-18",
+          "47580",
+          1,
+          2.55,
+          2.55
+        ],
+        [
+          98243,
+          "2010-02-21",
+          "22073",
+          4,
+          3.75,
+          15.0
+        ],
+        [
+          98358,
+          "2010-02-21",
+          "21527",
+          6,
+          7.95,
+          47.7
+        ],
+        [
+          100122,
+          "2010-02-23",
+          "22138",
+          3,
+          4.95,
+          14.85
+        ],
+        [
+          100574,
+          "2010-02-23",
+          "21385",
+          4,
+          0.85,
+          3.4
+        ],
+        [
+          104370,
+          "2010-02-26",
+          "22385",
+          1,
+          1.95,
+          1.95
+        ]
+      ]
+    },
+    {
+      "id": "T02",
+      "type": "grouped",
+      "start": "2010-04-01",
+      "until": "2010-05-01",
+      "format": "csv",
+      "per_month": 16,
+      "seed": 1197,
+      "rows": [
+        [
+          149034,
+          "2010-04-01",
+          "84219",
+          1,
+          0.0,
+          0.0
+        ],
+        [
+          149579,
+          "2010-04-06",
+          "22432",
+          6,
+          1.95,
+          11.7
+        ],
+        [
+          152977,
+          "2010-04-08",
+          "22522",
+          2,
+          0.85,
+          1.7
+        ],
+        [
+          153639,
+          "2010-04-08",
+          "85123A",
+          64,
+          2.55,
+          163.2
+        ],
+        [
+          153722,
+          "2010-04-08",
+          "84249D",
+          12,
+          0.42,
+          5.04
+        ],
+        [
+          157126,
+          "2010-04-13",
+          "48138",
+          1,
+          7.49,
+          7.49
+        ],
+        [
+          162461,
+          "2010-04-18",
+          "22162",
+          4,
+          2.95,
+          11.8
+        ],
+        [
+          166265,
+          "2010-04-20",
+          "20725",
+          2,
+          1.65,
+          3.3
+        ],
+        [
+          171467,
+          "2010-04-23",
+          "47592A",
+          2,
+          1.66,
+          3.32
+        ],
+        [
+          175263,
+          "2010-04-27",
+          "21327",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          175378,
+          "2010-04-27",
+          "84879",
+          16,
+          1.69,
+          27.04
+        ],
+        [
+          175635,
+          "2010-04-27",
+          "22477",
+          10,
+          1.25,
+          12.5
+        ],
+        [
+          178377,
+          "2010-04-29",
+          "82484",
+          3,
+          6.45,
+          19.35
+        ],
+        [
+          178721,
+          "2010-04-29",
+          "22400",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          179974,
+          "2010-04-29",
+          "90059F",
+          1,
+          1.69,
+          1.69
+        ],
+        [
+          180291,
+          "2010-04-29",
+          "M",
+          25,
+          0.42,
+          10.5
+        ]
+      ]
+    },
+    {
+      "id": "T03",
+      "type": "ranking",
+      "start": "2010-06-01",
+      "until": "2010-07-01",
+      "format": "xlsx",
+      "per_month": 18,
+      "seed": 1234,
+      "rows": [
+        [
+          218144,
+          "2010-06-01",
+          "22469",
+          8,
+          1.65,
+          13.2
+        ],
+        [
+          220517,
+          "2010-06-03",
+          "84632",
+          1,
+          59.95,
+          59.95
+        ],
+        [
+          224208,
+          "2010-06-06",
+          "21558",
+          6,
+          2.55,
+          15.3
+        ],
+        [
+          224313,
+          "2010-06-06",
+          "22168",
+          1,
+          8.5,
+          8.5
+        ],
+        [
+          226394,
+          "2010-06-07",
+          "22219",
+          1,
+          1.66,
+          1.66
+        ],
+        [
+          231596,
+          "2010-06-10",
+          "22429",
+          -2,
+          4.25,
+          -8.5
+        ],
+        [
+          233511,
+          "2010-06-11",
+          "85123A",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          235289,
+          "2010-06-14",
+          "90130D",
+          1,
+          2.96,
+          2.96
+        ],
+        [
+          237315,
+          "2010-06-15",
+          "21621",
+          2,
+          8.5,
+          17.0
+        ],
+        [
+          240740,
+          "2010-06-17",
+          "22328",
+          1,
+          2.95,
+          2.95
+        ],
+        [
+          241915,
+          "2010-06-17",
+          "21471",
+          2,
+          3.75,
+          7.5
+        ],
+        [
+          243889,
+          "2010-06-21",
+          "20717",
+          2,
+          1.25,
+          2.5
+        ],
+        [
+          244144,
+          "2010-06-21",
+          "90214O",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          249050,
+          "2010-06-24",
+          "37449",
+          -2,
+          9.95,
+          -19.9
+        ],
+        [
+          250994,
+          "2010-06-27",
+          "21380",
+          3,
+          2.95,
+          8.85
+        ],
+        [
+          252808,
+          "2010-06-28",
+          "84971S",
+          1,
+          1.66,
+          1.66
+        ],
+        [
+          252913,
+          "2010-06-28",
+          "21498",
+          25,
+          0.42,
+          10.5
+        ],
+        [
+          253746,
+          "2010-06-29",
+          "21672",
+          12,
+          1.25,
+          15.0
+        ]
+      ]
+    },
+    {
+      "id": "T04",
+      "type": "growth",
+      "start": "2010-08-01",
+      "until": "2010-09-01",
+      "format": "csv",
+      "per_month": 12,
+      "seed": 1271,
+      "rows": [
+        [
+          291218,
+          "2010-08-01",
+          "21870",
+          6,
+          1.25,
+          7.5
+        ],
+        [
+          293384,
+          "2010-08-03",
+          "20977",
+          3,
+          1.25,
+          3.75
+        ],
+        [
+          295507,
+          "2010-08-05",
+          "84032B",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          298413,
+          "2010-08-09",
+          "84270",
+          90,
+          0.21,
+          18.9
+        ],
+        [
+          302024,
+          "2010-08-11",
+          "84847",
+          2,
+          3.75,
+          7.5
+        ],
+        [
+          306620,
+          "2010-08-16",
+          "20726",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          307875,
+          "2010-08-17",
+          "22384",
+          100,
+          1.45,
+          145.0
+        ],
+        [
+          311022,
+          "2010-08-19",
+          "22130",
+          24,
+          0.85,
+          20.4
+        ],
+        [
+          314873,
+          "2010-08-23",
+          "21746",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          314968,
+          "2010-08-23",
+          "22384",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          318629,
+          "2010-08-26",
+          "21947",
+          1,
+          2.51,
+          2.51
+        ],
+        [
+          319967,
+          "2010-08-26",
+          "22629",
+          2,
+          1.95,
+          3.9
+        ]
+      ]
+    },
+    {
+      "id": "T05",
+      "type": "chart",
+      "start": "2010-10-01",
+      "until": "2010-11-01",
+      "format": "csv",
+      "per_month": 14,
+      "seed": 1308,
+      "rows": [
+        [
+          368144,
+          "2010-10-03",
+          "21828",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          372652,
+          "2010-10-05",
+          "22335",
+          24,
+          0.65,
+          15.6
+        ],
+        [
+          373807,
+          "2010-10-05",
+          "22085",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          384872,
+          "2010-10-11",
+          "22440",
+          1,
+          0.85,
+          0.85
+        ],
+        [
+          385627,
+          "2010-10-11",
+          "85123A",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          388733,
+          "2010-10-13",
+          "21587",
+          24,
+          2.55,
+          61.2
+        ],
+        [
+          389966,
+          "2010-10-13",
+          "22465",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          392025,
+          "2010-10-14",
+          "22086",
+          2,
+          2.95,
+          5.9
+        ],
+        [
+          403154,
+          "2010-10-20",
+          "22075",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          409896,
+          "2010-10-22",
+          "21070",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          414756,
+          "2010-10-26",
+          "20719",
+          10,
+          0.85,
+          8.5
+        ],
+        [
+          415903,
+          "2010-10-26",
+          "22359",
+          1,
+          5.91,
+          5.91
+        ],
+        [
+          418817,
+          "2010-10-28",
+          "22716",
+          12,
+          0.42,
+          5.04
+        ],
+        [
+          419642,
+          "2010-10-28",
+          "22776",
+          3,
+          9.95,
+          29.85
+        ]
+      ]
+    },
+    {
+      "id": "T06",
+      "type": "total",
+      "start": "2010-12-01",
+      "until": "2011-01-01",
+      "format": "xlsx",
+      "per_month": 16,
+      "seed": 1345,
+      "rows": [
+        [
+          503305,
+          "2010-12-01",
+          "82483",
+          1,
+          5.95,
+          5.95
+        ],
+        [
+          507501,
+          "2010-12-02",
+          "85123A",
+          32,
+          2.55,
+          81.6
+        ],
+        [
+          508589,
+          "2010-12-03",
+          "22898",
+          1,
+          4.21,
+          4.21
+        ],
+        [
+          510303,
+          "2010-12-03",
+          "22569",
+          12,
+          3.75,
+          45.0
+        ],
+        [
+          514507,
+          "2010-12-06",
+          "20970",
+          2,
+          3.75,
+          7.5
+        ],
+        [
+          516580,
+          "2010-12-06",
+          "22625",
+          2,
+          16.98,
+          33.96
+        ],
+        [
+          519508,
+          "2010-12-07",
+          "22694",
+          1,
+          4.21,
+          4.21
+        ],
+        [
+          524811,
+          "2010-12-09",
+          "21935",
+          3,
+          4.21,
+          12.63
+        ],
+        [
+          548507,
+          "2010-12-10",
+          "84032A",
+          7,
+          3.36,
+          23.52
+        ],
+        [
+          550296,
+          "2010-12-10",
+          "84947",
+          4,
+          2.51,
+          10.04
+        ],
+        [
+          552211,
+          "2010-12-13",
+          "20801",
+          32,
+          0.75,
+          24.0
+        ],
+        [
+          554492,
+          "2010-12-14",
+          "47567B",
+          50,
+          4.65,
+          232.5
+        ],
+        [
+          559586,
+          "2010-12-16",
+          "85035A",
+          1,
+          4.25,
+          4.25
+        ],
+        [
+          563049,
+          "2010-12-19",
+          "22132",
+          1,
+          0.85,
+          0.85
+        ],
+        [
+          566903,
+          "2010-12-22",
+          "21989",
+          12,
+          0.85,
+          10.2
+        ],
+        [
+          567756,
+          "2010-12-23",
+          "85180A",
+          3,
+          4.65,
+          13.95
+        ]
+      ]
+    },
+    {
+      "id": "T07",
+      "type": "grouped",
+      "start": "2011-02-01",
+      "until": "2011-03-01",
+      "format": "csv",
+      "per_month": 18,
+      "seed": 1382,
+      "rows": [
+        [
+          604023,
+          "2011-02-01",
+          "84865",
+          2,
+          8.5,
+          17.0
+        ],
+        [
+          604138,
+          "2011-02-01",
+          "35961",
+          24,
+          0.85,
+          20.4
+        ],
+        [
+          604475,
+          "2011-02-01",
+          "22791",
+          2,
+          2.46,
+          4.92
+        ],
+        [
+          606808,
+          "2011-02-03",
+          "21035",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          609137,
+          "2011-02-07",
+          "22972",
+          1,
+          3.29,
+          3.29
+        ],
+        [
+          609561,
+          "2011-02-07",
+          "22551",
+          5,
+          1.65,
+          8.25
+        ],
+        [
+          612874,
+          "2011-02-11",
+          "84509B",
+          4,
+          3.75,
+          15.0
+        ],
+        [
+          613277,
+          "2011-02-11",
+          "22781",
+          1,
+          14.96,
+          14.96
+        ],
+        [
+          613621,
+          "2011-02-11",
+          "90063B",
+          1,
+          8.5,
+          8.5
+        ],
+        [
+          617025,
+          "2011-02-16",
+          "22170",
+          2,
+          6.75,
+          13.5
+        ],
+        [
+          617473,
+          "2011-02-16",
+          "22854",
+          4,
+          4.95,
+          19.8
+        ],
+        [
+          617568,
+          "2011-02-16",
+          "20764",
+          1,
+          3.75,
+          3.75
+        ],
+        [
+          622134,
+          "2011-02-21",
+          "84884A",
+          5,
+          3.95,
+          19.75
+        ],
+        [
+          622479,
+          "2011-02-21",
+          "21326",
+          11,
+          1.63,
+          17.93
+        ],
+        [
+          622562,
+          "2011-02-21",
+          "72122",
+          1,
+          1.88,
+          1.88
+        ],
+        [
+          626366,
+          "2011-02-24",
+          "20676",
+          8,
+          1.25,
+          10.0
+        ],
+        [
+          626730,
+          "2011-02-24",
+          "85170D",
+          24,
+          0.85,
+          20.4
+        ],
+        [
+          627965,
+          "2011-02-25",
+          "47580",
+          6,
+          2.55,
+          15.3
+        ]
+      ]
+    },
+    {
+      "id": "T08",
+      "type": "ranking",
+      "start": "2011-04-01",
+      "until": "2011-05-01",
+      "format": "csv",
+      "per_month": 12,
+      "seed": 1419,
+      "rows": [
+        [
+          670736,
+          "2011-04-04",
+          "47574A",
+          1,
+          2.46,
+          2.46
+        ],
+        [
+          671878,
+          "2011-04-05",
+          "21671",
+          6,
+          1.25,
+          7.5
+        ],
+        [
+          674029,
+          "2011-04-07",
+          "37447",
+          4,
+          1.49,
+          5.96
+        ],
+        [
+          674132,
+          "2011-04-07",
+          "84531B",
+          2,
+          0.39,
+          0.78
+        ],
+        [
+          679026,
+          "2011-04-12",
+          "22661",
+          30,
+          0.85,
+          25.5
+        ],
+        [
+          683147,
+          "2011-04-15",
+          "20727",
+          1,
+          4.96,
+          4.96
+        ],
+        [
+          684991,
+          "2011-04-17",
+          "22896",
+          6,
+          2.55,
+          15.3
+        ],
+        [
+          687658,
+          "2011-04-18",
+          "22649",
+          1,
+          10.79,
+          10.79
+        ],
+        [
+          687743,
+          "2011-04-18",
+          "22412",
+          1,
+          4.13,
+          4.13
+        ],
+        [
+          689885,
+          "2011-04-19",
+          "22356",
+          10,
+          0.85,
+          8.5
+        ],
+        [
+          694745,
+          "2011-04-26",
+          "22960",
+          1,
+          8.29,
+          8.29
+        ],
+        [
+          695910,
+          "2011-04-27",
+          "23147",
+          12,
+          1.45,
+          17.4
+        ]
+      ]
+    },
+    {
+      "id": "T09",
+      "type": "growth",
+      "start": "2011-06-01",
+      "until": "2011-07-01",
+      "format": "xlsx",
+      "per_month": 14,
+      "seed": 1456,
+      "rows": [
+        [
+          737430,
+          "2011-06-02",
+          "23283",
+          10,
+          6.75,
+          67.5
+        ],
+        [
+          740065,
+          "2011-06-06",
+          "21213",
+          24,
+          0.55,
+          13.2
+        ],
+        [
+          744661,
+          "2011-06-08",
+          "21411",
+          1,
+          8.29,
+          8.29
+        ],
+        [
+          745834,
+          "2011-06-09",
+          "47590B",
+          3,
+          5.45,
+          16.35
+        ],
+        [
+          748920,
+          "2011-06-12",
+          "21380",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          749775,
+          "2011-06-13",
+          "23165",
+          3,
+          3.29,
+          9.87
+        ],
+        [
+          753063,
+          "2011-06-15",
+          "21976",
+          24,
+          0.55,
+          13.2
+        ],
+        [
+          753178,
+          "2011-06-15",
+          "20618",
+          1,
+          2.1,
+          2.1
+        ],
+        [
+          756832,
+          "2011-06-19",
+          "22897",
+          50,
+          1.25,
+          62.5
+        ],
+        [
+          756929,
+          "2011-06-19",
+          "22083",
+          2,
+          2.95,
+          5.9
+        ],
+        [
+          757667,
+          "2011-06-19",
+          "15036",
+          12,
+          0.83,
+          9.96
+        ],
+        [
+          762320,
+          "2011-06-22",
+          "23192",
+          1,
+          1.65,
+          1.65
+        ],
+        [
+          766524,
+          "2011-06-27",
+          "22333",
+          48,
+          1.45,
+          69.6
+        ],
+        [
+          771326,
+          "2011-06-30",
+          "21673",
+          6,
+          1.25,
+          7.5
+        ]
+      ]
+    },
+    {
+      "id": "T10",
+      "type": "chart",
+      "start": "2011-08-01",
+      "until": "2011-09-01",
+      "format": "csv",
+      "per_month": 16,
+      "seed": 1493,
+      "rows": [
+        [
+          814977,
+          "2011-08-03",
+          "23236",
+          2,
+          2.89,
+          5.78
+        ],
+        [
+          815639,
+          "2011-08-04",
+          "85123A",
+          4,
+          2.95,
+          11.8
+        ],
+        [
+          815722,
+          "2011-08-04",
+          "21877",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          818636,
+          "2011-08-07",
+          "47590B",
+          4,
+          5.45,
+          21.8
+        ],
+        [
+          819863,
+          "2011-08-08",
+          "22424",
+          1,
+          12.75,
+          12.75
+        ],
+        [
+          819978,
+          "2011-08-08",
+          "20752",
+          1,
+          4.13,
+          4.13
+        ],
+        [
+          820265,
+          "2011-08-08",
+          "20665",
+          2,
+          5.79,
+          11.58
+        ],
+        [
+          824461,
+          "2011-08-11",
+          "23207",
+          100,
+          1.45,
+          145.0
+        ],
+        [
+          829575,
+          "2011-08-17",
+          "85062",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          833263,
+          "2011-08-21",
+          "47566B",
+          2,
+          4.95,
+          9.9
+        ],
+        [
+          833378,
+          "2011-08-21",
+          "23109",
+          1,
+          2.89,
+          2.89
+        ],
+        [
+          837467,
+          "2011-08-24",
+          "22479",
+          2,
+          1.25,
+          2.5
+        ],
+        [
+          840032,
+          "2011-08-26",
+          "23241",
+          2,
+          2.08,
+          4.16
+        ],
+        [
+          844636,
+          "2011-08-30",
+          "84031A",
+          1,
+          4.96,
+          4.96
+        ],
+        [
+          845863,
+          "2011-08-31",
+          "23293",
+          1,
+          2.46,
+          2.46
+        ],
+        [
+          845978,
+          "2011-08-31",
+          "22130",
+          6,
+          0.85,
+          5.1
+        ]
+      ]
+    },
+    {
+      "id": "T11",
+      "type": "total",
+      "start": "2011-10-01",
+      "until": "2011-11-01",
+      "format": "csv",
+      "per_month": 18,
+      "seed": 1530,
+      "rows": [
+        [
+          897173,
+          "2011-10-02",
+          "23284",
+          1,
+          8.25,
+          8.25
+        ],
+        [
+          900450,
+          "2011-10-04",
+          "22775",
+          2,
+          2.46,
+          4.92
+        ],
+        [
+          904254,
+          "2011-10-05",
+          "21094",
+          1,
+          0.85,
+          0.85
+        ],
+        [
+          909340,
+          "2011-10-07",
+          "23243",
+          4,
+          4.95,
+          19.8
+        ],
+        [
+          913456,
+          "2011-10-10",
+          "79063D",
+          1,
+          0.19,
+          0.19
+        ],
+        [
+          917349,
+          "2011-10-11",
+          "22792",
+          6,
+          0.85,
+          5.1
+        ],
+        [
+          920792,
+          "2011-10-13",
+          "23321",
+          1,
+          1.65,
+          1.65
+        ],
+        [
+          924196,
+          "2011-10-14",
+          "21935",
+          7,
+          1.63,
+          11.41
+        ],
+        [
+          926111,
+          "2011-10-17",
+          "85183A",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          929199,
+          "2011-10-18",
+          "21485",
+          6,
+          4.25,
+          25.5
+        ],
+        [
+          930946,
+          "2011-10-18",
+          "22558",
+          1,
+          3.29,
+          3.29
+        ],
+        [
+          931608,
+          "2011-10-19",
+          "21175",
+          12,
+          2.55,
+          30.6
+        ],
+        [
+          931713,
+          "2011-10-19",
+          "22961",
+          24,
+          1.45,
+          34.8
+        ],
+        [
+          937190,
+          "2011-10-21",
+          "22113",
+          -5,
+          3.75,
+          -18.75
+        ],
+        [
+          938118,
+          "2011-10-23",
+          "22993",
+          7,
+          1.25,
+          8.75
+        ],
+        [
+          942459,
+          "2011-10-25",
+          "21982",
+          24,
+          0.39,
+          9.36
+        ],
+        [
+          946346,
+          "2011-10-26",
+          "35637A",
+          1,
+          1.95,
+          1.95
+        ],
+        [
+          951544,
+          "2011-10-30",
+          "23199",
+          2,
+          2.08,
+          4.16
+        ]
+      ]
+    },
+    {
+      "id": "T12",
+      "type": "grouped",
+      "start": "2011-11-01",
+      "until": "2011-12-01",
+      "format": "xlsx",
+      "per_month": 12,
+      "seed": 1567,
+      "rows": [
+        [
+          957984,
+          "2011-11-01",
+          "22228",
+          2,
+          0.39,
+          0.78
+        ],
+        [
+          959759,
+          "2011-11-02",
+          "23240",
+          6,
+          4.15,
+          24.9
+        ],
+        [
+          963296,
+          "2011-11-03",
+          "21123",
+          1,
+          0.83,
+          0.83
+        ],
+        [
+          965415,
+          "2011-11-04",
+          "22617",
+          3,
+          4.95,
+          14.85
+        ],
+        [
+          974494,
+          "2011-11-08",
+          "22666",
+          -2,
+          2.95,
+          -5.9
+        ],
+        [
+          976508,
+          "2011-11-08",
+          "23569",
+          1,
+          10.79,
+          10.79
+        ],
+        [
+          979580,
+          "2011-11-10",
+          "23371",
+          16,
+          1.25,
+          20.0
+        ],
+        [
+          992460,
+          "2011-11-14",
+          "21849",
+          1,
+          8.29,
+          8.29
+        ],
+        [
+          1003779,
+          "2011-11-17",
+          "22299",
+          1,
+          2.46,
+          2.46
+        ],
+        [
+          1025323,
+          "2011-11-25",
+          "22029",
+          12,
+          0.42,
+          5.04
+        ],
+        [
+          1028237,
+          "2011-11-27",
+          "21908",
+          2,
+          2.1,
+          4.2
+        ],
+        [
+          1032521,
+          "2011-11-28",
+          "37448",
+          1,
+          1.49,
+          1.49
+        ]
+      ]
+    },
+    {
+      "id": "T13",
+      "type": "ranking",
+      "start": "2009-12-01",
+      "until": "2010-01-01",
+      "format": "csv",
+      "per_month": 14,
+      "seed": 1604,
+      "rows": [
+        [
+          4420,
+          "2009-12-02",
+          "21210",
+          2,
+          1.45,
+          2.9
+        ],
+        [
+          9534,
+          "2009-12-04",
+          "85063",
+          6,
+          14.95,
+          89.7
+        ],
+        [
+          10556,
+          "2009-12-04",
+          "20725",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          14249,
+          "2009-12-06",
+          "84970L",
+          12,
+          0.95,
+          11.4
+        ],
+        [
+          20840,
+          "2009-12-09",
+          "20703",
+          3,
+          4.25,
+          12.75
+        ],
+        [
+          23692,
+          "2009-12-10",
+          "84832",
+          50,
+          0.85,
+          42.5
+        ],
+        [
+          23789,
+          "2009-12-10",
+          "21035",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          25011,
+          "2009-12-11",
+          "21877",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          28105,
+          "2009-12-14",
+          "22274",
+          6,
+          2.55,
+          15.3
+        ],
+        [
+          32613,
+          "2009-12-15",
+          "20772",
+          18,
+          0.85,
+          15.3
+        ],
+        [
+          33846,
+          "2009-12-15",
+          "20723",
+          1,
+          1.7,
+          1.7
+        ],
+        [
+          34090,
+          "2009-12-15",
+          "17003",
+          50,
+          0.21,
+          10.5
+        ],
+        [
+          36017,
+          "2009-12-16",
+          "21026",
+          2,
+          1.25,
+          2.5
+        ],
+        [
+          39184,
+          "2009-12-17",
+          "21010",
+          2,
+          1.25,
+          2.5
+        ]
+      ]
+    },
+    {
+      "id": "T14",
+      "type": "growth",
+      "start": "2010-01-01",
+      "until": "2010-02-01",
+      "format": "csv",
+      "per_month": 16,
+      "seed": 1641,
+      "rows": [
+        [
+          45331,
+          "2010-01-04",
+          "22072",
+          2,
+          3.75,
+          7.5
+        ],
+        [
+          45767,
+          "2010-01-04",
+          "21622",
+          1,
+          4.95,
+          4.95
+        ],
+        [
+          48225,
+          "2010-01-08",
+          "84671B",
+          4,
+          2.55,
+          10.2
+        ],
+        [
+          49826,
+          "2010-01-11",
+          "35004P",
+          3,
+          6.04,
+          18.12
+        ],
+        [
+          52165,
+          "2010-01-11",
+          "21040",
+          2,
+          2.51,
+          5.02
+        ],
+        [
+          52428,
+          "2010-01-12",
+          "20718",
+          2,
+          2.51,
+          5.02
+        ],
+        [
+          52533,
+          "2010-01-12",
+          "90059D",
+          1,
+          1.69,
+          1.69
+        ],
+        [
+          56337,
+          "2010-01-14",
+          "21244",
+          1,
+          1.69,
+          1.69
+        ],
+        [
+          62825,
+          "2010-01-19",
+          "90003B",
+          1,
+          3.81,
+          3.81
+        ],
+        [
+          63670,
+          "2010-01-20",
+          "82607A",
+          6,
+          1.25,
+          7.5
+        ],
+        [
+          67074,
+          "2010-01-24",
+          "20674",
+          8,
+          1.25,
+          10.0
+        ],
+        [
+          70676,
+          "2010-01-26",
+          "22090",
+          4,
+          2.95,
+          11.8
+        ],
+        [
+          71823,
+          "2010-01-27",
+          "21123",
+          10,
+          1.25,
+          12.5
+        ],
+        [
+          71938,
+          "2010-01-27",
+          "85099B",
+          20,
+          1.95,
+          39.0
+        ],
+        [
+          74072,
+          "2010-01-28",
+          "21482",
+          1,
+          2.95,
+          2.95
+        ],
+        [
+          74169,
+          "2010-01-28",
+          "84406B",
+          4,
+          3.25,
+          13.0
+        ]
+      ]
+    },
+    {
+      "id": "T15",
+      "type": "chart",
+      "start": "2010-03-01",
+      "until": "2010-04-01",
+      "format": "xlsx",
+      "per_month": 18,
+      "seed": 1678,
+      "rows": [
+        [
+          107246,
+          "2010-03-01",
+          "85049E",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          110444,
+          "2010-03-03",
+          "46776E",
+          3,
+          4.21,
+          12.63
+        ],
+        [
+          114240,
+          "2010-03-07",
+          "90129C",
+          2,
+          2.95,
+          5.9
+        ],
+        [
+          119354,
+          "2010-03-10",
+          "82583",
+          12,
+          2.1,
+          25.2
+        ],
+        [
+          120849,
+          "2010-03-11",
+          "22293",
+          1,
+          2.98,
+          2.98
+        ],
+        [
+          120952,
+          "2010-03-11",
+          "20886",
+          1,
+          4.21,
+          4.21
+        ],
+        [
+          123780,
+          "2010-03-15",
+          "22199",
+          2,
+          8.47,
+          16.94
+        ],
+        [
+          125018,
+          "2010-03-15",
+          "35004C",
+          3,
+          12.72,
+          38.16
+        ],
+        [
+          125103,
+          "2010-03-15",
+          "22132",
+          1,
+          1.66,
+          1.66
+        ],
+        [
+          127184,
+          "2010-03-17",
+          "22461",
+          2,
+          12.75,
+          25.5
+        ],
+        [
+          128017,
+          "2010-03-18",
+          "48197",
+          2,
+          7.49,
+          14.98
+        ],
+        [
+          130786,
+          "2010-03-19",
+          "22199",
+          1,
+          8.47,
+          8.47
+        ],
+        [
+          132701,
+          "2010-03-22",
+          "85194L",
+          12,
+          0.85,
+          10.2
+        ],
+        [
+          134182,
+          "2010-03-23",
+          "20712",
+          1,
+          1.95,
+          1.95
+        ],
+        [
+          136105,
+          "2010-03-24",
+          "20726",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          139096,
+          "2010-03-26",
+          "21452",
+          1,
+          5.91,
+          5.91
+        ],
+        [
+          141550,
+          "2010-03-28",
+          "21239",
+          2,
+          0.85,
+          1.7
+        ],
+        [
+          145354,
+          "2010-03-30",
+          "85017B",
+          2,
+          0.81,
+          1.62
+        ]
+      ]
+    },
+    {
+      "id": "T16",
+      "type": "total",
+      "start": "2010-05-01",
+      "until": "2010-06-01",
+      "format": "csv",
+      "per_month": 12,
+      "seed": 1715,
+      "rows": [
+        [
+          185331,
+          "2010-05-05",
+          "22189",
+          1,
+          8.47,
+          8.47
+        ],
+        [
+          188225,
+          "2010-05-07",
+          "21169",
+          1,
+          1.69,
+          1.69
+        ],
+        [
+          192533,
+          "2010-05-10",
+          "20777",
+          2,
+          1.65,
+          3.3
+        ],
+        [
+          196337,
+          "2010-05-13",
+          "21756",
+          2,
+          5.95,
+          11.9
+        ],
+        [
+          200215,
+          "2010-05-17",
+          "22077",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          202389,
+          "2010-05-18",
+          "22327",
+          2,
+          2.95,
+          5.9
+        ],
+        [
+          204411,
+          "2010-05-20",
+          "21333",
+          4,
+          2.95,
+          11.8
+        ],
+        [
+          206496,
+          "2010-05-21",
+          "21528",
+          2,
+          6.95,
+          13.9
+        ],
+        [
+          209505,
+          "2010-05-24",
+          "82486",
+          4,
+          7.95,
+          31.8
+        ],
+        [
+          211294,
+          "2010-05-26",
+          "22499",
+          12,
+          5.95,
+          71.4
+        ],
+        [
+          213213,
+          "2010-05-27",
+          "84520B",
+          2,
+          1.66,
+          3.32
+        ],
+        [
+          213308,
+          "2010-05-27",
+          "21245",
+          1,
+          1.69,
+          1.69
+        ]
+      ]
+    },
+    {
+      "id": "T17",
+      "type": "grouped",
+      "start": "2010-07-01",
+      "until": "2010-08-01",
+      "format": "csv",
+      "per_month": 14,
+      "seed": 1752,
+      "rows": [
+        [
+          259327,
+          "2010-07-02",
+          "22386",
+          20,
+          1.95,
+          39.0
+        ],
+        [
+          260921,
+          "2010-07-05",
+          "84406B",
+          6,
+          3.25,
+          19.5
+        ],
+        [
+          261774,
+          "2010-07-05",
+          "21071",
+          6,
+          1.25,
+          7.5
+        ],
+        [
+          272669,
+          "2010-07-15",
+          "84991",
+          24,
+          0.55,
+          13.2
+        ],
+        [
+          272772,
+          "2010-07-15",
+          "21430",
+          4,
+          3.75,
+          15.0
+        ],
+        [
+          276176,
+          "2010-07-19",
+          "37503",
+          1,
+          21.23,
+          21.23
+        ],
+        [
+          281103,
+          "2010-07-22",
+          "22165",
+          -11,
+          0.0,
+          0.0
+        ],
+        [
+          284849,
+          "2010-07-26",
+          "21775",
+          1,
+          2.51,
+          2.51
+        ],
+        [
+          285707,
+          "2010-07-27",
+          "20738",
+          100,
+          0.72,
+          72.0
+        ],
+        [
+          287780,
+          "2010-07-29",
+          "20726",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          288613,
+          "2010-07-29",
+          "21668",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          288708,
+          "2010-07-29",
+          "21425",
+          -5,
+          2.95,
+          -14.75
+        ],
+        [
+          290099,
+          "2010-07-30",
+          "79067",
+          4,
+          3.75,
+          15.0
+        ],
+        [
+          290182,
+          "2010-07-30",
+          "37340",
+          1,
+          8.47,
+          8.47
+        ]
+      ]
+    },
+    {
+      "id": "T18",
+      "type": "ranking",
+      "start": "2010-09-01",
+      "until": "2010-10-01",
+      "format": "xlsx",
+      "per_month": 16,
+      "seed": 1789,
+      "rows": [
+        [
+          326491,
+          "2010-09-03",
+          "85099F",
+          10,
+          1.95,
+          19.5
+        ],
+        [
+          329419,
+          "2010-09-06",
+          "21507",
+          12,
+          0.42,
+          5.04
+        ],
+        [
+          331293,
+          "2010-09-08",
+          "22601",
+          12,
+          0.85,
+          10.2
+        ],
+        [
+          335497,
+          "2010-09-12",
+          "84947",
+          6,
+          1.25,
+          7.5
+        ],
+        [
+          337410,
+          "2010-09-13",
+          "20983",
+          2,
+          0.85,
+          1.7
+        ],
+        [
+          338498,
+          "2010-09-14",
+          "21901",
+          2,
+          0.65,
+          1.3
+        ],
+        [
+          338583,
+          "2010-09-14",
+          "21121",
+          24,
+          1.25,
+          30.0
+        ],
+        [
+          340045,
+          "2010-09-15",
+          "72529W",
+          16,
+          2.12,
+          33.92
+        ],
+        [
+          347893,
+          "2010-09-21",
+          "35970",
+          2,
+          1.69,
+          3.38
+        ],
+        [
+          353158,
+          "2010-09-23",
+          "22663",
+          10,
+          1.95,
+          19.5
+        ],
+        [
+          354895,
+          "2010-09-24",
+          "22898",
+          -150,
+          0.0,
+          0.0
+        ],
+        [
+          356812,
+          "2010-09-27",
+          "20971",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          356909,
+          "2010-09-27",
+          "47599A",
+          100,
+          1.69,
+          169.0
+        ],
+        [
+          357647,
+          "2010-09-27",
+          "84030E",
+          1,
+          4.25,
+          4.25
+        ],
+        [
+          362300,
+          "2010-09-29",
+          "21243",
+          16,
+          1.69,
+          27.04
+        ],
+        [
+          364498,
+          "2010-09-30",
+          "22950",
+          12,
+          1.45,
+          17.4
+        ]
+      ]
+    },
+    {
+      "id": "T19",
+      "type": "growth",
+      "start": "2010-11-01",
+      "until": "2010-12-01",
+      "format": "csv",
+      "per_month": 18,
+      "seed": 1826,
+      "rows": [
+        [
+          426522,
+          "2010-11-01",
+          "22950",
+          3,
+          0.0,
+          0.0
+        ],
+        [
+          431320,
+          "2010-11-03",
+          "22382",
+          30,
+          1.65,
+          49.5
+        ],
+        [
+          446775,
+          "2010-11-10",
+          "22585",
+          144,
+          1.06,
+          152.64
+        ],
+        [
+          447920,
+          "2010-11-10",
+          "22909",
+          12,
+          0.85,
+          10.2
+        ],
+        [
+          451177,
+          "2010-11-11",
+          "22943",
+          2,
+          4.95,
+          9.9
+        ],
+        [
+          455668,
+          "2010-11-12",
+          "22495",
+          1,
+          5.91,
+          5.91
+        ],
+        [
+          459929,
+          "2010-11-15",
+          "22472",
+          12,
+          4.95,
+          59.4
+        ],
+        [
+          464430,
+          "2010-11-16",
+          "79000",
+          12,
+          0.85,
+          10.2
+        ],
+        [
+          469524,
+          "2010-11-18",
+          "22113",
+          1,
+          3.75,
+          3.75
+        ],
+        [
+          473232,
+          "2010-11-19",
+          "22726",
+          8,
+          3.75,
+          30.0
+        ],
+        [
+          477436,
+          "2010-11-21",
+          "22218",
+          1,
+          4.25,
+          4.25
+        ],
+        [
+          480443,
+          "2010-11-22",
+          "22750",
+          1,
+          3.75,
+          3.75
+        ],
+        [
+          480558,
+          "2010-11-22",
+          "22603",
+          20,
+          0.85,
+          17.0
+        ],
+        [
+          484247,
+          "2010-11-23",
+          "22692",
+          2,
+          7.95,
+          15.9
+        ],
+        [
+          489353,
+          "2010-11-25",
+          "21232",
+          4,
+          1.25,
+          5.0
+        ],
+        [
+          493445,
+          "2010-11-26",
+          "84997A",
+          1,
+          3.75,
+          3.75
+        ],
+        [
+          500762,
+          "2010-11-30",
+          "22776",
+          2,
+          9.95,
+          19.9
+        ],
+        [
+          501937,
+          "2010-11-30",
+          "16238",
+          4,
+          0.21,
+          0.84
+        ]
+      ]
+    },
+    {
+      "id": "T20",
+      "type": "chart",
+      "start": "2011-01-01",
+      "until": "2011-02-01",
+      "format": "csv",
+      "per_month": 12,
+      "seed": 1863,
+      "rows": [
+        [
+          569249,
+          "2011-01-05",
+          "22520",
+          3,
+          0.85,
+          2.55
+        ],
+        [
+          569352,
+          "2011-01-05",
+          "22116",
+          1,
+          1.66,
+          1.66
+        ],
+        [
+          573444,
+          "2011-01-07",
+          "84826",
+          60,
+          0.21,
+          12.6
+        ],
+        [
+          577240,
+          "2011-01-10",
+          "20674",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          577616,
+          "2011-01-11",
+          "22881",
+          16,
+          2.17,
+          34.72
+        ],
+        [
+          580235,
+          "2011-01-12",
+          "10135",
+          7,
+          1.28,
+          8.96
+        ],
+        [
+          580663,
+          "2011-01-12",
+          "21626",
+          6,
+          1.95,
+          11.7
+        ],
+        [
+          589525,
+          "2011-01-19",
+          "35648",
+          2,
+          1.63,
+          3.26
+        ],
+        [
+          593233,
+          "2011-01-23",
+          "22111",
+          1,
+          4.95,
+          4.95
+        ],
+        [
+          593328,
+          "2011-01-23",
+          "90161B",
+          2,
+          4.95,
+          9.9
+        ],
+        [
+          597437,
+          "2011-01-26",
+          "22384",
+          1,
+          1.65,
+          1.65
+        ],
+        [
+          601515,
+          "2011-01-30",
+          "22627",
+          1,
+          8.5,
+          8.5
+        ]
+      ]
+    },
+    {
+      "id": "T21",
+      "type": "total",
+      "start": "2011-03-01",
+      "until": "2011-04-01",
+      "format": "xlsx",
+      "per_month": 14,
+      "seed": 1900,
+      "rows": [
+        [
+          632337,
+          "2011-03-02",
+          "22520",
+          3,
+          0.85,
+          2.55
+        ],
+        [
+          636428,
+          "2011-03-06",
+          "85123A",
+          7,
+          2.95,
+          20.65
+        ],
+        [
+          636533,
+          "2011-03-07",
+          "21668",
+          14,
+          2.46,
+          34.44
+        ],
+        [
+          644937,
+          "2011-03-14",
+          "22992",
+          12,
+          1.95,
+          23.4
+        ],
+        [
+          645679,
+          "2011-03-15",
+          "21216",
+          2,
+          10.79,
+          21.58
+        ],
+        [
+          645762,
+          "2011-03-15",
+          "21977",
+          1,
+          2.08,
+          2.08
+        ],
+        [
+          648676,
+          "2011-03-17",
+          "22197",
+          12,
+          1.63,
+          19.56
+        ],
+        [
+          649823,
+          "2011-03-18",
+          "22468",
+          1,
+          13.29,
+          13.29
+        ],
+        [
+          649938,
+          "2011-03-18",
+          "22089",
+          40,
+          2.55,
+          102.0
+        ],
+        [
+          652160,
+          "2011-03-21",
+          "20762",
+          4,
+          3.75,
+          15.0
+        ],
+        [
+          656764,
+          "2011-03-23",
+          "22041",
+          1,
+          4.96,
+          4.96
+        ],
+        [
+          663223,
+          "2011-03-29",
+          "20713",
+          3,
+          4.13,
+          12.39
+        ],
+        [
+          663338,
+          "2011-03-29",
+          "22568",
+          16,
+          3.75,
+          60.0
+        ],
+        [
+          667427,
+          "2011-03-31",
+          "22423",
+          3,
+          12.75,
+          38.25
+        ]
+      ]
+    },
+    {
+      "id": "T22",
+      "type": "grouped",
+      "start": "2011-05-01",
+      "until": "2011-06-01",
+      "format": "csv",
+      "per_month": 16,
+      "seed": 1937,
+      "rows": [
+        [
+          697851,
+          "2011-05-01",
+          "82482",
+          6,
+          2.55,
+          15.3
+        ],
+        [
+          699797,
+          "2011-05-04",
+          "22519",
+          3,
+          2.1,
+          6.3
+        ],
+        [
+          701327,
+          "2011-05-05",
+          "82600",
+          1,
+          2.1,
+          2.1
+        ],
+        [
+          705438,
+          "2011-05-08",
+          "22197",
+          2,
+          0.85,
+          1.7
+        ],
+        [
+          705523,
+          "2011-05-08",
+          "22423",
+          1,
+          12.75,
+          12.75
+        ],
+        [
+          708437,
+          "2011-05-10",
+          "23298",
+          6,
+          4.95,
+          29.7
+        ],
+        [
+          712321,
+          "2011-05-12",
+          "85099B",
+          100,
+          1.79,
+          179.0
+        ],
+        [
+          716525,
+          "2011-05-16",
+          "85099F",
+          10,
+          2.08,
+          20.8
+        ],
+        [
+          723062,
+          "2011-05-20",
+          "22383",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          723179,
+          "2011-05-20",
+          "23052",
+          2,
+          8.25,
+          16.5
+        ],
+        [
+          723434,
+          "2011-05-20",
+          "23170",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          726833,
+          "2011-05-23",
+          "22060",
+          4,
+          3.95,
+          15.8
+        ],
+        [
+          726928,
+          "2011-05-23",
+          "84987",
+          1,
+          3.75,
+          3.75
+        ],
+        [
+          727666,
+          "2011-05-24",
+          "23061",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          730064,
+          "2011-05-25",
+          "35916C",
+          -32,
+          0.0,
+          0.0
+        ],
+        [
+          734236,
+          "2011-05-31",
+          "22997",
+          1,
+          0.83,
+          0.83
+        ]
+      ]
+    },
+    {
+      "id": "T23",
+      "type": "ranking",
+      "start": "2011-07-01",
+      "until": "2011-08-01",
+      "format": "csv",
+      "per_month": 18,
+      "seed": 1974,
+      "rows": [
+        [
+          772410,
+          "2011-07-03",
+          "23284",
+          3,
+          7.95,
+          23.85
+        ],
+        [
+          774293,
+          "2011-07-04",
+          "16236",
+          2,
+          0.21,
+          0.42
+        ],
+        [
+          774388,
+          "2011-07-04",
+          "22327",
+          4,
+          2.95,
+          11.8
+        ],
+        [
+          776214,
+          "2011-07-05",
+          "22950",
+          12,
+          1.45,
+          17.4
+        ],
+        [
+          776642,
+          "2011-07-05",
+          "20617",
+          1,
+          0.83,
+          0.83
+        ],
+        [
+          779387,
+          "2011-07-07",
+          "22348",
+          12,
+          0.85,
+          10.2
+        ],
+        [
+          780862,
+          "2011-07-07",
+          "23066",
+          4,
+          8.25,
+          33.0
+        ],
+        [
+          781261,
+          "2011-07-08",
+          "23202",
+          10,
+          2.08,
+          20.8
+        ],
+        [
+          781637,
+          "2011-07-08",
+          "22384",
+          -1,
+          1.65,
+          -1.65
+        ],
+        [
+          785465,
+          "2011-07-12",
+          "22041",
+          3,
+          4.96,
+          14.88
+        ],
+        [
+          788571,
+          "2011-07-14",
+          "22355",
+          10,
+          0.85,
+          8.5
+        ],
+        [
+          792267,
+          "2011-07-17",
+          "20977",
+          2,
+          1.25,
+          2.5
+        ],
+        [
+          796463,
+          "2011-07-20",
+          "22457",
+          48,
+          2.55,
+          122.4
+        ],
+        [
+          796578,
+          "2011-07-20",
+          "21212",
+          10,
+          0.55,
+          5.5
+        ],
+        [
+          802675,
+          "2011-07-25",
+          "21670",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          803820,
+          "2011-07-25",
+          "84920",
+          1,
+          3.29,
+          3.29
+        ],
+        [
+          806071,
+          "2011-07-27",
+          "23201",
+          10,
+          2.08,
+          20.8
+        ],
+        [
+          810826,
+          "2011-07-31",
+          "21212",
+          360,
+          0.55,
+          198.0
+        ]
+      ]
+    },
+    {
+      "id": "T24",
+      "type": "growth",
+      "start": "2011-09-01",
+      "until": "2011-10-01",
+      "format": "xlsx",
+      "per_month": 12,
+      "seed": 2011,
+      "rows": [
+        [
+          850279,
+          "2011-09-04",
+          "22158",
+          12,
+          2.95,
+          35.4
+        ],
+        [
+          854566,
+          "2011-09-07",
+          "23407",
+          1,
+          16.63,
+          16.63
+        ],
+        [
+          859472,
+          "2011-09-09",
+          "21723",
+          1,
+          1.63,
+          1.63
+        ],
+        [
+          861021,
+          "2011-09-11",
+          "21829",
+          36,
+          0.21,
+          7.56
+        ],
+        [
+          869964,
+          "2011-09-16",
+          "35598D",
+          24,
+          0.65,
+          15.6
+        ],
+        [
+          876623,
+          "2011-09-21",
+          "22383",
+          3,
+          1.65,
+          4.95
+        ],
+        [
+          877876,
+          "2011-09-21",
+          "22865",
+          3,
+          2.1,
+          6.3
+        ],
+        [
+          880803,
+          "2011-09-22",
+          "22304",
+          6,
+          2.55,
+          15.3
+        ],
+        [
+          881656,
+          "2011-09-23",
+          "84509C",
+          2,
+          3.75,
+          7.5
+        ],
+        [
+          885149,
+          "2011-09-25",
+          "22959",
+          25,
+          0.42,
+          10.5
+        ],
+        [
+          891882,
+          "2011-09-28",
+          "23390",
+          1,
+          8.29,
+          8.29
+        ],
+        [
+          896054,
+          "2011-09-30",
+          "21499",
+          25,
+          0.42,
+          10.5
+        ]
+      ]
+    },
+    {
+      "id": "T25",
+      "type": "chart",
+      "start": "2009-12-01",
+      "until": "2010-02-01",
+      "format": "csv",
+      "per_month": 14,
+      "seed": 2048,
+      "rows": [
+        [
+          63,
+          "2009-12-01",
+          "84031B",
+          56,
+          3.0,
+          168.0
+        ],
+        [
+          1914,
+          "2009-12-01",
+          "20866",
+          2,
+          2.57,
+          5.14
+        ],
+        [
+          3888,
+          "2009-12-02",
+          "21252",
+          1,
+          2.95,
+          2.95
+        ],
+        [
+          3993,
+          "2009-12-02",
+          "21246",
+          2,
+          4.95,
+          9.9
+        ],
+        [
+          10033,
+          "2009-12-04",
+          "21396",
+          2,
+          3.43,
+          6.86
+        ],
+        [
+          10128,
+          "2009-12-04",
+          "21879",
+          1,
+          1.7,
+          1.7
+        ],
+        [
+          14637,
+          "2009-12-07",
+          "82581",
+          2,
+          0.55,
+          1.1
+        ],
+        [
+          15862,
+          "2009-12-07",
+          "85171",
+          1,
+          2.55,
+          2.55
+        ],
+        [
+          18976,
+          "2009-12-08",
+          "79302M",
+          1,
+          6.04,
+          6.04
+        ],
+        [
+          19723,
+          "2009-12-09",
+          "21777",
+          2,
+          7.95,
+          15.9
+        ],
+        [
+          21370,
+          "2009-12-09",
+          "20981",
+          24,
+          0.85,
+          20.4
+        ],
+        [
+          36469,
+          "2009-12-16",
+          "22203",
+          1,
+          7.78,
+          7.78
+        ],
+        [
+          36572,
+          "2009-12-16",
+          "85099F",
+          1,
+          4.3,
+          4.3
+        ],
+        [
+          41127,
+          "2009-12-18",
+          "20749",
+          1,
+          17.35,
+          17.35
+        ],
+        [
+          45638,
+          "2010-01-04",
+          "47578A",
+          6,
+          0.85,
+          5.1
+        ],
+        [
+          45723,
+          "2010-01-04",
+          "35990",
+          2,
+          0.0,
+          0.0
+        ],
+        [
+          48637,
+          "2010-01-08",
+          "21333",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          49862,
+          "2010-01-11",
+          "84596G",
+          3,
+          1.7,
+          5.1
+        ],
+        [
+          49979,
+          "2010-01-11",
+          "21186",
+          4,
+          3.43,
+          13.72
+        ],
+        [
+          52121,
+          "2010-01-11",
+          "22132",
+          1,
+          1.66,
+          1.66
+        ],
+        [
+          56373,
+          "2010-01-14",
+          "21077",
+          2,
+          0.85,
+          1.7
+        ],
+        [
+          56725,
+          "2010-01-14",
+          "21894",
+          60,
+          1.06,
+          63.6
+        ],
+        [
+          57970,
+          "2010-01-17",
+          "20675",
+          3,
+          1.25,
+          3.75
+        ],
+        [
+          63262,
+          "2010-01-20",
+          "21612",
+          1,
+          2.95,
+          2.95
+        ],
+        [
+          63379,
+          "2010-01-20",
+          "72803B",
+          -1,
+          4.25,
+          -4.25
+        ],
+        [
+          67466,
+          "2010-01-24",
+          "20979",
+          4,
+          1.25,
+          5.0
+        ],
+        [
+          70264,
+          "2010-01-26",
+          "21294",
+          7,
+          1.25,
+          8.75
+        ],
+        [
+          74460,
+          "2010-01-29",
+          "85014B",
+          1,
+          5.95,
+          5.95
+        ]
+      ]
+    },
+    {
+      "id": "T26",
+      "type": "total",
+      "start": "2010-05-01",
+      "until": "2010-07-01",
+      "format": "csv",
+      "per_month": 16,
+      "seed": 2085,
+      "rows": [
+        [
+          182450,
+          "2010-05-02",
+          "22195",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          186254,
+          "2010-05-06",
+          "22627",
+          1,
+          8.5,
+          8.5
+        ],
+        [
+          186602,
+          "2010-05-06",
+          "21130",
+          6,
+          3.45,
+          20.7
+        ],
+        [
+          191456,
+          "2010-05-10",
+          "21870",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          195252,
+          "2010-05-12",
+          "82484",
+          2,
+          6.45,
+          12.9
+        ],
+        [
+          195349,
+          "2010-05-12",
+          "48187",
+          3,
+          7.49,
+          22.47
+        ],
+        [
+          197683,
+          "2010-05-14",
+          "48187",
+          -2,
+          7.49,
+          -14.98
+        ],
+        [
+          198346,
+          "2010-05-16",
+          "22554",
+          6,
+          1.65,
+          9.9
+        ],
+        [
+          202973,
+          "2010-05-19",
+          "21108",
+          1,
+          5.06,
+          5.06
+        ],
+        [
+          203370,
+          "2010-05-19",
+          "84963A",
+          1,
+          49.95,
+          49.95
+        ],
+        [
+          207039,
+          "2010-05-23",
+          "20724",
+          10,
+          0.85,
+          8.5
+        ],
+        [
+          207574,
+          "2010-05-23",
+          "22625",
+          1,
+          8.5,
+          8.5
+        ],
+        [
+          210376,
+          "2010-05-25",
+          "82551",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          214124,
+          "2010-05-27",
+          "21509",
+          12,
+          0.42,
+          5.04
+        ],
+        [
+          214469,
+          "2010-05-27",
+          "22556",
+          5,
+          1.65,
+          8.25
+        ],
+        [
+          214572,
+          "2010-05-27",
+          "22082",
+          20,
+          1.65,
+          33.0
+        ],
+        [
+          219466,
+          "2010-06-03",
+          "21669",
+          192,
+          1.06,
+          203.52
+        ],
+        [
+          221035,
+          "2010-06-04",
+          "21201",
+          2,
+          2.55,
+          5.1
+        ],
+        [
+          225631,
+          "2010-06-07",
+          "22296",
+          5,
+          1.65,
+          8.25
+        ],
+        [
+          228725,
+          "2010-06-08",
+          "22171",
+          1,
+          16.98,
+          16.98
+        ],
+        [
+          229970,
+          "2010-06-09",
+          "82600",
+          2,
+          2.1,
+          4.2
+        ],
+        [
+          232033,
+          "2010-06-11",
+          "85099B",
+          60,
+          1.65,
+          99.0
+        ],
+        [
+          232128,
+          "2010-06-11",
+          "35810A",
+          1,
+          4.21,
+          4.21
+        ],
+        [
+          236637,
+          "2010-06-14",
+          "10125",
+          1,
+          1.66,
+          1.66
+        ],
+        [
+          237862,
+          "2010-06-15",
+          "M",
+          -1,
+          207.89,
+          -207.89
+        ],
+        [
+          237979,
+          "2010-06-15",
+          "84978",
+          2,
+          2.51,
+          5.02
+        ],
+        [
+          241262,
+          "2010-06-17",
+          "21210",
+          1,
+          2.98,
+          2.98
+        ],
+        [
+          241379,
+          "2010-06-17",
+          "47570B",
+          4,
+          10.65,
+          42.6
+        ],
+        [
+          245466,
+          "2010-06-22",
+          "84766",
+          24,
+          4.95,
+          118.8
+        ],
+        [
+          248469,
+          "2010-06-24",
+          "84986b",
+          1,
+          2.98,
+          2.98
+        ],
+        [
+          252264,
+          "2010-06-28",
+          "84510A",
+          10,
+          1.25,
+          12.5
+        ],
+        [
+          256460,
+          "2010-06-30",
+          "22139",
+          3,
+          4.95,
+          14.85
+        ]
+      ]
+    },
+    {
+      "id": "T27",
+      "type": "grouped",
+      "start": "2010-09-01",
+      "until": "2010-11-01",
+      "format": "xlsx",
+      "per_month": 18,
+      "seed": 2122,
+      "rows": [
+        [
+          324196,
+          "2010-09-01",
+          "84596F",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          326111,
+          "2010-09-02",
+          "22646",
+          1,
+          3.36,
+          3.36
+        ],
+        [
+          329082,
+          "2010-09-06",
+          "22145",
+          1,
+          4.21,
+          4.21
+        ],
+        [
+          329199,
+          "2010-09-06",
+          "37448",
+          1,
+          3.36,
+          3.36
+        ],
+        [
+          330946,
+          "2010-09-07",
+          "22666",
+          1,
+          5.91,
+          5.91
+        ],
+        [
+          331608,
+          "2010-09-08",
+          "22147",
+          2,
+          1.45,
+          2.9
+        ],
+        [
+          331713,
+          "2010-09-08",
+          "21592",
+          3,
+          1.25,
+          3.75
+        ],
+        [
+          333794,
+          "2010-09-09",
+          "21671",
+          6,
+          1.25,
+          7.5
+        ],
+        [
+          337190,
+          "2010-09-13",
+          "22301",
+          1,
+          2.55,
+          2.55
+        ],
+        [
+          338118,
+          "2010-09-13",
+          "21324",
+          3,
+          2.95,
+          8.85
+        ],
+        [
+          342459,
+          "2010-09-16",
+          "22539",
+          24,
+          0.42,
+          10.08
+        ],
+        [
+          346346,
+          "2010-09-20",
+          "22551",
+          1,
+          1.65,
+          1.65
+        ],
+        [
+          351544,
+          "2010-09-23",
+          "84840",
+          2,
+          8.5,
+          17.0
+        ],
+        [
+          360607,
+          "2010-09-28",
+          "47591D",
+          2,
+          1.95,
+          3.9
+        ],
+        [
+          361852,
+          "2010-09-29",
+          "22383",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          361949,
+          "2010-09-29",
+          "22619",
+          4,
+          3.75,
+          15.0
+        ],
+        [
+          362680,
+          "2010-09-29",
+          "21984",
+          6,
+          0.29,
+          1.74
+        ],
+        [
+          364003,
+          "2010-09-30",
+          "22064",
+          6,
+          1.65,
+          9.9
+        ],
+        [
+          369117,
+          "2010-10-03",
+          "72815",
+          4,
+          3.75,
+          15.0
+        ],
+        [
+          372854,
+          "2010-10-05",
+          "21669",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          373601,
+          "2010-10-05",
+          "22553",
+          1,
+          1.65,
+          1.65
+        ],
+        [
+          375082,
+          "2010-10-06",
+          "22158",
+          16,
+          2.95,
+          47.2
+        ],
+        [
+          384674,
+          "2010-10-11",
+          "21381",
+          1,
+          1.69,
+          1.69
+        ],
+        [
+          385821,
+          "2010-10-11",
+          "21429",
+          8,
+          1.65,
+          13.2
+        ],
+        [
+          388935,
+          "2010-10-13",
+          "22271",
+          10,
+          2.95,
+          29.5
+        ],
+        [
+          389760,
+          "2010-10-13",
+          "22385",
+          2,
+          1.95,
+          3.9
+        ],
+        [
+          393076,
+          "2010-10-15",
+          "84947",
+          72,
+          1.06,
+          76.32
+        ],
+        [
+          397769,
+          "2010-10-17",
+          "82484",
+          2,
+          6.45,
+          12.9
+        ],
+        [
+          402107,
+          "2010-10-19",
+          "20749",
+          2,
+          7.95,
+          15.9
+        ],
+        [
+          404784,
+          "2010-10-20",
+          "20676",
+          1,
+          1.25,
+          1.25
+        ],
+        [
+          414950,
+          "2010-10-26",
+          "22318",
+          2,
+          5.91,
+          11.82
+        ],
+        [
+          415705,
+          "2010-10-26",
+          "22633",
+          1,
+          2.1,
+          2.1
+        ],
+        [
+          417699,
+          "2010-10-27",
+          "84947",
+          6,
+          1.25,
+          7.5
+        ],
+        [
+          418611,
+          "2010-10-27",
+          "47591D",
+          8,
+          1.95,
+          15.6
+        ],
+        [
+          419844,
+          "2010-10-28",
+          "22789",
+          36,
+          1.65,
+          59.4
+        ],
+        [
+          420242,
+          "2010-10-28",
+          "21123",
+          2,
+          1.25,
+          2.5
+        ]
+      ]
+    },
+    {
+      "id": "T28",
+      "type": "ranking",
+      "start": "2011-01-01",
+      "until": "2011-03-01",
+      "format": "csv",
+      "per_month": 12,
+      "seed": 2159,
+      "rows": [
+        [
+          574827,
+          "2011-01-09",
+          "21733",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          575672,
+          "2011-01-10",
+          "22674",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          578766,
+          "2011-01-11",
+          "22736",
+          1,
+          2.46,
+          2.46
+        ],
+        [
+          579933,
+          "2011-01-12",
+          "21156",
+          1,
+          1.95,
+          1.95
+        ],
+        [
+          582607,
+          "2011-01-14",
+          "21928",
+          1,
+          4.96,
+          4.96
+        ],
+        [
+          583852,
+          "2011-01-16",
+          "22346",
+          30,
+          0.21,
+          6.3
+        ],
+        [
+          584084,
+          "2011-01-16",
+          "22382",
+          10,
+          1.65,
+          16.5
+        ],
+        [
+          586118,
+          "2011-01-17",
+          "84707A",
+          1,
+          5.79,
+          5.79
+        ],
+        [
+          589190,
+          "2011-01-19",
+          "84692",
+          3,
+          0.83,
+          2.49
+        ],
+        [
+          593686,
+          "2011-01-23",
+          "22250",
+          6,
+          0.85,
+          5.1
+        ],
+        [
+          595005,
+          "2011-01-24",
+          "90214J",
+          1,
+          0.83,
+          0.83
+        ],
+        [
+          597199,
+          "2011-01-26",
+          "22133",
+          3,
+          0.85,
+          2.55
+        ],
+        [
+          603127,
+          "2011-02-01",
+          "85123A",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          606976,
+          "2011-02-03",
+          "21116",
+          1,
+          4.95,
+          4.95
+        ],
+        [
+          607638,
+          "2011-02-04",
+          "22241",
+          4,
+          1.25,
+          5.0
+        ],
+        [
+          607723,
+          "2011-02-04",
+          "21221",
+          10,
+          1.25,
+          12.5
+        ],
+        [
+          610121,
+          "2011-02-08",
+          "22668",
+          5,
+          2.95,
+          14.75
+        ],
+        [
+          614725,
+          "2011-02-14",
+          "22969",
+          24,
+          1.45,
+          34.8
+        ],
+        [
+          619631,
+          "2011-02-17",
+          "22289",
+          2,
+          1.25,
+          2.5
+        ],
+        [
+          621262,
+          "2011-02-20",
+          "22720",
+          3,
+          4.95,
+          14.85
+        ],
+        [
+          621379,
+          "2011-02-20",
+          "22789",
+          2,
+          1.95,
+          3.9
+        ],
+        [
+          625466,
+          "2011-02-23",
+          "85049H",
+          2,
+          1.25,
+          2.5
+        ],
+        [
+          628469,
+          "2011-02-27",
+          "22629",
+          5,
+          1.95,
+          9.75
+        ],
+        [
+          628572,
+          "2011-02-27",
+          "82494L",
+          2,
+          2.95,
+          5.9
+        ]
+      ]
+    },
+    {
+      "id": "T29",
+      "type": "growth",
+      "start": "2011-05-01",
+      "until": "2011-07-01",
+      "format": "csv",
+      "per_month": 14,
+      "seed": 2196,
+      "rows": [
+        [
+          699093,
+          "2011-05-03",
+          "23066",
+          1,
+          16.63,
+          16.63
+        ],
+        [
+          699188,
+          "2011-05-03",
+          "22383",
+          1,
+          4.13,
+          4.13
+        ],
+        [
+          701538,
+          "2011-05-05",
+          "20676",
+          4,
+          2.46,
+          9.84
+        ],
+        [
+          705227,
+          "2011-05-08",
+          "85185D",
+          1,
+          2.95,
+          2.95
+        ],
+        [
+          708228,
+          "2011-05-10",
+          "20727",
+          20,
+          1.65,
+          33.0
+        ],
+        [
+          708333,
+          "2011-05-10",
+          "48194",
+          2,
+          7.95,
+          15.9
+        ],
+        [
+          712425,
+          "2011-05-12",
+          "22413",
+          1,
+          2.95,
+          2.95
+        ],
+        [
+          722828,
+          "2011-05-19",
+          "22697",
+          6,
+          2.95,
+          17.7
+        ],
+        [
+          722933,
+          "2011-05-19",
+          "21878",
+          5,
+          0.85,
+          4.25
+        ],
+        [
+          723766,
+          "2011-05-20",
+          "22027",
+          12,
+          0.42,
+          5.04
+        ],
+        [
+          727162,
+          "2011-05-23",
+          "84913B",
+          2,
+          3.29,
+          6.58
+        ],
+        [
+          730760,
+          "2011-05-26",
+          "23298",
+          3,
+          4.95,
+          14.85
+        ],
+        [
+          731935,
+          "2011-05-27",
+          "22961",
+          12,
+          1.45,
+          17.4
+        ],
+        [
+          734164,
+          "2011-05-31",
+          "85049G",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          739070,
+          "2011-06-05",
+          "POST",
+          4,
+          18.0,
+          72.0
+        ],
+        [
+          743531,
+          "2011-06-08",
+          "15058A",
+          1,
+          7.95,
+          7.95
+        ],
+        [
+          747335,
+          "2011-06-10",
+          "22664",
+          5,
+          2.1,
+          10.5
+        ],
+        [
+          750537,
+          "2011-06-13",
+          "21137",
+          2,
+          7.46,
+          14.92
+        ],
+        [
+          754228,
+          "2011-06-16",
+          "22365",
+          2,
+          7.95,
+          15.9
+        ],
+        [
+          754333,
+          "2011-06-16",
+          "23184",
+          4,
+          4.95,
+          19.8
+        ],
+        [
+          759227,
+          "2011-06-20",
+          "85099F",
+          400,
+          1.79,
+          716.0
+        ],
+        [
+          760821,
+          "2011-06-21",
+          "20719",
+          3,
+          0.85,
+          2.55
+        ],
+        [
+          761339,
+          "2011-06-21",
+          "84991",
+          3,
+          1.25,
+          3.75
+        ],
+        [
+          761674,
+          "2011-06-22",
+          "22709",
+          25,
+          0.42,
+          10.5
+        ],
+        [
+          765070,
+          "2011-06-24",
+          "79163",
+          6,
+          0.39,
+          2.34
+        ],
+        [
+          765426,
+          "2011-06-24",
+          "22766",
+          3,
+          2.95,
+          8.85
+        ],
+        [
+          768164,
+          "2011-06-28",
+          "22516",
+          6,
+          2.1,
+          12.6
+        ],
+        [
+          768532,
+          "2011-06-29",
+          "22487",
+          1,
+          9.95,
+          9.95
+        ]
+      ]
+    },
+    {
+      "id": "T30",
+      "type": "chart",
+      "start": "2011-09-01",
+      "until": "2011-11-01",
+      "format": "xlsx",
+      "per_month": 16,
+      "seed": 2233,
+      "rows": [
+        [
+          856472,
+          "2011-09-08",
+          "22906",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          856569,
+          "2011-09-08",
+          "21733",
+          4,
+          2.95,
+          11.8
+        ],
+        [
+          863135,
+          "2011-09-12",
+          "20712",
+          1,
+          2.08,
+          2.08
+        ],
+        [
+          866964,
+          "2011-09-14",
+          "21417",
+          1,
+          4.13,
+          4.13
+        ],
+        [
+          867731,
+          "2011-09-15",
+          "23344",
+          10,
+          2.08,
+          20.8
+        ],
+        [
+          870028,
+          "2011-09-16",
+          "21204",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          870133,
+          "2011-09-16",
+          "84030E",
+          4,
+          4.25,
+          17.0
+        ],
+        [
+          874737,
+          "2011-09-20",
+          "82483",
+          16,
+          5.95,
+          95.2
+        ],
+        [
+          875962,
+          "2011-09-21",
+          "23165",
+          -2,
+          1.45,
+          -2.9
+        ],
+        [
+          878876,
+          "2011-09-22",
+          "22195",
+          12,
+          1.65,
+          19.8
+        ],
+        [
+          879623,
+          "2011-09-22",
+          "23338",
+          12,
+          2.08,
+          24.96
+        ],
+        [
+          882917,
+          "2011-09-23",
+          "72225C",
+          72,
+          0.29,
+          20.88
+        ],
+        [
+          883742,
+          "2011-09-25",
+          "23045",
+          4,
+          4.15,
+          16.6
+        ],
+        [
+          890744,
+          "2011-09-28",
+          "72818",
+          11,
+          0.39,
+          4.29
+        ],
+        [
+          893996,
+          "2011-09-29",
+          "85178",
+          2,
+          1.25,
+          2.5
+        ],
+        [
+          894140,
+          "2011-09-29",
+          "22834",
+          2,
+          2.1,
+          4.2
+        ],
+        [
+          899054,
+          "2011-10-03",
+          "20974",
+          16,
+          0.55,
+          8.8
+        ],
+        [
+          903463,
+          "2011-10-05",
+          "23271",
+          16,
+          0.83,
+          13.28
+        ],
+        [
+          903578,
+          "2011-10-05",
+          "22385",
+          10,
+          2.08,
+          20.8
+        ],
+        [
+          907267,
+          "2011-10-06",
+          "22734",
+          4,
+          2.89,
+          11.56
+        ],
+        [
+          910465,
+          "2011-10-07",
+          "22386",
+          3,
+          4.13,
+          12.39
+        ],
+        [
+          919375,
+          "2011-10-12",
+          "20866",
+          12,
+          1.25,
+          15.0
+        ],
+        [
+          920868,
+          "2011-10-13",
+          "23414",
+          3,
+          9.95,
+          29.85
+        ],
+        [
+          925039,
+          "2011-10-16",
+          "23252",
+          1,
+          3.75,
+          3.75
+        ],
+        [
+          925122,
+          "2011-10-16",
+          "22961",
+          4,
+          1.45,
+          5.8
+        ],
+        [
+          928036,
+          "2011-10-17",
+          "72802B",
+          12,
+          4.25,
+          51.0
+        ],
+        [
+          932720,
+          "2011-10-19",
+          "23247",
+          4,
+          2.89,
+          11.56
+        ],
+        [
+          933975,
+          "2011-10-20",
+          "22487",
+          1,
+          9.95,
+          9.95
+        ],
+        [
+          945375,
+          "2011-10-26",
+          "82482",
+          4,
+          2.95,
+          11.8
+        ],
+        [
+          948261,
+          "2011-10-27",
+          "22615",
+          24,
+          0.39,
+          9.36
+        ],
+        [
+          952577,
+          "2011-10-30",
+          "21693",
+          7,
+          2.95,
+          20.65
+        ],
+        [
+          956268,
+          "2011-10-31",
+          "22798",
+          7,
+          5.79,
+          40.53
+        ]
+      ]
+    }
+  ]
+}

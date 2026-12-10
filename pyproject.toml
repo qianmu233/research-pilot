@@ -22,6 +22,8 @@ dependencies = [
 ]
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.8,<1"]
+mcp = ["mcp==1.30.0"]
+skills = ["PyYAML>=6,<7"]
 vector = ["fastembed>=0.7,<1", "psycopg[binary]>=3.2,<4", "pgvector>=0.4,<1"]
 chinese = ["research-pilot[vector]", "torch>=2.10,<2.11", "transformers>=5,<6"]
 
@@ -29,7 +31,7 @@ chinese = ["research-pilot[vector]", "torch>=2.10,<2.11", "transformers>=5,<6"]
 include = ["research_pilot*"]
 
 [tool.setuptools.package-data]
-research_pilot = ["embedding.lock.json", "embedding-zh.lock.json", "chat-tokenizer.lock.json", "chat-model.lock.json"]
+research_pilot = ["embedding.lock.json", "embedding-zh.lock.json", "chat-tokenizer.lock.json", "chat-model.lock.json", "public_workbench.html", "skills/*/SKILL.md", "skills/*/references/*.md", "skills/*/assets/*", "skills/policy.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

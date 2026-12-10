@@ -29,41 +29,69 @@ class ResearchState(TypedDict, total=False):
     trace: list[str]
     evidence_status: str
     research: dict
+    limits: dict
 
 
 def build_graph(model: ResearchModel, tools: SearchTools, settings: Settings, checkpointer,
                 on_step: Callable[[str, ResearchState], None] | None = None,
-                interrupt_before: list[str] | None = None, model_budget=None):
+                interrupt_before: list[str] | None = None, model_budget=None, io=None):
     """State flow: plan -> retrieve -> assess -> (retrieve | write) -> validate."""
 
     structured = getattr(model, "structured_research", False)
+    from .store import model_reservation
 
-    def generate(stage: str, state: ResearchState, payload: dict) -> dict:
+    reservation = model_reservation(settings)
+
+    def attempt(stage: str, state: ResearchState, payload: dict, schema=None, instruction="") -> dict:
         if model_budget is None:
             raise RuntimeError("PERSISTENT_MODEL_BUDGET_REQUIRED")
+        limit = state.get("limits", {}).get("model_calls", settings.max_model_calls)
+        reserved = int(settings.workbench_mode and stage != "write")
+        if settings.evidence_quality:
+            reserved = 0 if stage == "grounding" else 1 if stage == "write" else 2
         number, remaining = model_budget.reserve_model_call(
-            state["task_id"], stage, settings.max_model_calls, settings.task_timeout_seconds)
+            state["task_id"], stage, limit, settings.task_timeout_seconds,
+            keep_calls=reserved, **state.get("limits", {}).get("reservation", reservation))
         started = time.monotonic()
         usage, status = {}, "failed"
         try:
-            value, usage = model.generate(stage, payload, min(remaining, settings.step_timeout_seconds))
+            step_timeout = min(remaining, settings.step_timeout_seconds)
+
+            def invoke(timeout):
+                model_budget.check_cancelled(state["task_id"])
+                if schema is not None:
+                    return model.generate_multi(schema, instruction, payload, timeout)
+                return model.generate(stage, payload, timeout)
+
+            value, usage = io.call(step_timeout, invoke) if io is not None else invoke(step_timeout)
             if time.monotonic() - started >= min(remaining, settings.step_timeout_seconds):
                 raise TimeoutError("MODEL_DEADLINE_EXCEEDED")
             status = "completed"
             return value
         except Exception as exc:
             usage = getattr(exc, "usage", {})
+            if settings.evidence_quality:
+                usage = {**usage, "error_code": getattr(exc, "code", type(exc).__name__)}
             raise
         finally:
             model_budget.finish_model_call(state["task_id"], number, status,
                                            time.monotonic() - started, usage)
 
+    def generate(stage: str, state: ResearchState, payload: dict, schema=None, instruction="") -> dict:
+        from .local_llm import retry_provider
+
+        return retry_provider(lambda: attempt(stage, state, payload, schema, instruction), settings.evidence_quality)
+
     def plan(state: ResearchState) -> dict:
         if structured:
-            value = generate("plan", state, {"question": state["question"], "scope": state.get("scope", "")})
-            return {"queries": value["queries"][:1], "iteration": 0, "sources": [],
+            research = state.get("research", {})
+            context = research.get("skill", {}).get("prompt")
+            value = generate("plan", state, {"question": state["question"], "scope": state.get("scope", ""),
+                                             **({"skill_context": context} if context else {})})
+            return {"queries": value["queries"][:2 if settings.evidence_quality else 1],
+                    "iteration": 0, "sources": [],
                     "tool_errors": [], "trace": ["plan"], "evidence_status": "unassessed",
-                    "research": {"plan": value, "assessments": [], "citation_valid": False,
+                    "research": {**research, "plan": value, "assessments": [], "citation_valid": False,
                                  "facts_verified": False, "model": getattr(model, "identity", {}),
                                  "inference": {"temperature": 0, "reasoning_effort": "none",
                                      "context_tokens": settings.model_context_tokens,
@@ -75,14 +103,26 @@ def build_graph(model: ResearchModel, tools: SearchTools, settings: Settings, ch
                 "tool_errors": [], "trace": ["plan"], "evidence_status": "unassessed"}
 
     def retrieve(state: ResearchState) -> dict:
+        started = time.monotonic()
         iteration = state.get("iteration", 0) + 1
-        incoming, errors = tools.search(state["queries"], settings.max_sources)
+        scope = model_budget.retrieval_options(state["task_id"]) if settings.workbench_mode else {}
+
+        def search(_):
+            if model_budget is not None:
+                model_budget.check_cancelled(state["task_id"])
+            return tools.search(state["queries"], settings.max_sources, **scope)
+
+        timeout = settings.step_timeout_seconds
+        if model_budget is not None:
+            timeout = min(timeout, model_budget.remaining_seconds(state["task_id"], settings.task_timeout_seconds))
+        incoming, errors = io.call(timeout, search) if io is not None else search(timeout)
         sources = merge_sources(state.get("sources", []), incoming, settings.max_sources)
         extra = {}
         if structured:
             rounds = state["research"].get("retrieval_rounds", []) + [{
                 "iteration": iteration, "queries": state["queries"],
                 "incoming_count": len(incoming),
+                "elapsed_ms": round((time.monotonic() - started) * 1000, 2),
                 "new_source_ids": [s["source_id"] for s in sources[len(state.get("sources", [])):]],
             }]
             extra["research"] = {**state["research"], "retrieval_rounds": rounds}
@@ -92,6 +132,10 @@ def build_graph(model: ResearchModel, tools: SearchTools, settings: Settings, ch
 
     def assess(state: ResearchState) -> dict:
         if structured:
+            if settings.workbench_mode and state["iteration"] > 1 and not (
+                state["research"]["retrieval_rounds"][-1]["new_source_ids"]
+            ):
+                return {"queries": [], "trace": state["trace"] + ["assess:unchanged_evidence"]}
             from .local_llm import ModelContractError, evidence_payload
             value = generate("assess", state, {"question": state["question"],
                              "plan": state["research"]["plan"], "sources": evidence_payload(state["sources"])})
@@ -99,8 +143,13 @@ def build_graph(model: ResearchModel, tools: SearchTools, settings: Settings, ch
             if (set(value["source_ids"]) - allowed or
                     (value["sufficient"] and (not value["source_ids"] or value["missing_information"]))):
                 raise ModelContractError("INVALID_EVIDENCE_ASSESSMENT")
+            queries = [q[:300] for q in value["next_queries"] if q.strip()][:2]
+            if settings.workbench_mode:
+                from .research_agent import anchored_queries, new_queries
+                queries = new_queries(anchored_queries(queries, state["research"]["plan"]["queries"], []),
+                                      state["research"].get("retrieval_rounds", []))
             return {"research": {**state["research"], "assessments": state["research"]["assessments"] + [value]},
-                    "queries": [q[:300] for q in value["next_queries"] if q.strip()][:2],
+                    "queries": queries,
                     "trace": state["trace"] + [f"assess:model_{'sufficient' if value['sufficient'] else 'insufficient'}"],
                     "evidence_status": "unverified" if state["sources"] else "no_evidence"}
         # Quantity stops candidate collection; it cannot verify semantic answerability.
@@ -109,13 +158,19 @@ def build_graph(model: ResearchModel, tools: SearchTools, settings: Settings, ch
         ], "evidence_status": "unverified" if state["sources"] else "no_evidence"}
 
     def route(state: ResearchState) -> str:
+        limits = state.get("limits", {})
+        rounds = limits.get("rounds", settings.max_rounds)
         if structured:
             value = state["research"]["assessments"][-1]
+            no_new_sources = settings.workbench_mode and state["iteration"] > 1 and not (
+                state["research"]["retrieval_rounds"][-1]["new_source_ids"])
+            last_budget = settings.workbench_mode and state["iteration"] + 2 + int(settings.evidence_quality) >= limits.get(
+                "model_calls", settings.max_model_calls)
             return "write" if (value["sufficient"] or not state["queries"] or
-                               state["iteration"] >= settings.max_rounds) else "retrieve"
+                               state["iteration"] >= rounds or last_budget or no_new_sources) else "retrieve"
         if len(state["sources"]) >= settings.min_evidence:
             return "write"
-        if state["iteration"] >= settings.max_rounds:
+        if state["iteration"] >= rounds:
             return "write"
         return "retrieve"
 
@@ -133,7 +188,7 @@ def build_graph(model: ResearchModel, tools: SearchTools, settings: Settings, ch
     def validate(state: ResearchState) -> dict:
         ok, reason = validate_citations(state["report"], state["sources"])
         if structured:
-            from .local_llm import validate_structured_report
+            from .local_llm import render_report, validate_structured_report
             report = state["research"]["report"]
             if reason == "MISSING_CITATIONS" and not report["claims"] and report["answer_status"] == "insufficient_evidence":
                 ok, reason = True, "OK"
@@ -141,11 +196,33 @@ def build_graph(model: ResearchModel, tools: SearchTools, settings: Settings, ch
                 report, state["sources"], state["research"]["assessments"][-1])
             if structured_reason != "OK":
                 ok, reason = False, structured_reason
-            return {"report_status": "completed" if ok else "failed",
-                    "research": {**state["research"], "citation_valid": ok,
-                                 "validation_reason": reason, "facts_verified": False},
+            results = {}
+            research = state["research"]
+            if ok and settings.evidence_quality:
+                from .grounding import AUDIT_INSTRUCTIONS, GroundingAudit, check_report
+                from .multi_workflow import requested_dimensions
+                from .schema import StructuredReport
+
+                def check(payload):
+                    raw = generate("grounding", state, payload, GroundingAudit, AUDIT_INSTRUCTIONS)
+                    return GroundingAudit.model_validate(raw, strict=True)
+
+                grounded, audit = check_report(
+                    StructuredReport.model_validate(report), state["sources"], state["question"], state["scope"],
+                    requested_dimensions(state["scope"]), check)
+                report = grounded.model_dump()
+                research = {**research, "grounding": audit, "report": report}
+                results["report"] = render_report(report)
+            quality = "invalid" if not ok else "insufficient" if not state["sources"] else (
+                "full" if report["answer_status"] == "answered" else "partial")
+            return {**results, "report_status": "completed" if ok else "failed",
+                    "research": {**research, "citation_valid": ok,
+                                 "validation_reason": reason, "facts_verified": False,
+                                 **({"quality": quality} if settings.workbench_mode else {})},
                     "trace": state["trace"] + [f"validate:{reason}"]}
         return {"report_status": "completed" if ok else "failed",
+                **({"research": {**state.get("research", {}), "citation_valid": ok, "facts_verified": False, "validation_reason": reason}}
+                   if settings.workbench_mode else {}),
                 "trace": state["trace"] + [f"validate:{reason}"]}
 
     def observed(name: str, fn):

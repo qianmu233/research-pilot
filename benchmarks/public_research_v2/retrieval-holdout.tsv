@@ -1,0 +1,14 @@
+relevant_title	english_query	chinese_query
+AWS Transactional Outbox Pattern sample	What dual write problem does the AWS transactional outbox example address?	AWS 事务发件箱样例如何避免订单入库和事件发送分离导致的不一致？
+Redis XACK	What happens to a message ID in the Redis group pending list after XACK?	Redis XACK 确认消费者组消息会怎样修改 PEL？
+Redis Persistence	How does Redis choose between an RDB snapshot and an AOF log for durability?	Redis 的 RDB 和 AOF 分别保存哪类信息用于恢复？
+RabbitMQ Dead Letter Exchanges	Which events cause a RabbitMQ queue to dead letter a message?	RabbitMQ 消息在拒绝重入队或过期时如何进入死信交换机？
+LangChain Middleware	Which lifecycle hooks can intercept model or tool calls in LangChain middleware?	LangChain Middleware 在哪个调用阶段可以包裹模型请求？
+Docker Build Secrets	How can BuildKit read a build secret without putting a credential in image metadata?	Docker 构建时如何通过 secret mount 提供凭据？
+SGLang Observability	How can a deployment expose Prometheus serving metrics in SGLang?	SGLang 推理如何开启 Prometheus 可观测指标？
+vLLM Speculative Decoding	How does vLLM use a draft model to propose tokens during serving?	vLLM speculative decoding 在推理中用 draft model 做什么？
+Spring Boot Graceful Shutdown	What does the servlet server do with active requests during graceful shutdown?	Spring Boot 停机如何为在途 HTTP 请求留出处理时间？
+Docker Multi-stage Builds	How does COPY --from carry a binary from a builder to a smaller runtime image?	Docker 多阶段构建如何只将生成的二进制拷贝到最终镜像？
+Milvus Helm Cluster Deployment	Where does Milvus document the Helm repository and entry point for Kubernetes installation?	Milvus 在 Kubernetes 上安装时怎样添加 Helm chart 仓库？
+Kafka ZooKeeper to KRaft Migration	Where do I look for Kafka's migration from ZooKeeper to the KRaft controller?	Kafka 从 ZooKeeper 迁移时哪个文档说明 KRaft 控制器要求？
+	Paleoclimate tree ring width reconstruction for Andean glaciers	北宋铜钱的铸造合金成分与窑炉温度

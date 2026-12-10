@@ -5,6 +5,7 @@ import hashlib
 import html
 import itertools
 import json
+import operator
 import re
 import time
 from typing import Annotated, TypedDict
@@ -13,17 +14,19 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send, interrupt
 from openai import LengthFinishReasonError
 
+from . import controlled
 from .evidence import merge_sources, validate_citations
 from .local_llm import (
     ContextBudgetExceeded,
     ModelContractError,
     ProviderFailure,
     evidence_payload,
+    retry_provider,
     validate_structured_report,
 )
 from .multi_schema import EnterpriseReport, ReviewDecision, SupervisorPlan
 from .research_agent import MAX_ATTEMPTS, RETRYABLE, build_worker, missing_dimensions, new_queries
-from .store import ModelCallBudgetExceeded
+from .store import ModelCallBudgetExceeded, model_reservation
 
 SECTIONS = {
     "candidates": "候选技术方案",
@@ -50,10 +53,12 @@ class MultiState(TypedDict, total=False):
     question: str
     scope: str
     limits: dict
+    fixed_plan: list[dict]
     specs: list[dict]
     assignments: dict[str, dict]
     results: Annotated[dict[str, dict], merge_results]
     supplemented: bool
+    supplement_rounds: int
     sources: list[dict]
     tool_errors: list[str]
     evidence_status: str
@@ -61,13 +66,25 @@ class MultiState(TypedDict, total=False):
     report_status: str
     research: dict
     trace: list[str]
+    erp_plan: list[dict]
+    erp_registry: dict
+    erp_results: Annotated[dict, operator.or_]
+    business_report: str
+    table_plan: dict
 
 
 def execution_limits(settings) -> dict:
-    return {key: getattr(settings, key) for key in (
+    limits = {key: getattr(settings, key) for key in (
         "max_model_calls", "task_timeout_seconds", "step_timeout_seconds", "max_rounds",
         "max_sources", "multi_max_subtasks", "multi_max_concurrency",
     )}
+    if settings.workbench_mode:
+        limits.update(workbench_mode=True, max_supplement_rounds=settings.max_supplement_rounds)
+    if settings.evidence_quality:
+        limits["evidence_quality"] = True
+    if settings.task_max_token_units or settings.task_max_estimated_usd:
+        limits["reservation"] = model_reservation(settings)
+    return limits
 
 
 def comparison_targets(question: str) -> list[str]:
@@ -117,6 +134,36 @@ def plan_specs(task_id: str, plan: SupervisorPlan, limit: int, *, targets=(),
         subtask_id = "R-" + hashlib.sha256(f"{task_id}:{identity}".encode()).hexdigest()[:20]
         specs.setdefault(subtask_id, {"id": subtask_id, **spec})
     return list(specs.values())
+
+
+def cover_plan(plan: SupervisorPlan, projects: list[str], dimensions: list[str], scope: str, limit: int, mentions):
+    """Reuse the model's project queries while enforcing coverage of explicit candidates."""
+    if not 2 <= len(projects) <= limit:
+        planned = [s.model_dump() for s in plan.subtasks[:limit]]
+    else:
+        planned = []
+        for project in projects:
+            ranked = sorted(plan.subtasks, key=lambda item: project not in mentions(item.objective))
+            queries = list(dict.fromkeys(
+                query for item in ranked for query in item.queries if set(mentions(query)) == {project}
+            ))[:2]
+            planned.append({"objective": project, "scope": scope[:300] or project,
+                            "dimensions": dimensions or ["资料要点"], "constraints": [],
+                            "queries": queries or [f"{project} {' '.join(dimensions)}"[:300]]})
+    used = []
+    distinct = []
+    for spec in planned:
+        fresh = new_queries(spec["queries"], used)
+        if fresh:
+            distinct.append({**spec, "queries": fresh})
+            used.append({"queries": fresh})
+    available = {d for item in distinct for d in item["dimensions"]}
+    for d in dimensions:
+        if d not in available:
+            smallest = min(distinct, key=lambda item: len(item["dimensions"]))
+            if len(smallest["dimensions"]) < 8:
+                smallest["dimensions"].append(d)
+    return SupervisorPlan.model_validate({"subtasks": distinct or planned[:1]})
 
 
 def collect_evidence(specs: list[dict], results: dict, limit: int) -> list[dict]:
@@ -189,19 +236,23 @@ def render_enterprise(report: EnterpriseReport, sources: list[dict], gaps: list[
     return "\n".join(lines)
 
 
-def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=None):
-    def generate(state, stage, schema, instruction, payload, *, subtask_id=None, keep_calls=0):
+def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=None, *, erp=None, share_erp=False,
+                      sandbox=None, share_sandbox_plan=False):
+    def attempt(state, stage, schema, instruction, payload, *, subtask_id=None, keep_calls=0):
         limits = state["limits"]
         number, remaining = store.reserve_model_call(
             state["task_id"], stage, limits["max_model_calls"], limits["task_timeout_seconds"],
-            subtask_id=subtask_id, keep_calls=keep_calls,
+            subtask_id=subtask_id, keep_calls=keep_calls, **limits.get("reservation", {}),
         )
         timeout = min(remaining, limits["step_timeout_seconds"])
         started = time.monotonic()
         status, usage = "failed", {}
         try:
-            raw, usage = io.call(timeout, lambda remaining:
-                                 model.generate_multi(schema, instruction, payload, remaining))
+            def invoke(remaining):
+                store.check_cancelled(state["task_id"])
+                return model.generate_multi(schema, instruction, payload, remaining)
+
+            raw, usage = io.call(timeout, invoke)
             if time.monotonic() - started >= timeout:
                 raise TimeoutError("MODEL_DEADLINE_EXCEEDED")
             parsed = schema.model_validate(raw, strict=True)
@@ -220,10 +271,36 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
             raise
         except Exception as exc:
             usage = getattr(exc, "usage", usage)
+            if limits.get("evidence_quality"):
+                usage = {**usage, "error_code": getattr(exc, "code", type(exc).__name__)}
             raise
         finally:
             store.finish_model_call(state["task_id"], number, status,
                                     time.monotonic() - started, usage)
+
+    def generate(state, stage, schema, instruction, payload, *, subtask_id=None, keep_calls=0):
+        context = state.get("research", {}).get("skill", {}).get("prompt")
+        if stage == "supervisor" and context:
+            payload = {**payload, "skill_context": context}
+        return retry_provider(lambda: attempt(state, stage, schema, instruction, payload,
+                                              subtask_id=subtask_id, keep_calls=keep_calls),
+                              state["limits"].get("evidence_quality"))
+
+    def call_model(state, stage, operation):
+        limits = state["limits"]
+        number, remaining = store.reserve_model_call(state["task_id"], stage, limits["max_model_calls"],
+                                                    limits["task_timeout_seconds"], **limits.get("reservation", {}))
+        started = time.monotonic()
+        status, usage = "failed", {}
+        try:
+            result, usage = io.call(min(remaining, limits["step_timeout_seconds"]), operation)
+            status = "completed"
+            return result
+        except ProviderFailure as exc:
+            usage = exc.usage
+            raise
+        finally:
+            store.finish_model_call(state["task_id"], number, status, time.monotonic() - started, usage)
 
     worker = build_worker(tools, store, generate, io)
 
@@ -232,23 +309,88 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
 
     def supervisor(state: MultiState) -> dict:
         limit = state["limits"]["multi_max_subtasks"]
+        quality = state["limits"].get("evidence_quality")
         targets = comparison_targets(state["question"])
         dimensions = requested_dimensions(state["scope"])
-        plan = generate(
-            state, "supervisor", SupervisorPlan,
+        fixed = state.get("fixed_plan")
+        corpus = getattr(tools.local, "corpus", None)
+        projects = list(corpus.project_mentions(state["question"])) if quality and corpus else []
+        strategy = state["limits"].get("planning_strategy")
+        if strategy:
+            proposed = None
+            origin = "generic_template" if strategy == "generic_fixed" else "controlled_model"
+            if strategy == "controlled":
+                try:
+                    proposed = generate(
+                        state, "supervisor", controlled.ControlledPlan, controlled.PLAN_INSTRUCTION,
+                        {"question": state["question"], "scope": state["scope"],
+                         "required_dimensions": dimensions, "required_entities": projects,
+                         "templates": controlled.TEMPLATES}, keep_calls=3,
+                    )
+                except (ModelCallBudgetExceeded, ContextBudgetExceeded, ModelContractError):
+                    origin = "controlled_template_fallback"
+                except ProviderFailure as exc:
+                    if exc.code not in {"MODEL_JSON_SCHEMA_INVALID", "MODEL_OUTPUT_TRUNCATED", "MODEL_EMPTY_RESPONSE"}:
+                        raise
+                    origin = "controlled_template_fallback"
+            plan, groups, requirements = controlled.plan_work(
+                state["question"], state["scope"], dimensions, projects, limit, proposed,
+            )
+            specs = plan_specs(state["task_id"], plan, limit)
+            if len(specs) != len(groups):
+                raise ModelContractError("DUPLICATE_CONTROLLED_SPECS")
+            for spec, cells in zip(specs, groups, strict=True):
+                spec["cells"] = cells
+            return {"specs": specs, "assignments": {
+                        spec["id"]: {"generation": 0, "queries": spec["queries"]} for spec in specs},
+                    "research": {**state.get("research", {}), "plan_origin": origin,
+                                 "strategy": strategy, "requirements": requirements},
+                    "trace": append(state, f"supervisor_{strategy}:{len(specs)}")}
+        instruction = (
+            "每个子任务负责可独立查证的对象或方向。用短查询词组，含产品和必要的英文术语。"
+            "涉及多个明确的产品则覆盖全部产品，避免用一条查询同时检索多个项目。"
+            "使用 scope 中原始维度名称，不增加新目标，也不安排综合总结子任务。"
+            "每个子任务必填 objective、scope、dimensions、constraints、queries。"
+            "无附加约束时 constraints 为空数组。queries 恰好一至两条，计划总数不超过 max_subtasks。"
+        ) if quality else (
             "动态拆分企业研究问题。比较具名候选时优先按候选拆分，每个候选的所有要求维度放在同一子任务中，"
             "首条查询使用候选名称。没有具名候选时按相互独立的主题拆分。"
             "集中对比由汇总节点完成，计划中不要额外添加综合对比任务或重复候选。"
-            "沿用用户的维度名称与约束，不新增技术指标、法规或时间限制。最多max_subtasks个子任务。",
-            {"question": state["question"], "scope": state["scope"], "max_subtasks": limit,
-             "explicit_targets": targets, "explicit_dimensions": dimensions},
-            keep_calls=2,
+            "沿用用户的维度名称与约束，不新增技术指标、法规或时间限制。最多max_subtasks个子任务。"
         )
-        specs = plan_specs(state["task_id"], plan, limit, targets=targets,
+        origin = "fixed" if fixed else "model"
+        if fixed:
+            plan = SupervisorPlan.model_validate({"subtasks": fixed})
+        else:
+            try:
+                plan = generate(
+                    state, "supervisor", SupervisorPlan, instruction,
+                    {"question": state["question"], "scope": state["scope"], "max_subtasks": limit,
+                     "explicit_targets": projects or targets, "explicit_dimensions": dimensions},
+                    keep_calls=2 + int(bool(quality)),
+                )
+            except ProviderFailure as exc:
+                if not quality or exc.code not in {"MODEL_JSON_SCHEMA_INVALID", "MODEL_EMPTY_RESPONSE"}:
+                    raise
+                origin = "document_catalog_fallback"
+                seeds = projects[:limit] or [state["question"][:240]]
+                plan = SupervisorPlan.model_validate({"subtasks": [
+                    {"objective": seed, "scope": state["scope"][:300] or seed,
+                     "dimensions": dimensions or ["资料要点"], "constraints": [],
+                     "queries": [f"{seed} {' '.join(dimensions)}"[:300]]}
+                    for seed in seeds
+                ]})
+        if quality and not fixed and corpus is not None:
+            plan = cover_plan(plan, projects, dimensions, state["scope"], limit, corpus.project_mentions)
+        specs = plan_specs(state["task_id"], plan, limit, targets=targets if not fixed and not quality else (),
                            dimensions=dimensions, scope=state["scope"])
         assignments = {spec["id"]: {"generation": 0, "queries": spec["queries"]} for spec in specs}
+        phase = {"fixed": "supervisor_fixed", "model": "supervisor",
+                 "document_catalog_fallback": "supervisor_fallback"}[origin]
         return {"specs": specs, "assignments": assignments,
-                "trace": append(state, f"supervisor:{len(specs)}")}
+                **({"research": {**state.get("research", {}), "plan_origin": origin}}
+                   if quality else {}),
+                "trace": append(state, f"{phase}:{len(specs)}")}
 
     def dispatch(state: MultiState) -> dict:
         store.register_subtasks(state["task_id"], state["specs"])
@@ -269,9 +411,19 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
 
     def collect(state: MultiState) -> dict:
         sources = collect_evidence(state["specs"], state["results"], state["limits"]["max_sources"])
+        research = state.get("research", {})
+        if state["limits"].get("planning_strategy"):
+            retained, facts = controlled.collect_facts(
+                state["specs"], state["results"], research["requirements"]["dimensions"],
+                state["limits"]["max_sources"],
+            )
+            sources = retained or sources
+            research = {**research, "facts": facts}
         errors = list(dict.fromkeys(error for result in state["results"].values()
                                     for error in result.get("errors", [])))
-        return {"sources": sources, "tool_errors": errors,
+        if state.get("business_report"):
+            errors = list(dict.fromkeys([*state.get("tool_errors", []), *errors]))
+        return {"sources": sources, "tool_errors": errors, "research": research,
                 "evidence_status": "unverified" if sources else "no_evidence",
                 "trace": append(state, f"merge:{len(sources)}")}
 
@@ -296,8 +448,76 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
         assignments = {key: state["assignments"][key] for key in pending} if still_in_time(state) else {}
         return {"assignments": assignments, "trace": append(state, f"recovery:{len(assignments)}")}
 
+    def review_facts(state: MultiState) -> dict:
+        research = state["research"]
+        facts = research["facts"]
+        dimensions = research["requirements"]["dimensions"]
+        entities = research["requirements"]["entities"]
+        missing_dimensions = [d for d in dimensions if not any(f["dimension"] == d for f in facts)]
+        missing_entities = [e for e in entities if not any(f["entity"] == e for f in facts)]
+        gaps = [f"尚无获证材料：{d}" for d in missing_dimensions]
+        gaps += [f"尚无获证对象：{e}" for e in missing_entities]
+        assignments = {}
+        used = state.get("supplement_rounds", 0)
+        histories = [entry for result in state["results"].values() for entry in result["rounds"]]
+        budget = store.task(state["task_id"])["model_calls"]
+        if (gaps and used < state["limits"].get("max_supplement_rounds", 0) and still_in_time(state)
+                and budget < state["limits"]["max_model_calls"] - 2):
+            for spec in state["specs"]:
+                result = state["results"][spec["id"]]
+                if len(result["rounds"]) >= state["limits"]["max_rounds"]:
+                    continue
+                for cell in spec["cells"]:
+                    if cell["dimension"] not in missing_dimensions and cell["entity"] not in missing_entities:
+                        continue
+                    query = cell["alternate"].strip()
+                    if not query or not new_queries([query], histories):
+                        continue
+                    target = cell["entity"]
+                    if target and target.casefold() not in query.casefold():
+                        query = f"{target} {query}"[:300]
+                    if new_queries([query], histories):
+                        assignments[spec["id"]] = {"generation": used + 1, "queries": [query],
+                                                  "cells": [{**cell, "query": query}],
+                                                  "reason": cell["dimension"]}
+                        break
+                if assignments:
+                    break
+        # A repeated attempt needs actual new evidence and new extracted facts.
+        if used and not any(
+            r.get("new_source_ids") and r.get("new_fact_count") for result in state["results"].values()
+            for r in result["rounds"] if r["generation"] == used
+        ):
+            assignments = {}
+        rounds = [entry | {"subtask_id": key} for key, result in state["results"].items()
+                  for entry in result["rounds"] if entry["generation"] > 0]
+        events = store.task(state["task_id"])["model_events"] if rounds else []
+        for item in rounds:
+            previous = next((r for r in research.get("supplement_outcomes", [])
+                             if r["generation"] == item["generation"] and r["subtask_id"] == item["subtask_id"]), {})
+            if previous:
+                item["known_model_tokens"] = previous["known_model_tokens"]
+            elif item["generation"] == used:
+                prior = (research.get("review") or {}).get("supplement_start_call", 0)
+                item["known_model_tokens"] = sum(e.get("total_tokens") or 0 for e in events
+                                                 if e["call"] > prior and e.get("subtask_id") == item["subtask_id"])
+        review = {"sufficient": bool(facts and not gaps), "gaps": gaps,
+                  "missing_dimensions": missing_dimensions, "missing_entities": missing_entities,
+                  "dispatched": len(assignments), "supplement_start_call": budget}
+        return {"research": {**research, "review": review, "supplement_outcomes": rounds},
+                "assignments": assignments, "supplemented": bool(used or assignments),
+                "supplement_rounds": used + int(bool(assignments)),
+                "trace": append(state, "review:sufficient" if review["sufficient"] else "review:insufficient")}
+
     def review(state: MultiState) -> dict:
+        if state["limits"].get("planning_strategy"):
+            return review_facts(state)
         summaries, gaps = summarize_workers(state)
+        quality = bool(state["limits"].get("evidence_quality"))
+        worker_gaps = gaps
+        if quality:
+            # Local observations remain visible; global coverage is decided from all retained sources.
+            gaps = []
         focused_queries = {}
         for spec in state["specs"]:
             target = spec.get("search_target")
@@ -318,6 +538,12 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
         try:
             decision = generate(
                 state, "review", ReviewDecision,
+                ("以 scope 所需对象和维度为准，从合并后的原文判断整体覆盖。"
+                 "单个 Worker 的缺口可能已有其他来源覆盖，不能自动判全局不足。"
+                 "可用各厂商官方文档得出带条件的对照，不需要一篇文档直接比较品牌。"
+                 "用户不要求实测时，性能、费用、版本迁移等待测条件进入局限说明。"
+                 "补查只为会改变决策且能从文档查证的关键未解决维度，提供可执行的短关键词查询。"
+                 if quality else "") +
                 "只按原问题和范围检查候选及维度。明确需要后续实测或确认本身可以是有效发现。"
                 "不要将用户未要求的性能指标、法规、集成细节列作缺口。对同一事实的相反表述才是冲突。"
                 "review_queries列出局部已识别的缺口。优先对这些任务补查，保持查询词简短。"
@@ -325,8 +551,9 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
                 "followups只用现有任务ID和用户已要求的维度。"
                 "有缺口或冲突时sufficient为false。最多列3项缺口、2项冲突、3项补查；每项用短句。",
                 {"question": state["question"], "scope": state["scope"], "subtasks": summaries,
-                 "review_queries": focused_queries, "sources": model_sources(state["sources"], 450)},
-                keep_calls=1,
+                 "review_queries": focused_queries, "sources": evidence_payload(state["sources"]) if quality
+                 else model_sources(state["sources"], 450)},
+                keep_calls=1 + int(quality),
             )
         except ModelCallBudgetExceeded:
             gaps.append("调用额度已保留给报告，未完成本轮全局评估。")
@@ -346,20 +573,30 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
             gaps.extend(decision.gaps)
             conflicts = decision.conflicts
             gaps.extend(f"模型标记的潜在资料冲突（待核对）：{item}" for item in conflicts)
-            if not state.get("supplemented") and still_in_time(state):
+            used_rounds = state.get("supplement_rounds", int(state.get("supplemented", False)))
+            if used_rounds < state["limits"].get("max_supplement_rounds", 1) and still_in_time(state):
                 # Align exploratory query wording with known coverage gaps. The review still
                 # controls whether supplementation is needed and owns the no-follow-up path.
                 candidates = {item.subtask_id: (item.queries, item.reason) for item in reversed(followups)}
-                if candidates and focused_queries:
+                if candidates and focused_queries and not quality:
                     candidates = {key: (queries, "补查未覆盖的请求维度")
                                   for key, queries in focused_queries.items()}
+                historical = [round_ for result in state["results"].values() for round_ in result["rounds"]]
                 for subtask_id, (queries, reason) in candidates.items():
                     result = state["results"][subtask_id]
                     if result["status"] in RETRYABLE or len(result["rounds"]) >= state["limits"]["max_rounds"]:
                         continue
-                    fresh = new_queries(queries, result["rounds"])
+                    if quality and (decision.sufficient or (not decision.gaps and not decision.conflicts)
+                                    or len(assignments) >= 2):
+                        continue
+                    if state["limits"].get("workbench_mode"):
+                        from .research_agent import anchored_queries
+                        spec = next(item for item in state["specs"] if item["id"] == subtask_id)
+                        queries = anchored_queries(queries, spec["queries"], spec["dimensions"])
+                    fresh = new_queries(queries, historical if quality else result["rounds"])
                     if fresh:
-                        assignments[subtask_id] = {"generation": 1, "queries": fresh, "reason": reason}
+                        assignments[subtask_id] = {"generation": used_rounds + 1, "queries": fresh, "reason": reason}
+                        historical.append({"queries": fresh})
             if not decision.sufficient or decision.followups:
                 gaps.append("全局评估尚有未解决的研究要求。")
         sufficient = bool(decision and decision.sufficient and not gaps and state["sources"])
@@ -369,15 +606,43 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
                     "review": {"sufficient": sufficient, "gaps": list(dict.fromkeys(gaps)),
                                "conflicts": conflicts,
                                "followups": [item.model_dump() for item in followups],
-                               "rejected_followup_count": rejected_followups},
+                               "rejected_followup_count": rejected_followups,
+                               **({"local_observations": worker_gaps, "dispatched": len(assignments),
+                                   "supplement_rounds": state.get("supplement_rounds", 0) + int(bool(assignments))}
+                                  if quality else {})},
                     "citation_valid": False, "facts_verified": False}
         return {"research": research, "assignments": assignments,
                 "supplemented": bool(assignments) or state.get("supplemented", False),
+                "supplement_rounds": state.get("supplement_rounds", int(state.get("supplemented", False)))
+                + int(bool(assignments)),
                 "trace": append(state, "review:sufficient" if sufficient else "review:insufficient")}
 
     def write(state: MultiState) -> dict:
         review = state["research"]["review"]
-        sources = model_sources(state["sources"], 700)
+        if state["limits"].get("planning_strategy"):
+            facts = state["research"]["facts"]
+            requirements = state["research"]["requirements"]
+            draft = None
+            if facts:
+                try:
+                    draft = generate(state, "multi_write", controlled.FactDraft, controlled.WRITE_INSTRUCTION,
+                                     {"question": state["question"], "scope": state["scope"],
+                                      "requirements": requirements, "gaps": review["gaps"],
+                                      "facts": [{k: fact[k] for k in ("id", "statement", "dimension", "entity",
+                                                                     "qualification", "version")}
+                                                for fact in facts]}, keep_calls=1)
+                except (ModelCallBudgetExceeded, TimeoutError, ContextBudgetExceeded,
+                        ModelContractError, ProviderFailure):
+                    pass  # Retain extracted facts, with incomplete quality, and still run the validator.
+            report = controlled.report_from_facts(draft, facts, requirements["dimensions"],
+                                                  requirements["entities"], review["gaps"], review["sufficient"])
+            return {"report": render_enterprise(report, state["sources"], review["gaps"],
+                                                state["question"], state["scope"]),
+                    "trace": append(state, "write"),
+                    "research": {**state["research"], "report": report.model_dump(),
+                                 "writer_used_extractive_fallback": draft is None}}
+        quality = bool(state["limits"].get("evidence_quality"))
+        sources = evidence_payload(state["sources"]) if quality else model_sources(state["sources"], 700)
         try:
             report = generate(
                 state, "multi_write", EnterpriseReport,
@@ -388,7 +653,7 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
                 "quote只能选用quote_options的完整字符串。优先呈现4条简短关键结论，每条text限一句。",
                 {"question": state["question"], "scope": state["scope"],
                  "sufficient": review["sufficient"], "gaps": [g[:150] for g in review["gaps"][:6]],
-                 "sources": sources},
+                 "sources": sources}, keep_calls=int(quality),
             )
         except (ModelCallBudgetExceeded, TimeoutError, ContextBudgetExceeded, ProviderFailure) as exc:
             if isinstance(exc, ProviderFailure) and exc.code != "MODEL_OUTPUT_TRUNCATED":
@@ -413,10 +678,39 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
                 ok, reason = True, "OK"
         else:
             ok = False
+        results = {}
+        if ok and state["limits"].get("evidence_quality"):
+            from .grounding import AUDIT_INSTRUCTIONS, GroundingAudit, check_report
+
+            def check(payload):
+                instruction = AUDIT_INSTRUCTIONS
+                if state["limits"].get("planning_strategy"):
+                    instruction += (
+                        "逐条核查 assignment_entity，若引用并不支持该对象的陈述则不得标记 supported。"
+                        "比较所有获证结论，检查相同对象、版本及条件的冲突。gaps只收录原问题明确要求但仍未回答的核心项，"
+                        "已明确给出适用边界的结论可以覆盖相应维度。推断性建议、新实测及未要求的集成细节不属于阻塞项。"
+                    )
+                return generate(state, "grounding", GroundingAudit, instruction, payload)
+
+            requirements = research.get("requirements", {})
+            report, audit = check_report(report, state["sources"], state["question"], state["scope"],
+                                         requirements.get("dimensions", requested_dimensions(state["scope"])), check,
+                                         **({"facts": research["facts"], "required_entities": requirements["entities"]}
+                                            if requirements else {}))
+            research = {**research, "report": report.model_dump(), "grounding": audit}
+            if requirements:
+                research["facts"] = [{**fact, "support_status": audit["fact_verdicts"].get(
+                    fact["id"], "not_selected_for_independent_support_check")} for fact in research["facts"]]
+            results["report"] = render_enterprise(report, state["sources"], research["review"]["gaps"],
+                                                  state["question"], state["scope"])
         quality = "insufficient" if not state["sources"] else (
             "full" if report.answer_status == "answered" else "partial"
         )
-        return {"report_status": "completed" if ok else "failed",
+        if ok and state.get("business_report"):
+            results["report"] = (results.get("report", state["report"]) + "\n\n" + state["business_report"])
+            if research.get("business_quality") != "full" and quality == "full":
+                quality = "partial"
+        return {**results, "report_status": "completed" if ok else "failed",
                 "trace": append(state, f"validate:{reason}"),
                 "research": {**research, "quality": quality if ok else "invalid",
                              "citation_valid": ok, "validation_reason": reason}}
@@ -426,7 +720,40 @@ def build_multi_graph(model, tools, checkpointer, store, io, interrupt_before=No
                      ("collect", collect), ("recover", recover), ("review", review),
                      ("write", write), ("validate", validate)):
         builder.add_node(name, fn)
-    builder.add_edge(START, "supervisor")
+    entrypoints = ["supervisor"]
+    if erp:
+        from .erp_graph import erp_nodes
+
+        plan_erp, send_erp, work_erp, report_erp = erp_nodes(erp, model, store, io, generate, call_model, share_erp)
+        builder.add_node("erp_plan", plan_erp)
+        builder.add_node("erp_worker", work_erp)
+        builder.add_node("erp_report", report_erp)
+        entrypoints.append("erp_plan")
+        builder.add_conditional_edges("erp_plan", send_erp, ["erp_worker", "erp_report"])
+        builder.add_edge("erp_worker", "erp_report")
+        builder.add_conditional_edges("erp_report", lambda state: "supervisor" if state["limits"].get(
+            "erp_with_documents") else END, ["supervisor", END])
+    if sandbox:
+        from .sandbox_graph import sandbox_nodes
+
+        plan_table, analyze_table = sandbox_nodes(sandbox, store, generate, share_sandbox_plan)
+        builder.add_node("sandbox_plan", plan_table)
+        builder.add_node("sandbox_worker", analyze_table)
+        builder.add_edge("sandbox_plan", "sandbox_worker")
+        builder.add_edge("sandbox_worker", END)
+        entrypoints.append("sandbox_plan")
+
+    def start(state):
+        if sandbox and state["limits"].get("analysis_file"):
+            return "sandbox_plan"
+        if erp and state["limits"].get("use_erp"):
+            return "erp_plan"
+        return "supervisor"
+
+    if len(entrypoints) > 1:
+        builder.add_conditional_edges(START, start, entrypoints)
+    else:
+        builder.add_edge(START, "supervisor")
     builder.add_edge("supervisor", "dispatch")
     builder.add_conditional_edges("dispatch", sends, ["worker"])
     builder.add_edge("worker", "collect")

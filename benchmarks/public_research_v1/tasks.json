@@ -1,0 +1,776 @@
+{
+  "version": 1,
+  "assessment": "Public-source reference facts, written before any benchmark run. Pattern matches are proxies; human review is tracked separately.",
+  "tasks": [
+    {
+      "id": "mq",
+      "title": "企业消息队列选型",
+      "question": "比较 RabbitMQ、Kafka 和 RocketMQ 在订单事件中的交付确认、重试及顺序保障。",
+      "dimensions": [
+        "发布确认",
+        "消费确认与重试",
+        "顺序边界"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "RabbitMQ",
+          "queries": [
+            "RabbitMQ publisher confirms consumer acknowledgements"
+          ],
+          "scope": "企业消息队列选型",
+          "dimensions": [
+            "发布确认",
+            "消费确认与重试",
+            "顺序边界"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "Kafka",
+          "queries": [
+            "Apache Kafka message delivery semantics at least once partition order"
+          ],
+          "scope": "企业消息队列选型",
+          "dimensions": [
+            "发布确认",
+            "消费确认与重试",
+            "顺序边界"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "RocketMQ",
+          "queries": [
+            "RocketMQ ordered messages transaction best practice consumer"
+          ],
+          "scope": "企业消息队列选型",
+          "dimensions": [
+            "发布确认",
+            "消费确认与重试",
+            "顺序边界"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "发布确认",
+          "fact": "RabbitMQ 发布者确认与消费者确认是独立机制。",
+          "source": "versioned_docs/version-4.1/confirms.md",
+          "anchors": [
+            "publisher confirms|发布(?:者|端)?确认",
+            "independent|orthogonal|分别|独立"
+          ]
+        },
+        {
+          "dimension": "消费确认与重试",
+          "fact": "Kafka 在处理后提交消费位置时，中断后的重放可能导致至少一次交付。",
+          "source": "docs/design.html",
+          "anchors": [
+            "at.least.once|至少一次",
+            "offset|position|提交|偏移"
+          ]
+        },
+        {
+          "dimension": "顺序边界",
+          "fact": "RocketMQ 的顺序消息示例通过同一订单键选择同一个队列。",
+          "source": "_docs/15-order-message-example .md",
+          "anchors": [
+            "orderId|订单|order id",
+            "same queue|同一|select|sharding"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vector",
+      "title": "企业向量数据库选型",
+      "question": "为使用 PostgreSQL 的知识库比较 PgVector 和 Milvus，核对向量索引、距离度量、部署边界和按知识库过滤时的召回风险。",
+      "dimensions": [
+        "索引与距离",
+        "过滤与召回",
+        "部署边界"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "PgVector",
+          "queries": [
+            "pgvector HNSW IVFFlat filtering iterative index scans PostgreSQL"
+          ],
+          "scope": "企业向量数据库选型",
+          "dimensions": [
+            "索引与距离",
+            "过滤与召回",
+            "部署边界"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "Milvus",
+          "queries": [
+            "Milvus vector indexes metrics standalone cluster architecture"
+          ],
+          "scope": "企业向量数据库选型",
+          "dimensions": [
+            "索引与距离",
+            "过滤与召回",
+            "部署边界"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "索引与距离",
+          "fact": "pgvector 支持 HNSW 与 IVFFlat，近似索引需要在查询速度和召回间取舍。",
+          "source": "pgvector/pgvector:README.md",
+          "anchors": [
+            "HNSW",
+            "IVFFlat"
+          ]
+        },
+        {
+          "dimension": "过滤与召回",
+          "fact": "pgvector 的近似索引扫描后可执行过滤，过滤可能让结果不足，迭代扫描可扫描更多索引。",
+          "source": "pgvector/pgvector:README.md",
+          "anchors": [
+            "iterative|迭代",
+            "filter|过滤"
+          ]
+        },
+        {
+          "dimension": "部署边界",
+          "fact": "Milvus 资料分别提供 Standalone Docker 和 Kubernetes Helm 集群部署路径。",
+          "source": "site/en/getstarted/",
+          "anchors": [
+            "standalone|cluster|单机|集群",
+            "Docker|Helm|Kubernetes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "高并发订单处理架构",
+      "question": "为允许重复事件的订单服务设计处理链路。用 Kafka 和 Redis Streams 的公开机制论证消费确认、宕机接管和顺序约束，并说明业务去重属于哪一层。",
+      "dimensions": [
+        "消费确认",
+        "故障接管",
+        "顺序与幂等"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "Kafka",
+          "queries": [
+            "Kafka delivery semantics consumer offset failure ordering"
+          ],
+          "scope": "高并发订单处理架构",
+          "dimensions": [
+            "消费确认",
+            "故障接管",
+            "顺序与幂等"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "Redis Streams",
+          "queries": [
+            "Redis Streams XREADGROUP pending XACK XAUTOCLAIM consumer recovery"
+          ],
+          "scope": "高并发订单处理架构",
+          "dimensions": [
+            "消费确认",
+            "故障接管",
+            "顺序与幂等"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "消费确认",
+          "fact": "Redis Streams 的 XACK 从消费者组的 PEL 移除已确认消息。",
+          "source": "content/commands/xack.md",
+          "anchors": [
+            "XACK",
+            "PEL|pending|待确认"
+          ]
+        },
+        {
+          "dimension": "故障接管",
+          "fact": "Redis Streams 可用 XAUTOCLAIM 或 XCLAIM 把长时间待处理的消息转交给其他消费者。",
+          "source": "content/develop/data-types/streams/_index.md",
+          "anchors": [
+            "XAUTOCLAIM|XCLAIM",
+            "pending|claim|待|接管"
+          ]
+        },
+        {
+          "dimension": "顺序与幂等",
+          "fact": "Kafka 的排序保证涉及分区，同分区的消费者按日志顺序读取。",
+          "source": "docs/introduction.html",
+          "anchors": [
+            "partition|分区",
+            "order|顺序"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "企业知识库检索方案",
+      "question": "设计可追溯的企业 RAG 检索链路。以 Spring AI 和 pgvector 的公开参考为依据，给出文档清洗、切片、检索过滤、证据不足和引用定位的边界。",
+      "dimensions": [
+        "导入与切片",
+        "查询与过滤",
+        "引用与无答案"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "Spring AI ETL",
+          "queries": [
+            "Spring AI ETL DocumentReader TokenTextSplitter VectorStore"
+          ],
+          "scope": "企业知识库检索方案",
+          "dimensions": [
+            "导入与切片",
+            "查询与过滤",
+            "引用与无答案"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "Spring AI RAG",
+          "queries": [
+            "Spring AI Retrieval Augmented Generation QuestionAnswerAdvisor filter empty context"
+          ],
+          "scope": "企业知识库检索方案",
+          "dimensions": [
+            "导入与切片",
+            "查询与过滤",
+            "引用与无答案"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "pgvector",
+          "queries": [
+            "pgvector filtering exact nearest neighbor iterative scans"
+          ],
+          "scope": "企业知识库检索方案",
+          "dimensions": [
+            "导入与切片",
+            "查询与过滤",
+            "引用与无答案"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "导入与切片",
+          "fact": "Spring AI 的 ETL 抽象包括读入、转换和写入文档，切片属于转换。",
+          "source": "/pages/api/etl-pipeline.adoc",
+          "anchors": [
+            "DocumentReader|Reader",
+            "DocumentTransformer|Transformer|TokenTextSplitter"
+          ]
+        },
+        {
+          "dimension": "查询与过滤",
+          "fact": "Spring AI RAG Advisor 支持应用过滤表达式来限制检索的文档。",
+          "source": "/pages/api/retrieval-augmented-generation.adoc",
+          "anchors": [
+            "filter|过滤",
+            "Advisor|vector store|vectorstore"
+          ]
+        },
+        {
+          "dimension": "引用与无答案",
+          "fact": "Spring AI 的 ContextualQueryAugmenter 默认可以处理空上下文，知识库外问题需要独立设置回答策略。",
+          "source": "/pages/api/retrieval-augmented-generation.adoc",
+          "anchors": [
+            "ContextualQueryAugmenter|allowEmptyContext",
+            "empty|空"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-frameworks",
+      "title": "Java 和 Python 大模型应用框架选型",
+      "question": "比较 Spring AI 和 LangChain 在成熟 Java 服务与 Python 原型中的工具调用、结构化输出和扩展机制。",
+      "dimensions": [
+        "工具调用",
+        "结构化输出",
+        "扩展机制"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "Spring AI",
+          "queries": [
+            "Spring AI Tool Calling Structured Output Converter Advisors"
+          ],
+          "scope": "Java 和 Python 大模型应用框架选型",
+          "dimensions": [
+            "工具调用",
+            "结构化输出",
+            "扩展机制"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "LangChain",
+          "queries": [
+            "LangChain tools structured output ProviderStrategy ToolStrategy middleware"
+          ],
+          "scope": "Java 和 Python 大模型应用框架选型",
+          "dimensions": [
+            "工具调用",
+            "结构化输出",
+            "扩展机制"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "工具调用",
+          "fact": "Spring AI 允许使用 @Tool 注解或 ToolCallback 向模型声明业务工具。",
+          "source": "/pages/api/tools.adoc",
+          "anchors": [
+            "@Tool|ToolCallback",
+            "tool|工具"
+          ]
+        },
+        {
+          "dimension": "结构化输出",
+          "fact": "LangChain 结构化输出包括提供方原生策略与工具调用策略。",
+          "source": "src/oss/langchain/structured-output.mdx",
+          "anchors": [
+            "ProviderStrategy",
+            "ToolStrategy"
+          ]
+        },
+        {
+          "dimension": "扩展机制",
+          "fact": "Spring AI Advisor API 可以拦截和修改 ChatClient 请求或响应。",
+          "source": "/pages/api/advisors.adoc",
+          "anchors": [
+            "advisor|拦截",
+            "request|response|请求|响应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-frameworks",
+      "title": "多智能体框架选型",
+      "question": "比较 LangGraph 和 LangChain 在企业调研 Agent 的任务分派、流程持久化及人工审核方面的能力。",
+      "dimensions": [
+        "任务分派",
+        "流程持久化",
+        "人工审核"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "LangGraph",
+          "queries": [
+            "LangGraph Graph API Send persistence interrupts"
+          ],
+          "scope": "多智能体框架选型",
+          "dimensions": [
+            "任务分派",
+            "流程持久化",
+            "人工审核"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "LangChain",
+          "queries": [
+            "LangChain Multi-Agent subagents supervisor handoffs human in the loop"
+          ],
+          "scope": "多智能体框架选型",
+          "dimensions": [
+            "任务分派",
+            "流程持久化",
+            "人工审核"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "任务分派",
+          "fact": "LangGraph 的 Send 支持在图执行中动态派发状态给节点。",
+          "source": "docs/docs/how-tos/graph-api.md",
+          "anchors": [
+            "\\bSend\\b",
+            "node|state|map.reduce|状态|节点"
+          ]
+        },
+        {
+          "dimension": "流程持久化",
+          "fact": "配置 Checkpointer 后，LangGraph 将图状态保存到按线程组织的检查点。",
+          "source": "docs/docs/concepts/persistence.md",
+          "anchors": [
+            "checkpointer|checkpoint|检查点",
+            "thread|线程"
+          ]
+        },
+        {
+          "dimension": "人工审核",
+          "fact": "LangGraph 支持通过检查点暂停并恢复人机交互过程。",
+          "source": "docs/docs/concepts/persistence.md",
+          "anchors": [
+            "human.in.the.loop|人工",
+            "interrupt|resume|暂停|恢复"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "大模型推理服务部署",
+      "question": "为公司内网推理服务比较 vLLM、Ollama 和 SGLang 的接口、性能机制和监控，给出 PoC 设计。",
+      "dimensions": [
+        "接口兼容",
+        "推理性能",
+        "运维监控"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "vLLM",
+          "queries": [
+            "vLLM OpenAI Compatible Server prefix caching metrics"
+          ],
+          "scope": "大模型推理服务部署",
+          "dimensions": [
+            "接口兼容",
+            "推理性能",
+            "运维监控"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "Ollama",
+          "queries": [
+            "Ollama OpenAI compatibility Docker REST API"
+          ],
+          "scope": "大模型推理服务部署",
+          "dimensions": [
+            "接口兼容",
+            "推理性能",
+            "运维监控"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "SGLang",
+          "queries": [
+            "SGLang prefill decode disaggregation observability Prometheus"
+          ],
+          "scope": "大模型推理服务部署",
+          "dimensions": [
+            "接口兼容",
+            "推理性能",
+            "运维监控"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "接口兼容",
+          "fact": "Ollama 提供部分 OpenAI API 兼容能力，需核对实际支持的参数。",
+          "source": "ollama/ollama:docs/openai.md",
+          "anchors": [
+            "OpenAI",
+            "compatib|兼容"
+          ]
+        },
+        {
+          "dimension": "推理性能",
+          "fact": "vLLM 的前缀缓存重用共有的 prompt 前缀，主要节省 prefill 计算。",
+          "source": "docs/features/automatic_prefix_caching.md",
+          "anchors": [
+            "prefix|前缀",
+            "prefill|cache|缓存"
+          ]
+        },
+        {
+          "dimension": "运维监控",
+          "fact": "SGLang 支持导出 Prometheus 指标以观测推理服务。",
+          "source": "docs/advanced_features/observability.md",
+          "anchors": [
+            "Prometheus|metrics",
+            "metrics|监控|观测"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-cloud",
+      "title": "本地模型和云端 API 选型",
+      "question": "比较 Ollama 本地推理与托管模型 API 接入路径，核对 API 兼容、上下文和计量能力。给出切换条件，并列出资料无法证明的云端价格和 SLA。",
+      "dimensions": [
+        "接口与兼容",
+        "上下文与资源",
+        "使用量与边界"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "Ollama",
+          "queries": [
+            "Ollama API prompt_eval_count eval_count num_ctx num_predict"
+          ],
+          "scope": "本地模型和云端 API 选型",
+          "dimensions": [
+            "接口与兼容",
+            "上下文与资源",
+            "使用量与边界"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "兼容接口与边界",
+          "queries": [
+            "Ollama OpenAI compatibility API key vLLM OpenAI server context"
+          ],
+          "scope": "本地模型和云端 API 选型",
+          "dimensions": [
+            "接口与兼容",
+            "上下文与资源",
+            "使用量与边界"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "接口与兼容",
+          "fact": "Ollama 的 OpenAI Python 接入示例使用本地 base URL，API key 是客户端参数。",
+          "source": "ollama/ollama:docs/openai.md",
+          "anchors": [
+            "base_url|localhost",
+            "api_key|API key"
+          ]
+        },
+        {
+          "dimension": "上下文与资源",
+          "fact": "Ollama Modelfile 的 num_ctx 参数控制上下文长度。",
+          "source": "ollama/ollama:docs/modelfile.md",
+          "anchors": [
+            "num_ctx",
+            "context|上下文"
+          ]
+        },
+        {
+          "dimension": "使用量与边界",
+          "fact": "Ollama 原生 API 的 prompt_eval_count 和 eval_count 分别反映输入和生成的 token 数。",
+          "source": "ollama/ollama:docs/api.md",
+          "anchors": [
+            "prompt_eval_count",
+            "eval_count"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-access",
+      "title": "企业 RAG 权限管理",
+      "question": "设计多租户企业 RAG 的账号授权与检索过滤，使用 FastAPI、Redis 和 pgvector 的公开技术机制解释权限边界和审计点。",
+      "dimensions": [
+        "API授权",
+        "单次查询范围",
+        "缓存及命令权限"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "FastAPI",
+          "queries": [
+            "FastAPI OAuth2 scopes Security database filters"
+          ],
+          "scope": "企业 RAG 权限管理",
+          "dimensions": [
+            "API授权",
+            "单次查询范围",
+            "缓存及命令权限"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "pgvector",
+          "queries": [
+            "pgvector WHERE filtering index"
+          ],
+          "scope": "企业 RAG 权限管理",
+          "dimensions": [
+            "API授权",
+            "单次查询范围",
+            "缓存及命令权限"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "Redis ACL",
+          "queries": [
+            "Redis ACL key patterns command permissions ACL SETUSER"
+          ],
+          "scope": "企业 RAG 权限管理",
+          "dimensions": [
+            "API授权",
+            "单次查询范围",
+            "缓存及命令权限"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "API授权",
+          "fact": "FastAPI 的 OAuth2 scopes 可将细粒度权限声明纳入 OpenAPI 和依赖检查。",
+          "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+          "anchors": [
+            "scope|权限",
+            "OpenAPI|Security"
+          ]
+        },
+        {
+          "dimension": "单次查询范围",
+          "fact": "pgvector 可用 SQL WHERE 条件限制向量查询的结果范围。",
+          "source": "pgvector/pgvector:README.md",
+          "anchors": [
+            "WHERE|过滤",
+            "filter|过滤|条件"
+          ]
+        },
+        {
+          "dimension": "缓存及命令权限",
+          "fact": "Redis ACL 可分别限定用户可执行的命令及可访问的键模式。",
+          "source": "content/operate/oss_and_stack/management/security/acl.md",
+          "anchors": [
+            "command|命令",
+            "key pattern|key|键"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "异步 AI 调研与故障恢复",
+      "question": "基于 FastAPI 和 LangGraph 设计可恢复的 AI 调研任务。核对轻量后台执行、线程检查点、重放和调用去重的边界。",
+      "dimensions": [
+        "后台执行",
+        "检查点恢复",
+        "副作用重放"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "FastAPI",
+          "queries": [
+            "FastAPI BackgroundTasks Celery heavy background computation process"
+          ],
+          "scope": "异步 AI 调研与故障恢复",
+          "dimensions": [
+            "后台执行",
+            "检查点恢复",
+            "副作用重放"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        },
+        {
+          "objective": "LangGraph",
+          "queries": [
+            "LangGraph durable execution persistence checkpoint thread_id deterministic idempotent"
+          ],
+          "scope": "异步 AI 调研与故障恢复",
+          "dimensions": [
+            "后台执行",
+            "检查点恢复",
+            "副作用重放"
+          ],
+          "constraints": [
+            "仅使用公开来源，注明技术版本。"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "后台执行",
+          "fact": "FastAPI 文档建议跨进程或跨服务器的重型后台任务考虑 Celery 等队列方案。",
+          "source": "docs/en/docs/tutorial/background-tasks.md",
+          "anchors": [
+            "Celery",
+            "heavy|multiple|servers|进程|重型"
+          ]
+        },
+        {
+          "dimension": "检查点恢复",
+          "fact": "LangGraph 使用 thread_id 查询或继续同一线程的检查点状态。",
+          "source": "docs/docs/concepts/persistence.md",
+          "anchors": [
+            "thread_id",
+            "checkpoint|检查点|state"
+          ]
+        },
+        {
+          "dimension": "副作用重放",
+          "fact": "LangGraph 建议将非确定操作或副作用任务化，并采用幂等设计应对失败重放。",
+          "source": "docs/docs/concepts/durable_execution.md",
+          "anchors": [
+            "idempotent|幂等",
+            "side effect|task|replay|副作用|重放"
+          ]
+        }
+      ]
+    }
+  ]
+}

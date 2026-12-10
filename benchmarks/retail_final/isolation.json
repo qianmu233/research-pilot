@@ -1,0 +1,297 @@
+{
+  "tables": [
+    {
+      "file": "synthetic-sales.csv",
+      "expected": [
+        5,
+        1,
+        1,
+        25,
+        80,
+        20,
+        30,
+        70
+      ],
+      "actual": [
+        5,
+        1,
+        1,
+        25.0,
+        80.0,
+        20.0,
+        30.0,
+        70.0
+      ],
+      "passed": true,
+      "input": {
+        "file_id": "b15503a7a15e821760542a2d59f9ded6",
+        "name": "synthetic-sales.csv",
+        "format": "csv",
+        "size": 122,
+        "sha256": "c021f255e438bbbceb787cd674b6ec5f4556639af232a24aec16bcfff346b2f2"
+      },
+      "status": "completed",
+      "code": null,
+      "exit_code": 0,
+      "oom_killed": false,
+      "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+      "stderr": "",
+      "elapsed_ms": 2296.0,
+      "container_removed": true,
+      "statistics": {
+        "raw_rows": 6,
+        "rows": 5,
+        "duplicates_removed": 1,
+        "columns": {
+          "date": "object",
+          "category": "object",
+          "amount": "float64"
+        },
+        "missing_values": {
+          "date": 0,
+          "category": 0,
+          "amount": 1
+        },
+        "statistics": {
+          "amount": {
+            "count": 4.0,
+            "mean": 25.0,
+            "std": 12.909944487358056,
+            "min": 10.0,
+            "25%": 17.5,
+            "50%": 25.0,
+            "75%": 32.5,
+            "max": 40.0
+          }
+        },
+        "sheet_index": null,
+        "warnings": [],
+        "grouped": {
+          "rows": [
+            {
+              "key": "A",
+              "count": 3.0,
+              "sum": 80.0,
+              "mean": 26.666666666666668
+            },
+            {
+              "key": "B",
+              "count": 1.0,
+              "sum": 20.0,
+              "mean": 20.0
+            }
+          ],
+          "included_input_rows": 4,
+          "excluded_input_rows": 1,
+          "total_groups": 2,
+          "omitted_groups": 0
+        },
+        "trend": {
+          "rows": [
+            {
+              "key": "2025-01",
+              "count": 2.0,
+              "sum": 30.0,
+              "mean": 15.0
+            },
+            {
+              "key": "2025-02",
+              "count": 2.0,
+              "sum": 70.0,
+              "mean": 35.0
+            }
+          ],
+          "included_input_rows": 4,
+          "excluded_input_rows": 1,
+          "total_groups": 2,
+          "omitted_groups": 0
+        },
+        "execution_resources": {
+          "cpu_seconds": 0.074878,
+          "cgroup_peak_bytes": 73003008
+        }
+      },
+      "files": [
+        "chart.png",
+        "result.json"
+      ],
+      "input_sha256": "c021f255e438bbbceb787cd674b6ec5f4556639af232a24aec16bcfff346b2f2"
+    },
+    {
+      "file": "synthetic-orders.xlsx",
+      "expected": [
+        5,
+        1,
+        1,
+        10,
+        21,
+        19,
+        10,
+        30
+      ],
+      "actual": [
+        5,
+        1,
+        1,
+        10.0,
+        21.0,
+        19.0,
+        10.0,
+        30.0
+      ],
+      "passed": true,
+      "input": {
+        "file_id": "7d28950f60ed290641fb04790c67a56f",
+        "name": "synthetic-orders.xlsx",
+        "format": "xlsx",
+        "size": 2935,
+        "sha256": "9bce277c3f45b0befadb2448e5ce14123a443f936e2fe95946aa2a667b4170c4"
+      },
+      "status": "completed",
+      "code": null,
+      "exit_code": 0,
+      "oom_killed": false,
+      "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+      "stderr": "",
+      "elapsed_ms": 2328.0,
+      "container_removed": true,
+      "statistics": {
+        "raw_rows": 6,
+        "rows": 5,
+        "duplicates_removed": 1,
+        "columns": {
+          "day": "object",
+          "region": "object",
+          "units": "float64"
+        },
+        "missing_values": {
+          "day": 0,
+          "region": 0,
+          "units": 1
+        },
+        "statistics": {
+          "units": {
+            "count": 4.0,
+            "mean": 10.0,
+            "std": 6.48074069840786,
+            "min": 3.0,
+            "25%": 6.0,
+            "50%": 9.5,
+            "75%": 13.5,
+            "max": 18.0
+          }
+        },
+        "sheet_index": 0,
+        "warnings": [],
+        "grouped": {
+          "rows": [
+            {
+              "key": "East",
+              "count": 2.0,
+              "sum": 21.0,
+              "mean": 10.5
+            },
+            {
+              "key": "West",
+              "count": 2.0,
+              "sum": 19.0,
+              "mean": 9.5
+            }
+          ],
+          "included_input_rows": 4,
+          "excluded_input_rows": 1,
+          "total_groups": 2,
+          "omitted_groups": 0
+        },
+        "trend": {
+          "rows": [
+            {
+              "key": "2025-03",
+              "count": 2.0,
+              "sum": 10.0,
+              "mean": 5.0
+            },
+            {
+              "key": "2025-04",
+              "count": 2.0,
+              "sum": 30.0,
+              "mean": 15.0
+            }
+          ],
+          "included_input_rows": 4,
+          "excluded_input_rows": 1,
+          "total_groups": 2,
+          "omitted_groups": 0
+        },
+        "execution_resources": {
+          "cpu_seconds": 0.133335,
+          "cgroup_peak_bytes": 80179200
+        }
+      },
+      "files": [
+        "chart.png",
+        "result.json"
+      ],
+      "input_sha256": "9bce277c3f45b0befadb2448e5ce14123a443f936e2fe95946aa2a667b4170c4"
+    }
+  ],
+  "checks": [
+    {
+      "probe": "boundary",
+      "passed": true,
+      "status": "completed",
+      "code": null,
+      "exit_code": 0,
+      "oom_killed": false,
+      "stdout": "{\"non_root\": true, \"host_canary_absent\": true, \"other_task_canary_absent\": true, \"docker_socket_absent\": true, \"input_read_only\": true, \"root_read_only\": true, \"cannot_setuid_root\": true, \"no_new_privileges\": true, \"no_external_route\": true}\n",
+      "stderr": "",
+      "elapsed_ms": 953.0,
+      "container_removed": true
+    },
+    {
+      "probe": "pids",
+      "passed": true,
+      "status": "completed",
+      "code": null,
+      "exit_code": 0,
+      "oom_killed": false,
+      "stdout": "{\"process_limit_denied\": true, \"created\": 22}\n",
+      "stderr": "",
+      "elapsed_ms": 1359.0,
+      "container_removed": true
+    },
+    {
+      "probe": "memory",
+      "passed": true,
+      "status": "failed",
+      "code": "SANDBOX_RUN_FAILED",
+      "exit_code": 137,
+      "oom_killed": true,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_ms": 1265.0,
+      "container_removed": true
+    },
+    {
+      "probe": "sleep",
+      "passed": true,
+      "status": "failed",
+      "code": "SANDBOX_TIMEOUT",
+      "elapsed_ms": 3484.0,
+      "container_removed": true
+    },
+    {
+      "probe": "loop",
+      "passed": true,
+      "status": "failed",
+      "code": "SANDBOX_RUN_FAILED",
+      "exit_code": 137,
+      "oom_killed": false,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_ms": 20875.0,
+      "container_removed": true
+    }
+  ],
+  "image": "sha256:323c96cd33e9e844c822a0cbdb6422cc54a311c013fddb820d15d3da11d6636e"
+}

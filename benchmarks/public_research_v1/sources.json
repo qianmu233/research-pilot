@@ -1,0 +1,621 @@
+{
+  "projects": [
+    {
+      "repository": "spring-projects/spring-boot",
+      "version": "3.5.0",
+      "category": "Java backend",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE.txt",
+      "documents": [
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/external-config.adoc",
+          "title": "Spring Boot Externalized Configuration"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/profiles.adoc",
+          "title": "Spring Boot Profiles"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/task-execution-and-scheduling.adoc",
+          "title": "Spring Boot Task Execution and Scheduling"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/graceful-shutdown.adoc",
+          "title": "Spring Boot Graceful Shutdown"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/endpoints.adoc",
+          "title": "Spring Boot Actuator Endpoints"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/metrics.adoc",
+          "title": "Spring Boot Actuator Metrics"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/observability.adoc",
+          "title": "Spring Boot Observability"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/data/sql.adoc",
+          "title": "Spring Boot SQL Databases"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/kafka.adoc",
+          "title": "Spring Boot Apache Kafka"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/amqp.adoc",
+          "title": "Spring Boot AMQP RabbitMQ"
+        }
+      ],
+      "revision": "8c2d6453243f319accaef7a190ff8ddf89f482a2"
+    },
+    {
+      "repository": "spring-projects/spring-ai",
+      "version": "1.0.0",
+      "category": "Agent and RAG frameworks",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE.txt",
+      "documents": [
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.adoc",
+          "title": "Spring AI ChatClient"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc",
+          "title": "Spring AI Chat Memory"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/advisors.adoc",
+          "title": "Spring AI Advisors"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/etl-pipeline.adoc",
+          "title": "Spring AI ETL Pipeline"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/retrieval-augmented-generation.adoc",
+          "title": "Spring AI Retrieval Augmented Generation"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output-converter.adoc",
+          "title": "Spring AI Structured Output Converter"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc",
+          "title": "Spring AI Tool Calling"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/pgvector.adoc",
+          "title": "Spring AI PgVector"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/milvus.adoc",
+          "title": "Spring AI Milvus"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/elasticsearch.adoc",
+          "title": "Spring AI Elasticsearch"
+        }
+      ],
+      "revision": "fcd2803f36f35939c20ed152c9c1b0863fa35dcf"
+    },
+    {
+      "repository": "apache/kafka",
+      "version": "4.0.0",
+      "category": "Messaging",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/design.html",
+          "title": "Apache Kafka Design"
+        },
+        {
+          "path": "docs/configuration.html",
+          "title": "Apache Kafka Configuration"
+        },
+        {
+          "path": "docs/ops.html",
+          "title": "Apache Kafka Operations"
+        },
+        {
+          "path": "docs/introduction.html",
+          "title": "Apache Kafka Introduction"
+        },
+        {
+          "path": "docs/security.html",
+          "title": "Apache Kafka Security"
+        },
+        {
+          "path": "docs/connect.html",
+          "title": "Apache Kafka Connect"
+        },
+        {
+          "path": "docs/documentation/zk2kraft.html",
+          "title": "Kafka ZooKeeper to KRaft Migration"
+        }
+      ],
+      "revision": "985bc99521dd22bbf620591b8db8613c54f596b2"
+    },
+    {
+      "repository": "apache/rocketmq-site",
+      "version": "Legacy docs snapshot, release unspecified",
+      "category": "Messaging",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE.txt",
+      "documents": [
+        {
+          "path": "_docs/03-core-concept.md",
+          "title": "RocketMQ Core Concepts"
+        },
+        {
+          "path": "_docs/05-cluster-deployment.md",
+          "title": "RocketMQ Cluster Deployment"
+        },
+        {
+          "path": "_docs/15-order-message-example .md",
+          "title": "RocketMQ Ordered Messages"
+        },
+        {
+          "path": "_docs/16-rmq-architecture.md",
+          "title": "RocketMQ Architecture"
+        },
+        {
+          "path": "_docs/25-rmq-transaction-example.md",
+          "title": "RocketMQ Transactional Messages"
+        },
+        {
+          "path": "_docs/best-practice-broker.md",
+          "title": "RocketMQ Broker Best Practices"
+        },
+        {
+          "path": "_docs/best-practice-consumer.md",
+          "title": "RocketMQ Consumer Best Practices"
+        },
+        {
+          "path": "_docs/best-practice-producer.md",
+          "title": "RocketMQ Producer Best Practices"
+        },
+        {
+          "path": "_docs/17-rmq-schedule-example.md",
+          "title": "RocketMQ Scheduled Messages"
+        }
+      ],
+      "revision": "0e374b627d3dd97343fe1074cfd7878c2d01b42d"
+    },
+    {
+      "repository": "pgvector/pgvector",
+      "version": "0.8.1",
+      "category": "Vector retrieval",
+      "license": "PostgreSQL",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "README.md",
+          "title": "pgvector Reference"
+        }
+      ],
+      "revision": "778dacf20c07caf904557a88705142631818d8cb"
+    },
+    {
+      "repository": "milvus-io/milvus-docs",
+      "version": "Legacy docs snapshot, release unspecified",
+      "category": "Vector retrieval",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "site/en/about/overview.md",
+          "title": "Milvus Overview"
+        },
+        {
+          "path": "site/en/develop/expression.md",
+          "title": "Milvus Boolean Expressions"
+        },
+        {
+          "path": "site/en/develop/index.md",
+          "title": "Milvus Vector Indexes"
+        },
+        {
+          "path": "site/en/develop/metric.md",
+          "title": "Milvus Similarity Metrics"
+        },
+        {
+          "path": "site/en/getstarted/architecture_overview.md",
+          "title": "Milvus Architecture"
+        },
+        {
+          "path": "site/en/getstarted/cluster/install_cluster-helm.md",
+          "title": "Milvus Helm Cluster Deployment"
+        },
+        {
+          "path": "site/en/getstarted/standalone/install_standalone-docker.md",
+          "title": "Milvus Standalone Docker"
+        },
+        {
+          "path": "site/en/faq/operational_faq.md",
+          "title": "Milvus Operational FAQ"
+        }
+      ],
+      "revision": "33bfaad4e8061dd15b66c04a5dcfe7abc0c17930"
+    },
+    {
+      "repository": "langchain-ai/langgraph",
+      "version": "1.0.0 documentation snapshot",
+      "category": "Agent and RAG frameworks",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/docs/agents/multi-agent.md",
+          "title": "LangGraph Multi-Agent"
+        },
+        {
+          "path": "docs/docs/concepts/durable_execution.md",
+          "title": "LangGraph Durable Execution"
+        },
+        {
+          "path": "docs/docs/concepts/persistence.md",
+          "title": "LangGraph Persistence"
+        },
+        {
+          "path": "docs/docs/concepts/streaming.md",
+          "title": "LangGraph Streaming"
+        },
+        {
+          "path": "docs/docs/concepts/time-travel.md",
+          "title": "LangGraph Time Travel"
+        },
+        {
+          "path": "docs/docs/how-tos/graph-api.md",
+          "title": "LangGraph Graph API"
+        },
+        {
+          "path": "docs/docs/how-tos/streaming.md",
+          "title": "LangGraph Streaming Guide"
+        },
+        {
+          "path": "docs/docs/tutorials/get-started/5-customize-state.md",
+          "title": "LangGraph Customize State"
+        },
+        {
+          "path": "docs/docs/tutorials/get-started/6-time-travel.md",
+          "title": "LangGraph Time Travel Tutorial"
+        }
+      ],
+      "revision": "c4144bb48f97e6afeaa002de318580cc41c19893"
+    },
+    {
+      "repository": "fastapi/fastapi",
+      "version": "0.115.12",
+      "category": "Python backend",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/en/docs/async.md",
+          "title": "FastAPI Concurrency and async"
+        },
+        {
+          "path": "docs/en/docs/advanced/async-tests.md",
+          "title": "FastAPI Async Tests"
+        },
+        {
+          "path": "docs/en/docs/advanced/events.md",
+          "title": "FastAPI Lifespan Events"
+        },
+        {
+          "path": "docs/en/docs/advanced/security/oauth2-scopes.md",
+          "title": "FastAPI OAuth2 Scopes"
+        },
+        {
+          "path": "docs/en/docs/tutorial/background-tasks.md",
+          "title": "FastAPI Background Tasks"
+        },
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "title": "FastAPI Handling Errors"
+        },
+        {
+          "path": "docs/en/docs/tutorial/response-model.md",
+          "title": "FastAPI Response Models"
+        },
+        {
+          "path": "docs/en/docs/tutorial/security/oauth2-jwt.md",
+          "title": "FastAPI OAuth2 with JWT"
+        },
+        {
+          "path": "docs/en/docs/tutorial/testing.md",
+          "title": "FastAPI Testing"
+        },
+        {
+          "path": "docs/zh/docs/async.md",
+          "title": "FastAPI ?????",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/background-tasks.md",
+          "title": "FastAPI ????",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/handling-errors.md",
+          "title": "FastAPI ????",
+          "language": "zh"
+        }
+      ],
+      "revision": "628c34e0cae200564d191c95d7edea78c88c4b5e"
+    },
+    {
+      "repository": "vllm-project/vllm",
+      "version": "0.10.2",
+      "category": "LLM serving",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/configuration/conserving_memory.md",
+          "title": "vLLM Conserving Memory"
+        },
+        {
+          "path": "docs/configuration/optimization.md",
+          "title": "vLLM Optimization and Tuning"
+        },
+        {
+          "path": "docs/deployment/docker.md",
+          "title": "vLLM Docker Deployment"
+        },
+        {
+          "path": "docs/features/automatic_prefix_caching.md",
+          "title": "vLLM Automatic Prefix Caching"
+        },
+        {
+          "path": "docs/features/multimodal_inputs.md",
+          "title": "vLLM Multimodal Inputs"
+        },
+        {
+          "path": "docs/features/spec_decode.md",
+          "title": "vLLM Speculative Decoding"
+        },
+        {
+          "path": "docs/features/structured_outputs.md",
+          "title": "vLLM Structured Outputs"
+        },
+        {
+          "path": "docs/serving/openai_compatible_server.md",
+          "title": "vLLM OpenAI-Compatible Server"
+        },
+        {
+          "path": "docs/usage/metrics.md",
+          "title": "vLLM Metrics"
+        }
+      ],
+      "revision": "01efc7ef781391e744ed08c3292817a773d654e6"
+    },
+    {
+      "repository": "ollama/ollama",
+      "version": "0.11.11",
+      "category": "LLM serving",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/api.md",
+          "title": "Ollama REST API"
+        },
+        {
+          "path": "docs/docker.md",
+          "title": "Ollama Docker Deployment"
+        },
+        {
+          "path": "docs/faq.md",
+          "title": "Ollama FAQ"
+        },
+        {
+          "path": "docs/gpu.md",
+          "title": "Ollama GPU Support"
+        },
+        {
+          "path": "docs/modelfile.md",
+          "title": "Ollama Modelfile"
+        },
+        {
+          "path": "docs/openai.md",
+          "title": "Ollama OpenAI Compatibility"
+        }
+      ],
+      "revision": "92b96d54efd6b49322b7cf046f9a0dc16b00cd0a"
+    },
+    {
+      "repository": "sgl-project/sglang",
+      "version": "0.5.2",
+      "category": "LLM serving",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/advanced_features/attention_backend.md",
+          "title": "SGLang Attention Backends"
+        },
+        {
+          "path": "docs/advanced_features/observability.md",
+          "title": "SGLang Observability"
+        },
+        {
+          "path": "docs/advanced_features/pd_disaggregation.md",
+          "title": "SGLang Prefill Decode Disaggregation"
+        },
+        {
+          "path": "docs/advanced_features/quantization.md",
+          "title": "SGLang Quantization"
+        },
+        {
+          "path": "docs/advanced_features/router.md",
+          "title": "SGLang Router"
+        },
+        {
+          "path": "docs/advanced_features/server_arguments.md",
+          "title": "SGLang Server Arguments"
+        },
+        {
+          "path": "docs/basic_usage/sampling_params.md",
+          "title": "SGLang Sampling Parameters"
+        },
+        {
+          "path": "docs/platforms/cpu_server.md",
+          "title": "SGLang CPU Serving"
+        }
+      ],
+      "revision": "b0d25e72c401f37b55d689ddbf05b8c583afe854"
+    },
+    {
+      "repository": "docker/docs",
+      "version": "Documentation snapshot, multi-version",
+      "category": "Containers",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "content/manuals/build/building/best-practices.md",
+          "title": "Docker Build Best Practices"
+        },
+        {
+          "path": "content/manuals/build/building/multi-stage.md",
+          "title": "Docker Multi-stage Builds"
+        },
+        {
+          "path": "content/manuals/build/building/secrets.md",
+          "title": "Docker Build Secrets"
+        },
+        {
+          "path": "content/manuals/engine/storage/volumes.md",
+          "title": "Docker Volumes"
+        },
+        {
+          "path": "content/manuals/engine/containers/resource_constraints.md",
+          "title": "Docker Resource Constraints"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/startup-order.md",
+          "title": "Docker Compose Startup Order"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/environment-variables/set-environment-variables.md",
+          "title": "Docker Compose Environment Variables"
+        }
+      ],
+      "revision": "183a94a67c3f632ac8c7ab28efbcd03cccd68c55"
+    },
+    {
+      "repository": "redis/docs",
+      "version": "Documentation snapshot, multi-version",
+      "category": "Data and messaging",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "content/develop/data-types/streams/_index.md",
+          "title": "Redis Streams"
+        },
+        {
+          "path": "content/commands/xreadgroup.md",
+          "title": "Redis XREADGROUP"
+        },
+        {
+          "path": "content/commands/xack.md",
+          "title": "Redis XACK"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/persistence.md",
+          "title": "Redis Persistence"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/replication.md",
+          "title": "Redis Replication"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/sentinel.md",
+          "title": "Redis Sentinel"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/security/acl.md",
+          "title": "Redis ACL"
+        },
+        {
+          "path": "content/develop/using-commands/transactions.md",
+          "title": "Redis Transactions"
+        }
+      ],
+      "revision": "3392098d490c87615f10ecc7ff08ad7368396b5a"
+    },
+    {
+      "repository": "langchain-ai/docs",
+      "version": "Documentation snapshot, release unspecified",
+      "category": "Agent and RAG frameworks",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "src/oss/langchain/agents.mdx",
+          "title": "LangChain Agents"
+        },
+        {
+          "path": "src/oss/langchain/tools.mdx",
+          "title": "LangChain Tools"
+        },
+        {
+          "path": "src/oss/langchain/middleware/overview.mdx",
+          "title": "LangChain Middleware"
+        },
+        {
+          "path": "src/oss/langchain/structured-output.mdx",
+          "title": "LangChain Structured Output"
+        },
+        {
+          "path": "src/oss/langchain/multi-agent/index.mdx",
+          "title": "LangChain Multi-Agent"
+        },
+        {
+          "path": "src/oss/langchain/overview.mdx",
+          "title": "LangChain Overview"
+        }
+      ],
+      "revision": "020f134e2c299cda7a57dcf0b65ccce2f5c91a8e"
+    },
+    {
+      "repository": "rabbitmq/rabbitmq-website",
+      "version": "4.1 documentation",
+      "category": "Messaging",
+      "license": "Apache-2.0",
+      "revision": "6f332c6726b702124b7449ead8347824b1cd58b4",
+      "documents": [
+        {
+          "path": "versioned_docs/version-4.1/confirms.md",
+          "title": "RabbitMQ Consumer Acknowledgements and Publisher Confirms",
+          "license_path": "versioned_docs/version-4.1/confirms.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/dlx.md",
+          "title": "RabbitMQ Dead Letter Exchanges",
+          "license_path": "versioned_docs/version-4.1/dlx.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/queues.md",
+          "title": "RabbitMQ Queues",
+          "license_path": "versioned_docs/version-4.1/queues.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/reliability.md",
+          "title": "RabbitMQ Reliability Guide",
+          "license_path": "versioned_docs/version-4.1/reliability.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/consumers.md",
+          "title": "RabbitMQ Consumers",
+          "license_path": "versioned_docs/version-4.1/consumers.md"
+        }
+      ]
+    }
+  ]
+}

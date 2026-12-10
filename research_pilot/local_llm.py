@@ -38,6 +38,19 @@ class ProviderFailure(RuntimeError):
         self.code, self.usage = code, usage or {}
 
 
+def retry_provider(operation, enabled):
+    """Retry once at the graph call boundary so each attempt reaches the SQLite ledger."""
+    try:
+        return operation()
+    except ProviderFailure as exc:
+        if not enabled or exc.code not in {"MODEL_RATE_LIMITED", "MODEL_CONNECTION_ERROR", "MODEL_TIMEOUT",
+                                         "MODEL_SERVER_ERROR", "MODEL_EMPTY_RESPONSE",
+                                         "MODEL_JSON_SCHEMA_INVALID", "MODEL_INVALID_QUOTE_REFERENCE"}:
+            raise
+        time.sleep(.8)
+        return operation()
+
+
 def verify_local_model(settings, timeout: float = 3) -> dict:
     import httpx
     identity = json.loads(Path(__file__).with_name("chat-model.lock.json").read_text("utf-8"))
@@ -120,7 +133,17 @@ class LocalStructuredModel(LangChainOpenAIResearchModel):
         wire_schema = provider_schema = schema
         passages = {}
         ollama = self.settings.model_backend == "ollama"
-        if ollama and schema is EnterpriseReport:
+        if self.settings.evidence_quality and schema in (StructuredReport, EnterpriseReport):
+            from .grounding import WRITE_INSTRUCTIONS
+
+            wire_schema = EnterpriseDraft
+            assessment = payload.get("assessment", {})
+            provider_schema, payload, passages = prepare_enterprise_draft(
+                {**payload, "sufficient": payload.get("sufficient", assessment.get("sufficient", False))},
+                contextual=True,
+            )
+            instruction = WRITE_INSTRUCTIONS
+        elif ollama and schema is EnterpriseReport:
             wire_schema = EnterpriseDraft
             provider_schema, payload, passages = prepare_enterprise_draft(payload)
             instruction = (
@@ -135,9 +158,9 @@ class LocalStructuredModel(LangChainOpenAIResearchModel):
             provider_schema, sources = constrained_report_schema(payload["sources"], schema)
             payload = {**payload, "sources": sources}
         elif schema is ReviewDecision:
-            if ollama:
+            if ollama or self.settings.evidence_quality:
                 wire_schema = ReviewDraft
-                sources, passages = source_passages(payload["sources"])
+                sources, passages = source_passages(payload["sources"], contextual=self.settings.evidence_quality)
                 payload = {**payload, "sources": sources}
                 provider_schema = wire_schema.model_json_schema()
                 if len(sources) < 2:
@@ -196,9 +219,14 @@ class LocalStructuredModel(LangChainOpenAIResearchModel):
             for claim in parsed["claims"]:
                 ref = claim.pop("quote_ref")
                 if ref not in passages:
+                    if self.settings.evidence_quality:
+                        raise ProviderFailure("MODEL_INVALID_QUOTE_REFERENCE", usage)
                     raise ModelContractError("UNKNOWN_QUOTE_REFERENCE")
                 claim["source_id"], claim["quote"] = passages[ref]
-            parsed = EnterpriseReport.model_validate(parsed).model_dump()
+            if schema is StructuredReport:
+                for claim in parsed["claims"]:
+                    claim.pop("section")
+            parsed = schema.model_validate(parsed).model_dump()
         elif wire_schema is ReviewDraft:
             conflicts = []
             for conflict in parsed["conflicts"]:
@@ -220,6 +248,12 @@ class LocalStructuredModel(LangChainOpenAIResearchModel):
             "requested_model": self.settings.model_name,
             "response_model": raw.response_metadata.get("model_name"),
             "finish_reason": raw.response_metadata.get("finish_reason"),
+            **({"cache_read_input_tokens": usage.get("input_token_details", {}).get("cache_read")}
+               if getattr(self, "identity", {}).get("provider") == "deepseek" else {}),
+            **({"input_measure": "utf8_bytes" if self.settings.model_backend == "deepseek" else "tokenizer",
+                "prompt_source_count": len(payload.get("sources", [])),
+                "prompt_payload_chars": len(content)}
+               if self.settings.evidence_quality else {}),
         }
 
 
@@ -230,22 +264,33 @@ def quote_options(excerpt: str) -> list[str]:
             if sentence[i:i + 400].strip()]
 
 
-def source_passages(evidence: list[dict]) -> tuple[list[dict], dict]:
+def contextual_quotes(excerpt: str) -> list[str]:
+    quotes = []
+    while len(excerpt) > 400:
+        cut = max(excerpt.rfind("\n", 200, 400), excerpt.rfind(" ", 240, 400), 240)
+        quotes.append(excerpt[:cut].strip())
+        excerpt = excerpt[cut:].strip()
+    return [*quotes, excerpt.strip()] if excerpt.strip() else quotes
+
+
+def source_passages(evidence: list[dict], *, contextual: bool = False) -> tuple[list[dict], dict]:
     passages = {}
     sources = []
     for source in evidence:
         items = {}
-        for index, quote in enumerate(quote_options(source["excerpt"]), 1):
+        select = contextual_quotes if contextual else quote_options
+        for index, quote in enumerate(select(source["excerpt"]), 1):
             ref = f"{source['source_id']}.{index}"
             items[ref] = quote
             passages[ref] = (source["source_id"], quote)
-        sources.append({"title": source["title"], "passages": items})
+        info = {k: source[k] for k in ("version", "heading") if contextual and source.get(k)}
+        sources.append({"title": source["title"], "passages": items, **info})
     return sources, passages
 
 
-def prepare_enterprise_draft(payload: dict) -> tuple[dict, dict, dict]:
+def prepare_enterprise_draft(payload: dict, *, contextual: bool = False) -> tuple[dict, dict, dict]:
     schema = EnterpriseDraft.model_json_schema()
-    sources, passages = source_passages(payload["sources"])
+    sources, passages = source_passages(payload["sources"], contextual=contextual)
     if passages:
         schema["$defs"]["PassageClaim"]["properties"]["quote_ref"]["enum"] = list(passages)
     else:
@@ -276,8 +321,16 @@ def constrained_report_schema(sources: list[dict], report_schema=StructuredRepor
 
 
 def evidence_payload(sources: list[dict]) -> list[dict]:
-    return [{key: s[key] for key in ("source_id", "title", "source_ref", "excerpt") if key in s}
-            for s in sources]
+    evidence = []
+    for source in sources:
+        item = {key: source[key] for key in ("source_id", "title", "source_ref", "excerpt")
+                if key in source}
+        if info := source.get("provenance"):
+            item.pop("source_ref", None)
+            item["version"] = info["version"]
+            item["heading"] = info["heading"]
+        evidence.append(item)
+    return evidence
 
 
 def validate_structured_report(report: dict | StructuredReport, sources: list[dict], assessment: dict) -> str:

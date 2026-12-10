@@ -6,6 +6,7 @@ The runtime can instead select the neural embedding/pgvector adapter in vector.p
 from __future__ import annotations
 
 import re
+import time
 from collections import Counter
 from datetime import UTC, datetime
 from math import sqrt
@@ -40,9 +41,9 @@ class LocalSearch:
     def __init__(self, store: LocalStore):
         self.store = store
 
-    def search(self, query: str, limit: int = 5) -> list[dict]:
+    def search(self, query: str, limit: int = 5, **scope) -> list[dict]:
         scored = [(overlap_score(query, item["content"]), item)
-                  for item in self.store.list_chunks()]
+                  for item in self.store.list_chunks(**scope)]
         scored.sort(key=lambda item: item[0], reverse=True)
         timestamp = datetime.now(UTC).isoformat()
         return [{
@@ -52,6 +53,102 @@ class LocalSearch:
             "document_id": item["doc_id"], "chunk_id": item["chunk_id"],
             "source_ref": item["source_ref"], "score": score,
         } for score, item in scored[:limit] if score > 0]
+
+
+def reciprocal_rank_fusion(*rankings: list[dict]) -> list[dict]:
+    totals: dict[str, float] = {}
+    passages = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, 1):
+            key = item["chunk_id"]
+            passages.setdefault(key, item)
+            totals[key] = totals.get(key, 0.0) + 1 / (60 + rank)
+    return [{**passages[key], "score": totals[key]} for key in sorted(
+        totals, key=lambda key: (-totals[key], key)
+    )]
+
+
+class CorpusSearch:
+    def __init__(self, corpus, vector=None, mode: str = "keyword", *, target_project: bool = False,
+                 attachments=None):
+        self.corpus = corpus
+        self.vector = vector
+        self.mode = mode
+        self.target_project = target_project
+        self.attachments = attachments
+
+    def search(self, query: str, limit: int = 5, *, document_ids=None,
+               exclude_document_ids=(), mode: str | None = None, timing: dict | None = None) -> list[dict]:
+        mode = mode or self.mode
+        if document_ids and self.attachments:
+            # Attachments are searched only when explicitly selected for this task.
+            attached = [item["document_id"] for item in self.corpus.store.list_files()
+                        if item["document_id"] in document_ids]
+            if attached:
+                local = self.attachments.search(query, limit, document_ids=attached)
+                public = set(document_ids) - set(attached)
+                if public:
+                    local.extend(self.rank(query, limit, sorted(public), exclude_document_ids, mode, timing))
+                return local[:limit]
+        if self.target_project:
+            target = set(self.corpus.target_documents(query))
+            target.difference_update(exclude_document_ids)
+            if document_ids:
+                target.intersection_update(document_ids)
+            if target:
+                targeted = self.rank(query, limit, sorted(target), (), mode, timing)
+                if targeted:
+                    return targeted
+        return self.rank(query, limit, document_ids, exclude_document_ids, mode, timing)
+
+    def rank(self, query, limit, document_ids, exclude_document_ids, mode, timing=None):
+        pool = min(20, max(12, limit * 3))
+        lex = self.corpus.search(query, pool, document_ids=document_ids,
+                                 exclude_document_ids=exclude_document_ids) if mode != "vector" else []
+        if mode == "keyword":
+            return diversify(lex, limit)
+        if self.vector is None:
+            raise ValueError("CORPUS_VECTOR_INDEX_REQUIRED")
+        active = {d["document_id"] for d in self.corpus.documents()}
+        active.difference_update(exclude_document_ids)
+        if document_ids:
+            active.intersection_update(document_ids)
+        if not active:
+            return diversify(lex, limit)
+        hits = self.vector.search(query, pool, document_ids=sorted(active))
+        enriched = self.corpus.enrich(hits, query)
+        by_chunk = {}
+        for row in enriched:
+            by_chunk.setdefault(row["chunk_id"], row)
+        sem = list(by_chunk.values())
+        if mode == "vector":
+            return diversify(sem, limit)
+        fused = reciprocal_rank_fusion(lex, sem)
+        if mode == "rerank":
+            from .corpus import search_tokens
+
+            started = time.perf_counter()
+            words = set(search_tokens(query))
+
+            def relevance(row):
+                body = set(search_tokens(row["excerpt"] + " " + row["provenance"]["heading"]))
+                title = set(search_tokens(row["title"]))
+                return row["score"] * (1 + (len(words & body) + len(words & title)) / max(1, len(words)))
+
+            fused.sort(key=relevance, reverse=True)
+            if timing is not None:
+                timing["rerank_ms"] = round((time.perf_counter() - started) * 1000, 4)
+        return diversify(fused, limit)
+
+
+def diversify(ranking: list[dict], limit: int) -> list[dict]:
+    first, rest = [], []
+    seen: set[str] = set()
+    for item in ranking:
+        key = item["document_id"]
+        (rest if key in seen else first).append(item)
+        seen.add(key)
+    return (first + rest)[:limit]
 
 
 class NoExternalSearch:
@@ -100,14 +197,15 @@ class SearchTools:
         self.external = external
         self.top_k = top_k
 
-    def search(self, queries: list[str], source_limit: int = 10) -> tuple[list[dict], list[str]]:
+    def search(self, queries: list[str], source_limit: int = 10, *, top_k=None, **scope) -> tuple[list[dict], list[str]]:
         seen: set[str] = set()
         out: list[dict] = []
         errors: list[str] = []
         for query in queries[:3]:
             for name, provider in (("local", self.local), ("external", self.external)):
                 try:
-                    items = provider.search(query[:400], limit=min(self.top_k, source_limit))
+                    items = provider.search(query[:400], limit=min(top_k or self.top_k, source_limit),
+                                            **(scope if name == "local" else {}))
                 except (httpx.HTTPError, ValueError, TypeError) as exc:
                     if name == "local":
                         raise RuntimeError("LOCAL_RETRIEVAL_FAILED") from None

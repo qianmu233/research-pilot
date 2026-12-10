@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResearchPilot 引用复核</title>
+<style>
+  body { margin: 0; background: #edf2f5; color: #163142; font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 970px; padding: 24px; margin: auto; }
+  section, article { background: white; border: 1px solid #cddce2; border-radius: 10px; padding: 17px; margin: 14px 0; }
+  h1, h2, h3, p { margin: .35rem 0 .8rem; }
+  button, select, textarea { font: inherit; margin: 4px; padding: 5px; }
+  button { color: white; background: #155767; border-radius: 5px; border: 0; cursor: pointer; padding: 7px 12px; }
+  textarea { box-sizing: border-box; width: 98%; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f7f8; padding: 10px; }
+  blockquote { margin: 10px 0; padding-left: 12px; border-left: 3px solid #7899a3; white-space: pre-wrap; }
+  summary { cursor: pointer; }
+</style>
+<main>
+  <h1>ResearchPilot 引用复核</h1>
+  <section>
+    <label for="sample">匿名样本</label><select id="sample"></select>
+    <button id="export" type="button">导出已填写评审</button>
+    <p id="progress" role="status"></p>
+    <p>请先独立判断引文能否支持结论，再查看折叠的自动判定。完成度按题目要求检查。导出的 JSON 不含方案名称。</p>
+  </section>
+  <div id="content"></div>
+</main>
+<script type="application/json" id="samples">REVIEW_DATA_PLACEHOLDER</script>
+<script>
+  const samples = JSON.parse(document.getElementById('samples').textContent);
+  const samplesSelect = document.getElementById('sample');
+  const content = document.getElementById('content');
+  const storageKey = 'researchpilot-review-v3';
+  let scores = {};
+  try { scores = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) {}
+  const node = (tag, value) => { const item = document.createElement(tag); if (value) item.textContent = value; return item; };
+  function link(label, url) {
+    if (!url || !url.startsWith('https://')) return node('span', label || '无公开链接');
+    const item = node('a', label || '打开原文');
+    item.href = url; item.target = '_blank'; item.rel = 'noopener noreferrer';
+    return item;
+  }
+  function select(choices, value, apply) {
+    const item = node('select');
+    item.replaceChildren(...choices.map(([key, label]) => new Option(label, key)));
+    item.value = value || '';
+    item.addEventListener('change', () => { apply(item.value); update(); });
+    return item;
+  }
+  function notes(value, apply) {
+    const item = node('textarea'); item.value = value || ''; item.placeholder = '复核备注';
+    item.setAttribute('aria-label', '复核备注');
+    item.addEventListener('input', () => { apply(item.value); update(); });
+    return item;
+  }
+  function update() {
+    try { localStorage.setItem(storageKey, JSON.stringify(scores)); } catch (_) {}
+    const count = Object.values(scores).filter(report => report.quality).length;
+    document.getElementById('progress').textContent = `已标记完成度 ${count}/${samples.length}，评审结果仅保存在当前浏览器或导出文件。`;
+  }
+  function render() {
+    const sample = samples.find(el => el.id === samplesSelect.value);
+    const score = scores[sample.id] ||= {claims: {}, facts: {}};
+    score.facts ||= {};
+    const question = node('section');
+    question.append(node('h2', sample.id), node('p', sample.question), node('p', sample.scope), node('h3', '预列参考事实'));
+    const references = node('ol');
+    for (const [index, fact] of sample.facts.entries()) {
+      const item = node('li', `${fact.dimension} · ${fact.text} `);
+      for (const source of fact.sources) item.append(link(source.version, source.anchor), document.createTextNode(' '));
+      const label = node('label', '报告中出现 ');
+      label.append(select([['', '未评'], ['present', '已覆盖'], ['absent', '未覆盖'], ['unclear', '无法判断']],
+        score.facts[index + 1], value => { score.facts[index + 1] = value; }));
+      item.append(label);
+      references.append(item);
+    }
+    question.append(references);
+    const report = node('section');
+    report.append(node('h2', '实际发布报告'), node('pre', sample.report || '此样本没有发布报告。'));
+    const assessment = node('label', '人工报告完成度 ');
+    assessment.append(select([['', '未评'], ['full', '完整'], ['partial', '部分完成'], ['insufficient', '证据不足']],
+      score.quality, value => { score.quality = value; }));
+    report.append(assessment, notes(score.notes, value => { score.notes = value; }));
+    const claims = node('section'); claims.append(node('h2', '逐条引用'));
+    if (!sample.claims.length) claims.append(node('p', '无候选结论。'));
+    for (const claim of sample.claims) {
+      const verdict = score.claims[claim.id] ||= {};
+      const item = node('article');
+      item.append(node('h3', `结论 ${claim.id}`), node('p', claim.text), node('blockquote', claim.quote),
+        link(`[${claim.source_id}] ${claim.title || '原文'}${claim.version ? ` · ${claim.version}` : ''}`, claim.url));
+      if (claim.license) {
+        item.append(node('span', ` · ${claim.repository || '来源项目'} · `), link(claim.license, claim.license_url));
+      }
+      const context = node('details'); context.append(node('summary', '检索片段'), node('pre', claim.context || '无可用片段'));
+      const automatic = node('details'); automatic.append(node('summary', '自动判定'),
+        node('p', [claim.automatic || '未评', claim.automatic_reason].filter(Boolean).join(' · ')));
+      const label = node('label', '人工证据支持 ');
+      label.append(select([['', '未评'], ['supported', '支持'], ['related', '仅相关'], ['unsupported', '不支持'],
+        ['conflict', '事实冲突'], ['unverifiable', '无法复核']], verdict.label, value => { verdict.label = value; }));
+      const correctness = node('label', '结论准确性 ');
+      correctness.append(select([['', '未评'], ['correct', '正确'], ['incorrect', '错误'], ['unknown', '无法核实']],
+        verdict.correctness, value => { verdict.correctness = value; }));
+      item.append(context, label, correctness, notes(verdict.notes, value => { verdict.notes = value; }), automatic);
+      claims.append(item);
+    }
+    content.replaceChildren(question, report, claims);
+    update();
+  }
+  samplesSelect.replaceChildren(...samples.map(sample => new Option(sample.id, sample.id)));
+  samplesSelect.addEventListener('change', render);
+  document.getElementById('export').addEventListener('click', () => {
+    const completed = Object.fromEntries(Object.entries(scores).filter(([, report]) => report.quality || report.notes ||
+      Object.values(report.facts || {}).some(Boolean) || Object.values(report.claims).some(c => c.label || c.correctness || c.notes)));
+    const download = node('a');
+    download.href = URL.createObjectURL(new Blob([JSON.stringify(completed, null, 2)], {type: 'application/json'}));
+    download.download = 'researchpilot-human-review.json'; download.click(); setTimeout(() => URL.revokeObjectURL(download.href), 1000);
+  });
+  if (samples.length) render();
+</script>
+</html>

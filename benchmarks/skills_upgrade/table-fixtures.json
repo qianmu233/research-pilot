@@ -1,0 +1,30 @@
+[
+  {
+    "file": "synthetic-sales.csv",
+    "table": [
+      ["date", "category", "amount"],
+      ["2025-01-05", "A", 10],
+      ["2025-01-07", "B", 20],
+      ["2025-01-07", "B", 20],
+      ["2025-02-03", "A", 30],
+      ["2025-02-05", "B", null],
+      ["2025-02-09", "A", 40]
+    ],
+    "plan": {"date": "date", "group": "category", "value": "amount", "period": "month"},
+    "expected": [5, 1, 1, 25, 80, 20, 30, 70]
+  },
+  {
+    "file": "synthetic-orders.xlsx",
+    "table": [
+      ["day", "region", "units"],
+      ["2025-03-01", "East", 3],
+      ["2025-03-01", "West", 7],
+      ["2025-03-01", "West", 7],
+      ["2025-03-15", "East", null],
+      ["2025-04-01", "West", 12],
+      ["2025-04-15", "East", 18]
+    ],
+    "plan": {"date": "day", "group": "region", "value": "units", "period": "month"},
+    "expected": [5, 1, 1, 10, 21, 19, 10, 30]
+  }
+]

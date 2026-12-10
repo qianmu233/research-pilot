@@ -34,6 +34,14 @@ class Settings:
     retrieval_top_k: int = 5
     multi_max_subtasks: int = 4
     multi_max_concurrency: int = 3
+    workbench_mode: bool = False
+    max_supplement_rounds: int = 1
+    corpus_enabled: bool = False
+    corpus_rerank: bool = False
+    corpus_targeting: bool = False
+    evidence_quality: bool = False
+    task_max_token_units: int = 0
+    task_max_estimated_usd: float = 0
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -63,6 +71,14 @@ class Settings:
             retrieval_top_k=int(os.getenv("RESEARCH_RETRIEVAL_TOP_K", "5")),
             multi_max_subtasks=int(os.getenv("RESEARCH_MULTI_MAX_SUBTASKS", "4")),
             multi_max_concurrency=int(os.getenv("RESEARCH_MULTI_MAX_CONCURRENCY", "3")),
+            workbench_mode=os.getenv("RESEARCH_WORKBENCH_MODE") == "1",
+            max_supplement_rounds=int(os.getenv("RESEARCH_MAX_SUPPLEMENT_ROUNDS", "1")),
+            corpus_enabled=os.getenv("RESEARCH_CORPUS_ENABLED") == "1",
+            corpus_rerank=os.getenv("RESEARCH_CORPUS_RERANK") == "1",
+            corpus_targeting=os.getenv("RESEARCH_CORPUS_TARGETING") == "1",
+            evidence_quality=os.getenv("RESEARCH_EVIDENCE_QUALITY") == "1",
+            task_max_token_units=int(os.getenv("RESEARCH_TASK_MAX_TOKEN_UNITS", "0")),
+            task_max_estimated_usd=float(os.getenv("RESEARCH_TASK_MAX_ESTIMATED_USD", "0")),
         )
         config.validate()
         return config
@@ -72,10 +88,19 @@ class Settings:
             raise ValueError("Unsupported model backend")
         if self.search_backend not in {"none", "tavily"}:
             raise ValueError("RESEARCH_SEARCH_BACKEND must be none or tavily")
-        if self.retrieval_backend not in {"lexical", "pgvector"}:
-            raise ValueError("RESEARCH_RETRIEVAL_BACKEND must be lexical or pgvector")
-        if self.retrieval_backend == "pgvector" and not self.postgres_dsn:
+        if self.retrieval_backend not in {"lexical", "pgvector", "hybrid"}:
+            raise ValueError("RESEARCH_RETRIEVAL_BACKEND must be lexical, pgvector or hybrid")
+        if self.retrieval_backend != "lexical" and not self.postgres_dsn:
             raise ValueError("PgVector requires RESEARCH_POSTGRES_DSN")
+        if self.retrieval_backend == "hybrid" and not self.corpus_enabled:
+            raise ValueError("Hybrid retrieval requires the public corpus")
+        if self.evidence_quality and (not self.corpus_enabled or self.model_backend not in {"ollama", "deepseek"}):
+            raise ValueError("Evidence quality profile needs the public corpus and a structured provider")
+        if not 0 <= self.task_max_token_units <= 1_000_000:
+            raise ValueError("Invalid task token budget")
+        if not 0 <= self.task_max_estimated_usd <= 5 or (
+                self.task_max_estimated_usd and self.model_backend != "deepseek"):
+            raise ValueError("Invalid task estimated-USD budget")
         if self.embedding_model not in {"BAAI/bge-small-en-v1.5", "BAAI/bge-small-zh-v1.5"}:
             raise ValueError("Unsupported embedding model")
         if self.embedding_query_instruction and self.embedding_model != "BAAI/bge-small-zh-v1.5":
@@ -92,6 +117,8 @@ class Settings:
             raise ValueError("max_sources must be in [1, 20]")
         if not 1 <= self.retrieval_top_k <= 5:
             raise ValueError("retrieval_top_k must be in [1, 5]")
+        if not 0 <= self.max_supplement_rounds <= 2 or (not self.workbench_mode and self.max_supplement_rounds != 1):
+            raise ValueError("Invalid supplement round limit")
         if not 1 <= self.multi_max_subtasks <= 6 or not 1 <= self.multi_max_concurrency <= 6:
             raise ValueError("Multi-Agent subtask and concurrency limits must be in [1, 6]")
         if self.model_backend == "openai" and not (self.model_name and self.model_api_key):
@@ -113,13 +140,18 @@ class Settings:
                 raise ValueError("DeepSeek requires the official HTTPS endpoint")
             if self.model_name != "deepseek-flash" or not self.model_api_key.strip():
                 raise ValueError("DeepSeek requires deepseek-flash and an environment API key")
-            if self.max_model_calls > 5 or self.task_timeout_seconds > 300 or self.model_output_tokens > 768:
+            if not self.workbench_mode and (
+                self.max_model_calls > 5 or self.task_timeout_seconds > 300 or self.model_output_tokens > 768
+            ):
                 raise ValueError("DeepSeek preview exceeds the 5-call/300s/768-output budget")
-        if not 2048 <= self.model_context_tokens <= 8192:
-            raise ValueError("Context must be in [2048, 8192]")
+        context_ceiling = 32768 if self.workbench_mode and self.model_backend == "deepseek" else 8192
+        if not 2048 <= self.model_context_tokens <= context_ceiling:
+            raise ValueError(f"Context must be in [2048, {context_ceiling}]")
         if not 128 <= self.model_output_tokens <= 1536:
             raise ValueError("Output tokens must be in [128, 1536]")
-        if not 3 <= self.max_model_calls <= 8 or not 1 <= self.task_timeout_seconds <= 600:
+        if not 3 <= self.max_model_calls <= (16 if self.workbench_mode else 8) or not 1 <= self.task_timeout_seconds <= 600:
             raise ValueError("Invalid model call/time budget")
+        if self.workbench_mode and self.search_backend != "none":
+            raise ValueError("Workbench only searches local documents")
         if self.search_backend == "tavily" and not self.tavily_api_key:
             raise ValueError("Tavily mode requires a search API key")

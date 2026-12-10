@@ -1,0 +1,806 @@
+{
+  "T01": {
+    "id": "T01",
+    "expected": {
+      "rows": 14,
+      "sales_total": 206.42,
+      "sales_mean": 14.744285714285715
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row"
+    },
+    "days": [
+      "2010-02-02",
+      "2010-02-05"
+    ],
+    "group_skus": [
+      "10135",
+      "21385"
+    ],
+    "requires_chart": false
+  },
+  "T02": {
+    "id": "T02",
+    "expected": {
+      "rows": 16,
+      "sales_total": 299.68,
+      "sales_mean": 18.73,
+      "group_1_total": 3.3,
+      "group_2_total": 19.8
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "group_1_total": "total net sales for SKU 20725",
+      "group_2_total": "total net sales for SKU 21327"
+    },
+    "days": [
+      "2010-04-01",
+      "2010-04-06"
+    ],
+    "group_skus": [
+      "20725",
+      "21327"
+    ],
+    "requires_chart": false
+  },
+  "T03": {
+    "id": "T03",
+    "expected": {
+      "rows": 18,
+      "sales_total": 158.08,
+      "sales_mean": 8.782222222222222,
+      "rank_1_sku": "84632",
+      "rank_1_sales": 59.95,
+      "rank_2_sku": "85123A",
+      "rank_2_sales": 17.7
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "rank_1_sku": "SKU at rank 1 by descending net sales, ASCII SKU order on ties",
+      "rank_1_sales": "GBP net sales of ranked SKU 1",
+      "rank_2_sku": "SKU at rank 2 by descending net sales, ASCII SKU order on ties",
+      "rank_2_sales": "GBP net sales of ranked SKU 2"
+    },
+    "days": [
+      "2010-06-01",
+      "2010-06-03"
+    ],
+    "group_skus": [
+      "20717",
+      "21380"
+    ],
+    "requires_chart": false
+  },
+  "T04": {
+    "id": "T04",
+    "expected": {
+      "rows": 12,
+      "sales_total": 275.16,
+      "sales_mean": 22.93,
+      "day_1_sales": 7.5,
+      "day_2_sales": 3.75,
+      "delta": -3.75,
+      "growth_percent": -50.0
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2010-08-01",
+      "day_2_sales": "sum of net sales in GBP on 2010-08-03",
+      "delta": "day_2_sales minus day_1_sales",
+      "growth_percent": "100 * delta / day_1_sales when day_1_sales is positive, otherwise null"
+    },
+    "days": [
+      "2010-08-01",
+      "2010-08-03"
+    ],
+    "group_skus": [
+      "20726",
+      "20977"
+    ],
+    "requires_chart": false
+  },
+  "T05": {
+    "id": "T05",
+    "expected": {
+      "rows": 14,
+      "sales_total": 224.1,
+      "sales_mean": 16.007142857142856,
+      "day_1_sales": 15.0,
+      "day_2_sales": 33.3
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2010-10-03",
+      "day_2_sales": "sum of net sales in GBP on 2010-10-05"
+    },
+    "days": [
+      "2010-10-03",
+      "2010-10-05"
+    ],
+    "group_skus": [
+      "20719",
+      "21070"
+    ],
+    "requires_chart": true
+  },
+  "T06": {
+    "id": "T06",
+    "expected": {
+      "rows": 16,
+      "sales_total": 514.37,
+      "sales_mean": 32.148125
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row"
+    },
+    "days": [
+      "2010-12-01",
+      "2010-12-02"
+    ],
+    "group_skus": [
+      "20801",
+      "20970"
+    ],
+    "requires_chart": false
+  },
+  "T07": {
+    "id": "T07",
+    "expected": {
+      "rows": 18,
+      "sales_total": 232.33,
+      "sales_mean": 12.907222222222222,
+      "group_1_total": 10.0,
+      "group_2_total": 3.75
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "group_1_total": "total net sales for SKU 20676",
+      "group_2_total": "total net sales for SKU 20764"
+    },
+    "days": [
+      "2011-02-01",
+      "2011-02-03"
+    ],
+    "group_skus": [
+      "20676",
+      "20764"
+    ],
+    "requires_chart": false
+  },
+  "T08": {
+    "id": "T08",
+    "expected": {
+      "rows": 12,
+      "sales_total": 111.57,
+      "sales_mean": 9.2975,
+      "rank_1_sku": "22661",
+      "rank_1_sales": 25.5,
+      "rank_2_sku": "23147",
+      "rank_2_sales": 17.4
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "rank_1_sku": "SKU at rank 1 by descending net sales, ASCII SKU order on ties",
+      "rank_1_sales": "GBP net sales of ranked SKU 1",
+      "rank_2_sku": "SKU at rank 2 by descending net sales, ASCII SKU order on ties",
+      "rank_2_sales": "GBP net sales of ranked SKU 2"
+    },
+    "days": [
+      "2011-04-04",
+      "2011-04-05"
+    ],
+    "group_skus": [
+      "20727",
+      "21671"
+    ],
+    "requires_chart": false
+  },
+  "T09": {
+    "id": "T09",
+    "expected": {
+      "rows": 14,
+      "sales_total": 305.32,
+      "sales_mean": 21.80857142857143,
+      "day_1_sales": 67.5,
+      "day_2_sales": 13.2,
+      "delta": -54.3,
+      "growth_percent": -80.44444444444444
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2011-06-02",
+      "day_2_sales": "sum of net sales in GBP on 2011-06-06",
+      "delta": "day_2_sales minus day_1_sales",
+      "growth_percent": "100 * delta / day_1_sales when day_1_sales is positive, otherwise null"
+    },
+    "days": [
+      "2011-06-02",
+      "2011-06-06"
+    ],
+    "group_skus": [
+      "15036",
+      "20618"
+    ],
+    "requires_chart": false
+  },
+  "T10": {
+    "id": "T10",
+    "expected": {
+      "rows": 16,
+      "sales_total": 279.61,
+      "sales_mean": 17.475625,
+      "day_1_sales": 5.78,
+      "day_2_sales": 26.8
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2011-08-03",
+      "day_2_sales": "sum of net sales in GBP on 2011-08-04"
+    },
+    "days": [
+      "2011-08-03",
+      "2011-08-04"
+    ],
+    "group_skus": [
+      "20665",
+      "20752"
+    ],
+    "requires_chart": true
+  },
+  "T11": {
+    "id": "T11",
+    "expected": {
+      "rows": 18,
+      "sales_total": 166.83,
+      "sales_mean": 9.268333333333333
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row"
+    },
+    "days": [
+      "2011-10-02",
+      "2011-10-04"
+    ],
+    "group_skus": [
+      "21094",
+      "21175"
+    ],
+    "requires_chart": false
+  },
+  "T12": {
+    "id": "T12",
+    "expected": {
+      "rows": 12,
+      "sales_total": 87.73,
+      "sales_mean": 7.310833333333333,
+      "group_1_total": 0.83,
+      "group_2_total": 8.29
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "group_1_total": "total net sales for SKU 21123",
+      "group_2_total": "total net sales for SKU 21849"
+    },
+    "days": [
+      "2011-11-01",
+      "2011-11-02"
+    ],
+    "group_skus": [
+      "21123",
+      "21849"
+    ],
+    "requires_chart": false
+  },
+  "T13": {
+    "id": "T13",
+    "expected": {
+      "rows": 14,
+      "sales_total": 242.5,
+      "sales_mean": 17.321428571428573,
+      "rank_1_sku": "85063",
+      "rank_1_sales": 89.7,
+      "rank_2_sku": "84832",
+      "rank_2_sales": 42.5
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "rank_1_sku": "SKU at rank 1 by descending net sales, ASCII SKU order on ties",
+      "rank_1_sales": "GBP net sales of ranked SKU 1",
+      "rank_2_sku": "SKU at rank 2 by descending net sales, ASCII SKU order on ties",
+      "rank_2_sales": "GBP net sales of ranked SKU 2"
+    },
+    "days": [
+      "2009-12-02",
+      "2009-12-04"
+    ],
+    "group_skus": [
+      "17003",
+      "20703"
+    ],
+    "requires_chart": false
+  },
+  "T14": {
+    "id": "T14",
+    "expected": {
+      "rows": 16,
+      "sales_total": 154.75,
+      "sales_mean": 9.671875,
+      "day_1_sales": 12.45,
+      "day_2_sales": 10.2,
+      "delta": -2.25,
+      "growth_percent": -18.072289156626507
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2010-01-04",
+      "day_2_sales": "sum of net sales in GBP on 2010-01-08",
+      "delta": "day_2_sales minus day_1_sales",
+      "growth_percent": "100 * delta / day_1_sales when day_1_sales is positive, otherwise null"
+    },
+    "days": [
+      "2010-01-04",
+      "2010-01-08"
+    ],
+    "group_skus": [
+      "20674",
+      "20718"
+    ],
+    "requires_chart": false
+  },
+  "T15": {
+    "id": "T15",
+    "expected": {
+      "rows": 18,
+      "sales_total": 209.51,
+      "sales_mean": 11.639444444444445,
+      "day_1_sales": 15.0,
+      "day_2_sales": 12.63
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2010-03-01",
+      "day_2_sales": "sum of net sales in GBP on 2010-03-03"
+    },
+    "days": [
+      "2010-03-01",
+      "2010-03-03"
+    ],
+    "group_skus": [
+      "20712",
+      "20726"
+    ],
+    "requires_chart": true
+  },
+  "T16": {
+    "id": "T16",
+    "expected": {
+      "rows": 12,
+      "sales_total": 184.97,
+      "sales_mean": 15.414166666666667
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row"
+    },
+    "days": [
+      "2010-05-05",
+      "2010-05-07"
+    ],
+    "group_skus": [
+      "20777",
+      "21169"
+    ],
+    "requires_chart": false
+  },
+  "T17": {
+    "id": "T17",
+    "expected": {
+      "rows": 14,
+      "sales_total": 230.16,
+      "sales_mean": 16.44,
+      "group_1_total": 16.5,
+      "group_2_total": 72.0
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "group_1_total": "total net sales for SKU 20726",
+      "group_2_total": "total net sales for SKU 20738"
+    },
+    "days": [
+      "2010-07-02",
+      "2010-07-05"
+    ],
+    "group_skus": [
+      "20726",
+      "20738"
+    ],
+    "requires_chart": false
+  },
+  "T18": {
+    "id": "T18",
+    "expected": {
+      "rows": 16,
+      "sales_total": 364.73,
+      "sales_mean": 22.795625,
+      "rank_1_sku": "47599A",
+      "rank_1_sales": 169.0,
+      "rank_2_sku": "72529W",
+      "rank_2_sales": 33.92
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "rank_1_sku": "SKU at rank 1 by descending net sales, ASCII SKU order on ties",
+      "rank_1_sales": "GBP net sales of ranked SKU 1",
+      "rank_2_sku": "SKU at rank 2 by descending net sales, ASCII SKU order on ties",
+      "rank_2_sales": "GBP net sales of ranked SKU 2"
+    },
+    "days": [
+      "2010-09-03",
+      "2010-09-06"
+    ],
+    "group_skus": [
+      "20971",
+      "20983"
+    ],
+    "requires_chart": false
+  },
+  "T19": {
+    "id": "T19",
+    "expected": {
+      "rows": 18,
+      "sales_total": 401.89,
+      "sales_mean": 22.327222222222222,
+      "day_1_sales": 0.0,
+      "day_2_sales": 49.5,
+      "delta": 49.5,
+      "growth_percent": null
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2010-11-01",
+      "day_2_sales": "sum of net sales in GBP on 2010-11-03",
+      "delta": "day_2_sales minus day_1_sales",
+      "growth_percent": "100 * delta / day_1_sales when day_1_sales is positive, otherwise null"
+    },
+    "days": [
+      "2010-11-01",
+      "2010-11-03"
+    ],
+    "group_skus": [
+      "16238",
+      "21232"
+    ],
+    "requires_chart": false
+  },
+  "T20": {
+    "id": "T20",
+    "expected": {
+      "rows": 12,
+      "sales_total": 101.7,
+      "sales_mean": 8.475,
+      "day_1_sales": 4.21,
+      "day_2_sales": 12.6
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2011-01-05",
+      "day_2_sales": "sum of net sales in GBP on 2011-01-07"
+    },
+    "days": [
+      "2011-01-05",
+      "2011-01-07"
+    ],
+    "group_skus": [
+      "10135",
+      "20674"
+    ],
+    "requires_chart": true
+  },
+  "T21": {
+    "id": "T21",
+    "expected": {
+      "rows": 14,
+      "sales_total": 370.15,
+      "sales_mean": 26.439285714285713
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row"
+    },
+    "days": [
+      "2011-03-02",
+      "2011-03-06"
+    ],
+    "group_skus": [
+      "20713",
+      "20762"
+    ],
+    "requires_chart": false
+  },
+  "T22": {
+    "id": "T22",
+    "expected": {
+      "rows": 16,
+      "sales_total": 355.83,
+      "sales_mean": 22.239375,
+      "group_1_total": 15.8,
+      "group_2_total": 1.7
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "group_1_total": "total net sales for SKU 22060",
+      "group_2_total": "total net sales for SKU 22197"
+    },
+    "days": [
+      "2011-05-01",
+      "2011-05-04"
+    ],
+    "group_skus": [
+      "22060",
+      "22197"
+    ],
+    "requires_chart": false
+  },
+  "T23": {
+    "id": "T23",
+    "expected": {
+      "rows": 18,
+      "sales_total": 507.52,
+      "sales_mean": 28.195555555555554,
+      "rank_1_sku": "21212",
+      "rank_1_sales": 203.5,
+      "rank_2_sku": "22457",
+      "rank_2_sales": 122.4
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "rank_1_sku": "SKU at rank 1 by descending net sales, ASCII SKU order on ties",
+      "rank_1_sales": "GBP net sales of ranked SKU 1",
+      "rank_2_sku": "SKU at rank 2 by descending net sales, ASCII SKU order on ties",
+      "rank_2_sales": "GBP net sales of ranked SKU 2"
+    },
+    "days": [
+      "2011-07-03",
+      "2011-07-04"
+    ],
+    "group_skus": [
+      "16236",
+      "20617"
+    ],
+    "requires_chart": false
+  },
+  "T24": {
+    "id": "T24",
+    "expected": {
+      "rows": 12,
+      "sales_total": 140.16,
+      "sales_mean": 11.68,
+      "day_1_sales": 35.4,
+      "day_2_sales": 16.63,
+      "delta": -18.77,
+      "growth_percent": -53.0225988700565
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2011-09-04",
+      "day_2_sales": "sum of net sales in GBP on 2011-09-07",
+      "delta": "day_2_sales minus day_1_sales",
+      "growth_percent": "100 * delta / day_1_sales when day_1_sales is positive, otherwise null"
+    },
+    "days": [
+      "2011-09-04",
+      "2011-09-07"
+    ],
+    "group_skus": [
+      "21499",
+      "21723"
+    ],
+    "requires_chart": false
+  },
+  "T25": {
+    "id": "T25",
+    "expected": {
+      "rows": 28,
+      "sales_total": 400.7,
+      "sales_mean": 14.310714285714285,
+      "day_1_sales": 173.14,
+      "day_2_sales": 12.85
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2009-12-01",
+      "day_2_sales": "sum of net sales in GBP on 2009-12-02"
+    },
+    "days": [
+      "2009-12-01",
+      "2009-12-02"
+    ],
+    "group_skus": [
+      "20675",
+      "20749"
+    ],
+    "requires_chart": true
+  },
+  "T26": {
+    "id": "T26",
+    "expected": {
+      "rows": 32,
+      "sales_total": 548.6,
+      "sales_mean": 17.14375
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row"
+    },
+    "days": [
+      "2010-05-02",
+      "2010-05-06"
+    ],
+    "group_skus": [
+      "10125",
+      "20724"
+    ],
+    "requires_chart": false
+  },
+  "T27": {
+    "id": "T27",
+    "expected": {
+      "rows": 36,
+      "sales_total": 451.84,
+      "sales_mean": 12.551111111111112,
+      "group_1_total": 1.25,
+      "group_2_total": 15.9
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "group_1_total": "total net sales for SKU 20676",
+      "group_2_total": "total net sales for SKU 20749"
+    },
+    "days": [
+      "2010-09-01",
+      "2010-09-02"
+    ],
+    "group_skus": [
+      "20676",
+      "20749"
+    ],
+    "requires_chart": false
+  },
+  "T28": {
+    "id": "T28",
+    "expected": {
+      "rows": 24,
+      "sales_total": 210.73,
+      "sales_mean": 8.780416666666667,
+      "rank_1_sku": "22969",
+      "rank_1_sales": 34.8,
+      "rank_2_sku": "21733",
+      "rank_2_sales": 17.7
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "rank_1_sku": "SKU at rank 1 by descending net sales, ASCII SKU order on ties",
+      "rank_1_sales": "GBP net sales of ranked SKU 1",
+      "rank_2_sku": "SKU at rank 2 by descending net sales, ASCII SKU order on ties",
+      "rank_2_sales": "GBP net sales of ranked SKU 2"
+    },
+    "days": [
+      "2011-01-09",
+      "2011-01-10"
+    ],
+    "group_skus": [
+      "21116",
+      "21156"
+    ],
+    "requires_chart": false
+  },
+  "T29": {
+    "id": "T29",
+    "expected": {
+      "rows": 28,
+      "sales_total": 1073.83,
+      "sales_mean": 38.35107142857143,
+      "day_1_sales": 20.76,
+      "day_2_sales": 9.84,
+      "delta": -10.92,
+      "growth_percent": -52.60115606936416
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2011-05-03",
+      "day_2_sales": "sum of net sales in GBP on 2011-05-05",
+      "delta": "day_2_sales minus day_1_sales",
+      "growth_percent": "100 * delta / day_1_sales when day_1_sales is positive, otherwise null"
+    },
+    "days": [
+      "2011-05-03",
+      "2011-05-05"
+    ],
+    "group_skus": [
+      "15058A",
+      "20676"
+    ],
+    "requires_chart": false
+  },
+  "T30": {
+    "id": "T30",
+    "expected": {
+      "rows": 32,
+      "sales_total": 557.02,
+      "sales_mean": 17.406875,
+      "day_1_sales": 31.6,
+      "day_2_sales": 2.08
+    },
+    "fields": {
+      "rows": "number of rows",
+      "sales_total": "sum of net sales in GBP",
+      "sales_mean": "average net sales per row",
+      "day_1_sales": "sum of net sales in GBP on 2011-09-08",
+      "day_2_sales": "sum of net sales in GBP on 2011-09-12"
+    },
+    "days": [
+      "2011-09-08",
+      "2011-09-12"
+    ],
+    "group_skus": [
+      "20712",
+      "20866"
+    ],
+    "requires_chart": true
+  }
+}

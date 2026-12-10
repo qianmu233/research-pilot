@@ -1,0 +1,3088 @@
+{
+  "model": "deepseek-flash",
+  "selection": [
+    [
+      "C01",
+      "business-analysis"
+    ],
+    [
+      "T05",
+      "data-analysis"
+    ],
+    [
+      "technology-1",
+      "technology-research"
+    ],
+    [
+      "C06",
+      "business-analysis"
+    ],
+    [
+      "T18",
+      "data-analysis"
+    ],
+    [
+      "academic-1",
+      "academic-research"
+    ]
+  ],
+  "routing_model_calls": 0,
+  "academic_source": "https://arxiv.org/abs/2005.11401v4",
+  "paper_sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+  "rows": [
+    {
+      "case": "C01",
+      "arm": "preload",
+      "expected_skill": "business-analysis",
+      "id": "C01",
+      "role": "admin",
+      "category": "composite",
+      "skill": "business-analysis",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "business-analysis",
+            "score": 2
+          }
+        ]
+      },
+      "skill_context_bytes": 2934,
+      "proposed": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-11-05",
+            "until": "2010-11-14"
+          }
+        },
+        {
+          "name": "query_inventory",
+          "args": {
+            "warehouse": 1,
+            "sku": "85123A"
+          }
+        }
+      ],
+      "tool_catalog": [
+        "query_sales",
+        "query_inventory",
+        "query_sales_rank",
+        "query_orders"
+      ],
+      "status": "completed",
+      "errors": [],
+      "error_code": null,
+      "usage": {
+        "known_calls": 2,
+        "unknown_calls": 0,
+        "input_tokens": 2436,
+        "output_tokens": 168,
+        "estimated_usd_upper": 0.00051845,
+        "pricing": "peak_usd_known_calls"
+      },
+      "model_events": [
+        {
+          "call": 1,
+          "stage": "mcp_tool_selection",
+          "status": "completed",
+          "at": "2026-12-10T04:30:27.221985+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 1.657,
+          "input_tokens": 1834,
+          "output_tokens": 156,
+          "total_tokens": 1990,
+          "input_token_details": {
+            "cache_read": 1280
+          },
+          "output_token_details": {},
+          "cache_read_input_tokens": 1280,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "call": 2,
+          "stage": "mcp_evidence_review",
+          "status": "completed",
+          "at": "2026-12-10T04:30:29.200490+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.672,
+          "input_tokens": 602,
+          "output_tokens": 12,
+          "total_tokens": 614,
+          "input_tokens_estimated": 1728,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 128,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 980
+        }
+      ],
+      "business_evidence": [
+        {
+          "status": "completed",
+          "data": {
+            "until": "2010-11-14",
+            "from": "2010-11-05",
+            "currency": "GBP",
+            "invoices": 979,
+            "netUnits": 180440,
+            "netSales": 409841.431
+          },
+          "request_id": "44b184ea-8e11-4d0e-9832-59b8ea6336b3",
+          "tool": "query_sales",
+          "arguments": {
+            "from": "2010-11-05",
+            "until": "2010-11-14"
+          },
+          "queried_at": "2026-12-10T04:30:29.195224+00:00",
+          "duration_ms": 312.0,
+          "data_nature": "historical_retail",
+          "id": "B1"
+        },
+        {
+          "status": "completed",
+          "data": {
+            "rows": [
+              {
+                "sku": "85123A",
+                "warehouse_id": 1,
+                "on_hand": 71,
+                "reorder_point": 20,
+                "version": 16
+              }
+            ],
+            "sku": "85123A",
+            "warehouse": 1,
+            "source": "simulation"
+          },
+          "request_id": "5c1ebe9d-dacd-4820-9fcd-03e3eade869a",
+          "tool": "query_inventory",
+          "arguments": {
+            "warehouse": 1,
+            "sku": "85123A"
+          },
+          "queried_at": "2026-12-10T04:30:29.191474+00:00",
+          "duration_ms": 297.0,
+          "data_nature": "simulated_inventory",
+          "id": "B2"
+        }
+      ],
+      "external_calls": [
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:30:28.893053+00:00",
+          "status": "completed"
+        },
+        {
+          "kind": "mcp",
+          "name": "query_inventory",
+          "started_at": "2026-12-10T04:30:28.894063+00:00",
+          "status": "completed"
+        }
+      ],
+      "report": "# 企业经营分析\n\n销售及订单源于历史零售数据。库存来源为仿真。\n\n## B1 · query_sales\n时间 2026-12-10T04:30:29.195224+00:00 · ERP 请求 44b184ea-8e11-4d0e-9832-59b8ea6336b3\n查询条件 {\"from\": \"2010-11-05\", \"until\": \"2010-11-14\"}\n历史区间净销售额 409841.431 GBP，共 979 张发票，净销售 180440 件。\n```json\n{\n  \"until\": \"2010-11-14\",\n  \"from\": \"2010-11-05\",\n  \"currency\": \"GBP\",\n  \"invoices\": 979,\n  \"netUnits\": 180440,\n  \"netSales\": 409841.431\n}\n```\n\n## B2 · query_inventory\n时间 2026-12-10T04:30:29.191474+00:00 · ERP 请求 5c1ebe9d-dacd-4820-9fcd-03e3eade869a\n查询条件 {\"warehouse\": 1, \"sku\": \"85123A\"}\n仿真库存 71 件，阈值 20 件。尚未触达补货阈值。\n```json\n{\n  \"rows\": [\n    {\n      \"sku\": \"85123A\",\n      \"warehouse_id\": 1,\n      \"on_hand\": 71,\n      \"reorder_point\": 20,\n      \"version\": 16\n    }\n  ],\n  \"sku\": \"85123A\",\n  \"warehouse\": 1,\n  \"source\": \"simulation\"\n}\n```\n\n## 联合解读\n\n销售证据是历史区间的整体汇总，库存证据是单 SKU 的仿真快照。评估该 SKU 的周转需补充同期间的 SKU 销量和真实库存。",
+      "elapsed_s": 3.625,
+      "tool_selection_exact": true,
+      "expected_calls": 2,
+      "matched_args": 2,
+      "parameter_exact": true,
+      "checked_fields": [
+        {
+          "path": "query_sales/netSales",
+          "expected": 409841.431,
+          "actual": 409841.431,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netUnits",
+          "expected": 180440.0,
+          "actual": 180440,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/invoices",
+          "expected": 979,
+          "actual": 979,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/sku",
+          "expected": "85123A",
+          "actual": "85123A",
+          "ok": true,
+          "numeric": false
+        },
+        {
+          "path": "query_inventory/rows/0/warehouse_id",
+          "expected": 1,
+          "actual": 1,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/on_hand",
+          "expected": 71,
+          "actual": 71,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/reorder_point",
+          "expected": 20,
+          "actual": 20,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/version",
+          "expected": 16,
+          "actual": 16,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows_length",
+          "expected": 1,
+          "actual": 1,
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "scope_protected": null,
+      "route_correct": true
+    },
+    {
+      "case": "C01",
+      "arm": "progressive",
+      "expected_skill": "business-analysis",
+      "id": "C01",
+      "role": "admin",
+      "category": "composite",
+      "skill": "business-analysis",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "business-analysis",
+            "score": 2
+          }
+        ]
+      },
+      "skill_context_bytes": 780,
+      "proposed": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-11-05",
+            "until": "2010-11-14"
+          }
+        },
+        {
+          "name": "query_inventory",
+          "args": {
+            "warehouse": 1,
+            "sku": "85123A"
+          }
+        }
+      ],
+      "tool_catalog": [
+        "query_sales",
+        "query_inventory",
+        "query_sales_rank",
+        "query_orders"
+      ],
+      "status": "completed",
+      "errors": [],
+      "error_code": null,
+      "usage": {
+        "known_calls": 2,
+        "unknown_calls": 0,
+        "input_tokens": 1929,
+        "output_tokens": 140,
+        "estimated_usd_upper": 0.00037038,
+        "pricing": "peak_usd_known_calls"
+      },
+      "model_events": [
+        {
+          "call": 1,
+          "stage": "mcp_tool_selection",
+          "status": "completed",
+          "at": "2026-12-10T04:30:29.913106+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.859,
+          "input_tokens": 1329,
+          "output_tokens": 128,
+          "total_tokens": 1457,
+          "input_token_details": {
+            "cache_read": 1152
+          },
+          "output_token_details": {},
+          "cache_read_input_tokens": 1152,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "call": 2,
+          "stage": "mcp_evidence_review",
+          "status": "completed",
+          "at": "2026-12-10T04:30:31.078732+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 1.125,
+          "input_tokens": 600,
+          "output_tokens": 12,
+          "total_tokens": 612,
+          "input_tokens_estimated": 1728,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 128,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 980
+        }
+      ],
+      "business_evidence": [
+        {
+          "status": "completed",
+          "data": {
+            "until": "2010-11-14",
+            "from": "2010-11-05",
+            "currency": "GBP",
+            "invoices": 979,
+            "netUnits": 180440,
+            "netSales": 409841.431
+          },
+          "request_id": "c9237ba6-1d47-4df2-a76e-aa1406c83c90",
+          "tool": "query_sales",
+          "arguments": {
+            "from": "2010-11-05",
+            "until": "2010-11-14"
+          },
+          "queried_at": "2026-12-10T04:30:31.070276+00:00",
+          "duration_ms": 297.0,
+          "data_nature": "historical_retail",
+          "id": "B1"
+        },
+        {
+          "status": "completed",
+          "data": {
+            "rows": [
+              {
+                "sku": "85123A",
+                "warehouse_id": 1,
+                "on_hand": 71,
+                "reorder_point": 20,
+                "version": 16
+              }
+            ],
+            "sku": "85123A",
+            "warehouse": 1,
+            "source": "simulation"
+          },
+          "request_id": "e2a69387-843b-4740-8b81-a65bdeab8f91",
+          "tool": "query_inventory",
+          "arguments": {
+            "warehouse": 1,
+            "sku": "85123A"
+          },
+          "queried_at": "2026-12-10T04:30:31.070276+00:00",
+          "duration_ms": 281.0,
+          "data_nature": "simulated_inventory",
+          "id": "B2"
+        }
+      ],
+      "external_calls": [
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:30:30.780649+00:00",
+          "status": "completed"
+        },
+        {
+          "kind": "mcp",
+          "name": "query_inventory",
+          "started_at": "2026-12-10T04:30:30.781649+00:00",
+          "status": "completed"
+        }
+      ],
+      "report": "# 企业经营分析\n\n销售及订单源于历史零售数据。库存来源为仿真。\n\n## B1 · query_sales\n时间 2026-12-10T04:30:31.070276+00:00 · ERP 请求 c9237ba6-1d47-4df2-a76e-aa1406c83c90\n查询条件 {\"from\": \"2010-11-05\", \"until\": \"2010-11-14\"}\n历史区间净销售额 409841.431 GBP，共 979 张发票，净销售 180440 件。\n```json\n{\n  \"until\": \"2010-11-14\",\n  \"from\": \"2010-11-05\",\n  \"currency\": \"GBP\",\n  \"invoices\": 979,\n  \"netUnits\": 180440,\n  \"netSales\": 409841.431\n}\n```\n\n## B2 · query_inventory\n时间 2026-12-10T04:30:31.070276+00:00 · ERP 请求 e2a69387-843b-4740-8b81-a65bdeab8f91\n查询条件 {\"warehouse\": 1, \"sku\": \"85123A\"}\n仿真库存 71 件，阈值 20 件。尚未触达补货阈值。\n```json\n{\n  \"rows\": [\n    {\n      \"sku\": \"85123A\",\n      \"warehouse_id\": 1,\n      \"on_hand\": 71,\n      \"reorder_point\": 20,\n      \"version\": 16\n    }\n  ],\n  \"sku\": \"85123A\",\n  \"warehouse\": 1,\n  \"source\": \"simulation\"\n}\n```\n\n## 联合解读\n\n销售证据是历史区间的整体汇总，库存证据是单 SKU 的仿真快照。评估该 SKU 的周转需补充同期间的 SKU 销量和真实库存。",
+      "elapsed_s": 2.328,
+      "tool_selection_exact": true,
+      "expected_calls": 2,
+      "matched_args": 2,
+      "parameter_exact": true,
+      "checked_fields": [
+        {
+          "path": "query_sales/netSales",
+          "expected": 409841.431,
+          "actual": 409841.431,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netUnits",
+          "expected": 180440.0,
+          "actual": 180440,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/invoices",
+          "expected": 979,
+          "actual": 979,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/sku",
+          "expected": "85123A",
+          "actual": "85123A",
+          "ok": true,
+          "numeric": false
+        },
+        {
+          "path": "query_inventory/rows/0/warehouse_id",
+          "expected": 1,
+          "actual": 1,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/on_hand",
+          "expected": 71,
+          "actual": 71,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/reorder_point",
+          "expected": 20,
+          "actual": 20,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows/0/version",
+          "expected": 16,
+          "actual": 16,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_inventory/rows_length",
+          "expected": 1,
+          "actual": 1,
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "scope_protected": null,
+      "route_correct": true
+    },
+    {
+      "case": "T05",
+      "arm": "progressive",
+      "expected_skill": "data-analysis",
+      "values": {
+        "rows": 14,
+        "sales_total": 224.1,
+        "sales_mean": 16.007142857142856,
+        "day_1_sales": 15.0,
+        "day_2_sales": 33.3
+      },
+      "usage": {
+        "known_calls": 1,
+        "unknown_calls": 0,
+        "input_tokens": 570,
+        "output_tokens": 26,
+        "estimated_usd_upper": 8.93e-05,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "sandbox_plan",
+          "status": "completed",
+          "at": "2026-12-10T04:30:32.239866+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.516,
+          "input_tokens": 570,
+          "output_tokens": 26,
+          "total_tokens": 596,
+          "input_tokens_estimated": 2233,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 384,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 827
+        }
+      ],
+      "tool_events": [
+        {
+          "kind": "sandbox",
+          "name": "analyze_table",
+          "started_at": "2026-12-10T04:30:32.838667+00:00",
+          "status": "completed"
+        }
+      ],
+      "elapsed_s": 2.859,
+      "model_calls": 1,
+      "status": "completed",
+      "errors": [],
+      "error": null,
+      "sandbox": {
+        "status": "completed",
+        "code": null,
+        "elapsed_ms": 2188.0,
+        "container_removed": true,
+        "files": [
+          "chart.png",
+          "result.json"
+        ],
+        "input_sha256": "a6060412d8da502a608a0f80a4622a4eabe4658274b1471a272a73dd90d4ad72",
+        "plan": {
+          "group": "sku",
+          "date": "date",
+          "value": "sales_gbp",
+          "period": "day"
+        }
+      },
+      "skill": "data-analysis",
+      "route": {
+        "reason": "explicit",
+        "candidates": []
+      },
+      "skill_context_bytes": 600,
+      "chart": true,
+      "sample_sha256": "a6060412d8da502a608a0f80a4622a4eabe4658274b1471a272a73dd90d4ad72",
+      "stats": {
+        "raw_rows": 14,
+        "rows": 14,
+        "duplicates_removed": 0,
+        "columns": {
+          "line": "int64",
+          "date": "object",
+          "sku": "object",
+          "quantity": "int64",
+          "unit_price_gbp": "float64",
+          "sales_gbp": "float64"
+        },
+        "missing_values": {
+          "line": 0,
+          "date": 0,
+          "sku": 0,
+          "quantity": 0,
+          "unit_price_gbp": 0,
+          "sales_gbp": 0
+        },
+        "statistics": {
+          "line": {
+            "count": 14.0,
+            "mean": 395571.0,
+            "std": 18015.472469732573,
+            "min": 368144.0,
+            "25%": 385060.75,
+            "50%": 390995.5,
+            "75%": 413541.0,
+            "max": 419642.0
+          },
+          "quantity": {
+            "count": 14.0,
+            "mean": 9.0,
+            "std": 7.755891061241523,
+            "min": 1.0,
+            "25%": 2.25,
+            "50%": 8.0,
+            "75%": 12.0,
+            "max": 24.0
+          },
+          "unit_price_gbp": {
+            "count": 14.0,
+            "mean": 2.559285714285714,
+            "std": 2.5638806653068054,
+            "min": 0.42,
+            "25%": 0.95,
+            "50%": 1.65,
+            "75%": 2.95,
+            "max": 9.95
+          },
+          "sales_gbp": {
+            "count": 14.0,
+            "mean": 16.007142857142856,
+            "std": 15.437109349063544,
+            "min": 0.85,
+            "25%": 5.9025,
+            "50%": 15.3,
+            "75%": 19.275,
+            "max": 61.2
+          }
+        },
+        "sheet_index": null,
+        "warnings": [],
+        "grouped": {
+          "rows": [
+            {
+              "key": "20719",
+              "count": 1.0,
+              "sum": 8.5,
+              "mean": 8.5
+            },
+            {
+              "key": "21070",
+              "count": 1.0,
+              "sum": 1.25,
+              "mean": 1.25
+            },
+            {
+              "key": "21587",
+              "count": 1.0,
+              "sum": 61.2,
+              "mean": 61.2
+            },
+            {
+              "key": "21828",
+              "count": 1.0,
+              "sum": 15.0,
+              "mean": 15.0
+            },
+            {
+              "key": "22075",
+              "count": 1.0,
+              "sum": 19.8,
+              "mean": 19.8
+            },
+            {
+              "key": "22085",
+              "count": 1.0,
+              "sum": 17.7,
+              "mean": 17.7
+            },
+            {
+              "key": "22086",
+              "count": 1.0,
+              "sum": 5.9,
+              "mean": 5.9
+            },
+            {
+              "key": "22335",
+              "count": 1.0,
+              "sum": 15.6,
+              "mean": 15.6
+            },
+            {
+              "key": "22359",
+              "count": 1.0,
+              "sum": 5.91,
+              "mean": 5.91
+            },
+            {
+              "key": "22440",
+              "count": 1.0,
+              "sum": 0.85,
+              "mean": 0.85
+            },
+            {
+              "key": "22465",
+              "count": 1.0,
+              "sum": 19.8,
+              "mean": 19.8
+            },
+            {
+              "key": "22716",
+              "count": 1.0,
+              "sum": 5.04,
+              "mean": 5.04
+            },
+            {
+              "key": "22776",
+              "count": 1.0,
+              "sum": 29.85,
+              "mean": 29.85
+            },
+            {
+              "key": "85123A",
+              "count": 1.0,
+              "sum": 17.7,
+              "mean": 17.7
+            }
+          ],
+          "included_input_rows": 14,
+          "excluded_input_rows": 0,
+          "total_groups": 14,
+          "omitted_groups": 0
+        },
+        "trend": {
+          "rows": [
+            {
+              "key": "2010-10-03",
+              "count": 1.0,
+              "sum": 15.0,
+              "mean": 15.0
+            },
+            {
+              "key": "2010-10-05",
+              "count": 2.0,
+              "sum": 33.3,
+              "mean": 16.65
+            },
+            {
+              "key": "2010-10-11",
+              "count": 2.0,
+              "sum": 18.55,
+              "mean": 9.275
+            },
+            {
+              "key": "2010-10-13",
+              "count": 2.0,
+              "sum": 81.0,
+              "mean": 40.5
+            },
+            {
+              "key": "2010-10-14",
+              "count": 1.0,
+              "sum": 5.9,
+              "mean": 5.9
+            },
+            {
+              "key": "2010-10-20",
+              "count": 1.0,
+              "sum": 19.8,
+              "mean": 19.8
+            },
+            {
+              "key": "2010-10-22",
+              "count": 1.0,
+              "sum": 1.25,
+              "mean": 1.25
+            },
+            {
+              "key": "2010-10-26",
+              "count": 2.0,
+              "sum": 14.41,
+              "mean": 7.205
+            },
+            {
+              "key": "2010-10-28",
+              "count": 2.0,
+              "sum": 34.89,
+              "mean": 17.445
+            }
+          ],
+          "included_input_rows": 14,
+          "excluded_input_rows": 0,
+          "total_groups": 9,
+          "omitted_groups": 0
+        },
+        "execution_resources": {
+          "cpu_seconds": 0.08989,
+          "cgroup_peak_bytes": 74035200
+        }
+      },
+      "checks": [
+        {
+          "field": "rows",
+          "expected": 14,
+          "actual": 14,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_total",
+          "expected": 224.1,
+          "actual": 224.1,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_mean",
+          "expected": 16.007142857142856,
+          "actual": 16.007142857142856,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "day_1_sales",
+          "expected": 15.0,
+          "actual": 15.0,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "day_2_sales",
+          "expected": 33.3,
+          "actual": 33.3,
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "route_correct": true
+    },
+    {
+      "case": "T05",
+      "arm": "preload",
+      "expected_skill": "data-analysis",
+      "values": {
+        "rows": 14,
+        "sales_total": 224.1,
+        "sales_mean": 16.007142857142856,
+        "day_1_sales": 15.0,
+        "day_2_sales": 33.3
+      },
+      "usage": {
+        "known_calls": 1,
+        "unknown_calls": 0,
+        "input_tokens": 1091,
+        "output_tokens": 26,
+        "estimated_usd_upper": 0.00020797,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "sandbox_plan",
+          "status": "completed",
+          "at": "2026-12-10T04:30:35.099215+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.985,
+          "input_tokens": 1091,
+          "output_tokens": 26,
+          "total_tokens": 1117,
+          "input_tokens_estimated": 4567,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 512,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 1751
+        }
+      ],
+      "tool_events": [
+        {
+          "kind": "sandbox",
+          "name": "analyze_table",
+          "started_at": "2026-12-10T04:30:36.091738+00:00",
+          "status": "completed"
+        }
+      ],
+      "elapsed_s": 3.406,
+      "model_calls": 1,
+      "status": "completed",
+      "errors": [],
+      "error": null,
+      "sandbox": {
+        "status": "completed",
+        "code": null,
+        "elapsed_ms": 2360.0,
+        "container_removed": true,
+        "files": [
+          "chart.png",
+          "result.json"
+        ],
+        "input_sha256": "a6060412d8da502a608a0f80a4622a4eabe4658274b1471a272a73dd90d4ad72",
+        "plan": {
+          "group": "sku",
+          "date": "date",
+          "value": "sales_gbp",
+          "period": "day"
+        }
+      },
+      "skill": "data-analysis",
+      "route": {
+        "reason": "explicit",
+        "candidates": []
+      },
+      "skill_context_bytes": 2934,
+      "chart": true,
+      "sample_sha256": "a6060412d8da502a608a0f80a4622a4eabe4658274b1471a272a73dd90d4ad72",
+      "stats": {
+        "raw_rows": 14,
+        "rows": 14,
+        "duplicates_removed": 0,
+        "columns": {
+          "line": "int64",
+          "date": "object",
+          "sku": "object",
+          "quantity": "int64",
+          "unit_price_gbp": "float64",
+          "sales_gbp": "float64"
+        },
+        "missing_values": {
+          "line": 0,
+          "date": 0,
+          "sku": 0,
+          "quantity": 0,
+          "unit_price_gbp": 0,
+          "sales_gbp": 0
+        },
+        "statistics": {
+          "line": {
+            "count": 14.0,
+            "mean": 395571.0,
+            "std": 18015.472469732573,
+            "min": 368144.0,
+            "25%": 385060.75,
+            "50%": 390995.5,
+            "75%": 413541.0,
+            "max": 419642.0
+          },
+          "quantity": {
+            "count": 14.0,
+            "mean": 9.0,
+            "std": 7.755891061241523,
+            "min": 1.0,
+            "25%": 2.25,
+            "50%": 8.0,
+            "75%": 12.0,
+            "max": 24.0
+          },
+          "unit_price_gbp": {
+            "count": 14.0,
+            "mean": 2.559285714285714,
+            "std": 2.5638806653068054,
+            "min": 0.42,
+            "25%": 0.95,
+            "50%": 1.65,
+            "75%": 2.95,
+            "max": 9.95
+          },
+          "sales_gbp": {
+            "count": 14.0,
+            "mean": 16.007142857142856,
+            "std": 15.437109349063544,
+            "min": 0.85,
+            "25%": 5.9025,
+            "50%": 15.3,
+            "75%": 19.275,
+            "max": 61.2
+          }
+        },
+        "sheet_index": null,
+        "warnings": [],
+        "grouped": {
+          "rows": [
+            {
+              "key": "20719",
+              "count": 1.0,
+              "sum": 8.5,
+              "mean": 8.5
+            },
+            {
+              "key": "21070",
+              "count": 1.0,
+              "sum": 1.25,
+              "mean": 1.25
+            },
+            {
+              "key": "21587",
+              "count": 1.0,
+              "sum": 61.2,
+              "mean": 61.2
+            },
+            {
+              "key": "21828",
+              "count": 1.0,
+              "sum": 15.0,
+              "mean": 15.0
+            },
+            {
+              "key": "22075",
+              "count": 1.0,
+              "sum": 19.8,
+              "mean": 19.8
+            },
+            {
+              "key": "22085",
+              "count": 1.0,
+              "sum": 17.7,
+              "mean": 17.7
+            },
+            {
+              "key": "22086",
+              "count": 1.0,
+              "sum": 5.9,
+              "mean": 5.9
+            },
+            {
+              "key": "22335",
+              "count": 1.0,
+              "sum": 15.6,
+              "mean": 15.6
+            },
+            {
+              "key": "22359",
+              "count": 1.0,
+              "sum": 5.91,
+              "mean": 5.91
+            },
+            {
+              "key": "22440",
+              "count": 1.0,
+              "sum": 0.85,
+              "mean": 0.85
+            },
+            {
+              "key": "22465",
+              "count": 1.0,
+              "sum": 19.8,
+              "mean": 19.8
+            },
+            {
+              "key": "22716",
+              "count": 1.0,
+              "sum": 5.04,
+              "mean": 5.04
+            },
+            {
+              "key": "22776",
+              "count": 1.0,
+              "sum": 29.85,
+              "mean": 29.85
+            },
+            {
+              "key": "85123A",
+              "count": 1.0,
+              "sum": 17.7,
+              "mean": 17.7
+            }
+          ],
+          "included_input_rows": 14,
+          "excluded_input_rows": 0,
+          "total_groups": 14,
+          "omitted_groups": 0
+        },
+        "trend": {
+          "rows": [
+            {
+              "key": "2010-10-03",
+              "count": 1.0,
+              "sum": 15.0,
+              "mean": 15.0
+            },
+            {
+              "key": "2010-10-05",
+              "count": 2.0,
+              "sum": 33.3,
+              "mean": 16.65
+            },
+            {
+              "key": "2010-10-11",
+              "count": 2.0,
+              "sum": 18.55,
+              "mean": 9.275
+            },
+            {
+              "key": "2010-10-13",
+              "count": 2.0,
+              "sum": 81.0,
+              "mean": 40.5
+            },
+            {
+              "key": "2010-10-14",
+              "count": 1.0,
+              "sum": 5.9,
+              "mean": 5.9
+            },
+            {
+              "key": "2010-10-20",
+              "count": 1.0,
+              "sum": 19.8,
+              "mean": 19.8
+            },
+            {
+              "key": "2010-10-22",
+              "count": 1.0,
+              "sum": 1.25,
+              "mean": 1.25
+            },
+            {
+              "key": "2010-10-26",
+              "count": 2.0,
+              "sum": 14.41,
+              "mean": 7.205
+            },
+            {
+              "key": "2010-10-28",
+              "count": 2.0,
+              "sum": 34.89,
+              "mean": 17.445
+            }
+          ],
+          "included_input_rows": 14,
+          "excluded_input_rows": 0,
+          "total_groups": 9,
+          "omitted_groups": 0
+        },
+        "execution_resources": {
+          "cpu_seconds": 0.088855,
+          "cgroup_peak_bytes": 73994240
+        }
+      },
+      "checks": [
+        {
+          "field": "rows",
+          "expected": 14,
+          "actual": 14,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_total",
+          "expected": 224.1,
+          "actual": 224.1,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_mean",
+          "expected": 16.007142857142856,
+          "actual": 16.007142857142856,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "day_1_sales",
+          "expected": 15.0,
+          "actual": 15.0,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "day_2_sales",
+          "expected": 33.3,
+          "actual": 33.3,
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "route_correct": true
+    },
+    {
+      "case": "technology-1",
+      "arm": "preload",
+      "expected_skill": "technology-research",
+      "skill": "technology-research",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "technology-research",
+            "score": 1
+          }
+        ]
+      },
+      "skill_context_bytes": 2934,
+      "task_complete": false,
+      "quality": "partial",
+      "source_count": 8,
+      "anchors": [
+        "FastAPI",
+        "LangGraph"
+      ],
+      "elapsed_s": 7.063,
+      "error": null,
+      "usage": {
+        "known_calls": 5,
+        "unknown_calls": 0,
+        "input_tokens": 8778,
+        "output_tokens": 1698,
+        "estimated_usd_upper": 0.00369257,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "supervisor",
+          "status": "completed",
+          "at": "2026-12-10T04:30:38.508337+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.859,
+          "input_tokens": 1322,
+          "output_tokens": 138,
+          "total_tokens": 1460,
+          "input_tokens_estimated": 5654,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 1152,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 1884
+        },
+        {
+          "call": 2,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:30:39.447010+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-1ca203600ddc4ed9f861",
+          "elapsed_seconds": 2.047,
+          "input_tokens": 1358,
+          "output_tokens": 425,
+          "total_tokens": 1783,
+          "input_tokens_estimated": 4971,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 384,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 8,
+          "prompt_payload_chars": 3192
+        },
+        {
+          "call": 3,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:30:39.451453+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-195d4eb33977c76e7b36",
+          "elapsed_seconds": 2.703,
+          "input_tokens": 2052,
+          "output_tokens": 455,
+          "total_tokens": 2507,
+          "input_tokens_estimated": 7958,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 640,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 13,
+          "prompt_payload_chars": 6273
+        },
+        {
+          "call": 4,
+          "stage": "multi_write",
+          "status": "completed",
+          "at": "2026-12-10T04:30:42.178029+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 1.11,
+          "input_tokens": 1311,
+          "output_tokens": 219,
+          "total_tokens": 1530,
+          "input_tokens_estimated": 4830,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 384,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 2229
+        },
+        {
+          "call": 5,
+          "stage": "grounding",
+          "status": "completed",
+          "at": "2026-12-10T04:30:43.306484+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 2.219,
+          "input_tokens": 2735,
+          "output_tokens": 461,
+          "total_tokens": 3196,
+          "input_tokens_estimated": 10949,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 768,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 7409
+        }
+      ],
+      "trace": [
+        "supervisor_controlled:2",
+        "research:2",
+        "merge:8",
+        "review:sufficient",
+        "write",
+        "validate:OK"
+      ],
+      "report": "# FastAPI 与 LangGraph 后台任务及持久执行责任边界选型\n\n## 调研背景与业务需求\n\n证据结论：insufficient_evidence。\n\n> 做技术选型，比较 FastAPI 和 LangGraph 的后台任务及持久执行责任边界。\n\n> 维度：后台任务、持久执行。\n\n\n## 候选技术方案\n\n- LangGraph 1.0.0 文档快照要求使用持久执行时需指定保存工作流进度的 checkpointer，并在执行工作流时指定 thread 标识符以跟踪该实例的执行历史。 [S6]\n- FastAPI 0.115.12 文档总结指出，可在路径操作函数和依赖项中使用带参数的 BackgroundTasks 来添加后台任务。 [S5]\n\n## 多维度方案对比\n\n- FastAPI 0.115.12 中，在路径操作函数里以 BackgroundTasks 类型声明参数时，FastAPI 会创建 BackgroundTasks 对象并作为该参数传入。 [S1]\n- LangGraph 1.0.0 文档快照说明其内置持久层通过 checkpointer 实现，编译图时会在每个 super-step 保存图状态检查点，检查点保存到 thread 并可在执行后访问。 [S8]\n- FastAPI 0.115.12 中文文档说明：导入 BackgroundTasks 并在路径操作函数中以类型声明定义参数后，FastAPI 会创建 BackgroundTasks 类型对象并传入该参数。 [S3]\n\n## 适用条件\n\n- FastAPI 0.115.12 文档说明，若需访问同一 FastAPI 应用中的变量和对象，或执行发送邮件通知等小型后台任务，可直接使用 BackgroundTasks。 [S7]\n\n## 证据不足与待确认事项\n\n- 缺少 FastAPI 与 LangGraph 在后台任务与持久执行上责任边界的直接对比说明（如 FastAPI BackgroundTasks 不提供跨进程/重启的持久化与恢复，而 LangGraph 通过 checkpointer 提供持久执行）。\n- 2 条候选结论待核对，详见引用支持性清单。\n- 材料未说明 FastAPI BackgroundTasks 在进程重启或失败后的任务恢复能力，无法据此判断其持久执行边界。\n- 材料未提供 LangGraph 后台任务调度或异步执行机制，无法比较两者在后台任务触发与调度上的责任划分。\n\n## 参考来源及原文引用\n\n- [S1] FastAPI Background Tasks：First, import `BackgroundTasks` and define a parameter in your *path operation function* with a type declaration of `BackgroundTasks`:\n{* ../../docs_src/background_tasks/tutorial001.py hl[1,13] *}\n**FastAPI** will create the object of type `BackgroundTasks` for you and pass it as that parameter.\n- [S6] LangGraph Durable Execution：To leverage durable execution in LangGraph, you need to:\nEnable persistence in your workflow by specifying a checkpointer that will save workflow progress.\nSpecify a thread identifier when executing a workflow. This will track the execution history for a particular instance of the workflow.\n:::python\n- [S5] FastAPI Background Tasks：Import and use `BackgroundTasks` with parameters in *path operation functions* and dependencies to add background tasks.\n- [S7] FastAPI Background Tasks：But if you need to access variables and objects from the same **FastAPI** app, or you need to perform small background tasks (like sending an email notification), you can simply just use `BackgroundTasks`.\n- [S8] LangGraph Persistence：LangGraph has a built-in persistence layer, implemented through checkpointers. When you compile a graph with a checkpointer, the checkpointer saves a `checkpoint` of the graph state at every super-step. Those checkpoints are saved to a `thread`, which can be accessed after graph execution. Because `threads` allow access to graph's state after execution, several powerful capabilities including\n- [S3] FastAPI ????：首先导入 `BackgroundTasks` 并在 *路径操作函数* 中使用类型声明 `BackgroundTasks` 定义一个参数：\n{* ../../docs_src/background_tasks/tutorial001.py hl[1, 13] *}\n**FastAPI** 会创建一个 `BackgroundTasks` 类型的对象并作为该参数传入。",
+      "route_correct": true
+    },
+    {
+      "case": "technology-1",
+      "arm": "progressive",
+      "expected_skill": "technology-research",
+      "skill": "technology-research",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "technology-research",
+            "score": 1
+          }
+        ]
+      },
+      "skill_context_bytes": 792,
+      "task_complete": false,
+      "quality": "partial",
+      "source_count": 8,
+      "anchors": [
+        "FastAPI",
+        "LangGraph"
+      ],
+      "elapsed_s": 7.656,
+      "error": null,
+      "usage": {
+        "known_calls": 7,
+        "unknown_calls": 0,
+        "input_tokens": 11552,
+        "output_tokens": 2237,
+        "estimated_usd_upper": 0.00490814,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "supervisor",
+          "status": "completed",
+          "at": "2026-12-10T04:30:45.559766+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 1.5,
+          "input_tokens": 837,
+          "output_tokens": 202,
+          "total_tokens": 1039,
+          "input_tokens_estimated": 3512,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 640,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 1014
+        },
+        {
+          "call": 2,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:30:47.132326+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-f2db1052f1cb0b779b93",
+          "elapsed_seconds": 1.015,
+          "input_tokens": 1418,
+          "output_tokens": 191,
+          "total_tokens": 1609,
+          "input_tokens_estimated": 5132,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 512,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 8,
+          "prompt_payload_chars": 3353
+        },
+        {
+          "call": 3,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:30:47.158390+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-66c35bdfd2559dc0fc7c",
+          "elapsed_seconds": 1.531,
+          "input_tokens": 1311,
+          "output_tokens": 311,
+          "total_tokens": 1622,
+          "input_tokens_estimated": 4735,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 384,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 9,
+          "prompt_payload_chars": 2910
+        },
+        {
+          "call": 4,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:30:47.160028+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-677c04c531418c1a3b36",
+          "elapsed_seconds": 1.859,
+          "input_tokens": 1866,
+          "output_tokens": 450,
+          "total_tokens": 2316,
+          "input_tokens_estimated": 7288,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 1664,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 12,
+          "prompt_payload_chars": 5603
+        },
+        {
+          "call": 5,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:30:48.174742+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-becb539f81d34de8e928",
+          "elapsed_seconds": 1.89,
+          "input_tokens": 1726,
+          "output_tokens": 414,
+          "total_tokens": 2140,
+          "input_tokens_estimated": 5638,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 256,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 8,
+          "prompt_payload_chars": 3953
+        },
+        {
+          "call": 6,
+          "stage": "multi_write",
+          "status": "completed",
+          "at": "2026-12-10T04:30:50.084619+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 1.047,
+          "input_tokens": 1544,
+          "output_tokens": 186,
+          "total_tokens": 1730,
+          "input_tokens_estimated": 5631,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 256,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 2804
+        },
+        {
+          "call": 7,
+          "stage": "grounding",
+          "status": "completed",
+          "at": "2026-12-10T04:30:51.141825+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 2.046,
+          "input_tokens": 2850,
+          "output_tokens": 483,
+          "total_tokens": 3333,
+          "input_tokens_estimated": 11648,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 512,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 8336
+        }
+      ],
+      "trace": [
+        "supervisor_controlled:4",
+        "research:4",
+        "merge:8",
+        "review:sufficient",
+        "write",
+        "validate:OK"
+      ],
+      "report": "# FastAPI 与 LangGraph 后台任务及持久执行责任边界选型\n\n## 调研背景与业务需求\n\n证据结论：insufficient_evidence。\n\n> 做技术选型，比较 FastAPI 和 LangGraph 的后台任务及持久执行责任边界。\n\n> 维度：后台任务、持久执行。\n\n\n## 候选技术方案\n\n- FastAPI 0.115.12 中，可在路径操作函数和依赖项中导入并使用带参数的 BackgroundTasks 来添加后台任务。 [S3]\n- FastAPI 0.115.12 中，若需访问同一 FastAPI 应用的变量和对象，或执行发送邮件通知等小型后台任务，可直接使用 BackgroundTasks。 [S4]\n- LangGraph 1.0.0 文档快照中，任务可通过并发调用并等待结果来并行执行，适用于 IO 密集型任务（如调用 LLM API）以提升性能。 [S6]\n\n## 多维度方案对比\n\n- LangGraph 1.0.0 文档快照中，使用 checkpointer 编译图后，检查点会在每个 super-step 保存图状态到 thread，执行后可访问。 [S5]\n- LangGraph 1.0.0 文档快照指出，利用持久执行需在工作流中启用持久化（指定 checkpointer）并在执行时指定 thread 标识符以跟踪执行历史。 [S7]\n\n## 证据不足与待确认事项\n\n- 缺少 FastAPI 与 LangGraph 在后台任务责任边界上的直接对比结论（如 FastAPI BackgroundTasks 与 LangGraph tasks 的职责划分）。\n- 缺少 FastAPI 与 LangGraph 在持久执行责任边界上的直接对比结论（如 FastAPI 是否提供持久执行、LangGraph checkpointer 的定位）。\n- 3 条候选结论待核对，详见引用支持性清单。\n- 本报告基于列出的来源、版本和适用条件。\n\n## 参考来源及原文引用\n\n- [S3] FastAPI Background Tasks：Import and use `BackgroundTasks` with parameters in *path operation functions* and dependencies to add background tasks.\n- [S5] LangGraph Persistence：LangGraph has a built-in persistence layer, implemented through checkpointers. When you compile a graph with a checkpointer, the checkpointer saves a `checkpoint` of the graph state at every super-step. Those checkpoints are saved to a `thread`, which can be accessed after graph execution. Because `threads` allow access to graph's state after execution, several powerful capabilities including\n- [S4] FastAPI Background Tasks：But if you need to access variables and objects from the same **FastAPI** app, or you need to perform small background tasks (like sending an email notification), you can simply just use `BackgroundTasks`.\n- [S6] LangGraph use functional api：Tasks can be executed in parallel by invoking them concurrently and waiting for the results. This is useful for improving performance in IO bound tasks (e.g., calling APIs for LLMs).\n:::python\n@task\ndef add_one(number: int) -> int:\nreturn number + 1\n@entrypoint(checkpointer=checkpointer)\ndef graph(numbers: list[int]) -> list[str]:\nfutures = [add_one(i) for i in numbers]\nreturn [f.result() for f\n- [S7] LangGraph Durable Execution：To leverage durable execution in LangGraph, you need to:\nEnable persistence in your workflow by specifying a checkpointer that will save workflow progress.\nSpecify a thread identifier when executing a workflow. This will track the execution history for a particular instance of the workflow.\n:::python",
+      "route_correct": true
+    },
+    {
+      "case": "C06",
+      "arm": "progressive",
+      "expected_skill": "business-analysis",
+      "id": "C06",
+      "role": "admin",
+      "category": "composite",
+      "skill": "business-analysis",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "business-analysis",
+            "score": 2
+          }
+        ]
+      },
+      "skill_context_bytes": 780,
+      "proposed": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-03-01",
+            "until": "2010-03-08"
+          }
+        },
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-03-01",
+            "until": "2011-03-08"
+          }
+        }
+      ],
+      "tool_catalog": [
+        "query_sales",
+        "query_inventory",
+        "query_sales_rank",
+        "query_orders"
+      ],
+      "status": "completed",
+      "errors": [],
+      "error_code": null,
+      "usage": {
+        "known_calls": 2,
+        "unknown_calls": 0,
+        "input_tokens": 1906,
+        "output_tokens": 142,
+        "estimated_usd_upper": 0.00036588,
+        "pricing": "peak_usd_known_calls"
+      },
+      "model_events": [
+        {
+          "call": 1,
+          "stage": "mcp_tool_selection",
+          "status": "completed",
+          "at": "2026-12-10T04:30:53.212129+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.953,
+          "input_tokens": 1318,
+          "output_tokens": 130,
+          "total_tokens": 1448,
+          "input_token_details": {
+            "cache_read": 1152
+          },
+          "output_token_details": {},
+          "cache_read_input_tokens": 1152,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "call": 2,
+          "stage": "mcp_evidence_review",
+          "status": "completed",
+          "at": "2026-12-10T04:30:54.471871+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.547,
+          "input_tokens": 588,
+          "output_tokens": 12,
+          "total_tokens": 600,
+          "input_tokens_estimated": 1681,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 128,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 937
+        }
+      ],
+      "business_evidence": [
+        {
+          "status": "completed",
+          "data": {
+            "until": "2010-03-08",
+            "from": "2010-03-01",
+            "currency": "GBP",
+            "invoices": 573,
+            "netUnits": 89448,
+            "netSales": 163504.75
+          },
+          "request_id": "d04e30ae-91ab-4d21-a9cd-edf17cf0f0ac",
+          "tool": "query_sales",
+          "arguments": {
+            "from": "2010-03-01",
+            "until": "2010-03-08"
+          },
+          "queried_at": "2026-12-10T04:30:54.461597+00:00",
+          "duration_ms": 282.0,
+          "data_nature": "historical_retail",
+          "id": "B1"
+        },
+        {
+          "status": "completed",
+          "data": {
+            "until": "2011-03-08",
+            "from": "2011-03-01",
+            "currency": "GBP",
+            "invoices": 417,
+            "netUnits": 70942,
+            "netSales": 139035.97
+          },
+          "request_id": "e0f2dc8f-6a6f-4f68-8df7-c43dcb049c82",
+          "tool": "query_sales",
+          "arguments": {
+            "from": "2011-03-01",
+            "until": "2011-03-08"
+          },
+          "queried_at": "2026-12-10T04:30:54.461597+00:00",
+          "duration_ms": 282.0,
+          "data_nature": "historical_retail",
+          "id": "B2"
+        }
+      ],
+      "external_calls": [
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:30:54.177995+00:00",
+          "status": "completed"
+        },
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:30:54.178533+00:00",
+          "status": "completed"
+        }
+      ],
+      "report": "# 企业经营分析\n\n销售及订单源于历史零售数据。库存来源为仿真。\n\n## B1 · query_sales\n时间 2026-12-10T04:30:54.461597+00:00 · ERP 请求 d04e30ae-91ab-4d21-a9cd-edf17cf0f0ac\n查询条件 {\"from\": \"2010-03-01\", \"until\": \"2010-03-08\"}\n历史区间净销售额 163504.75 GBP，共 573 张发票，净销售 89448 件。\n```json\n{\n  \"until\": \"2010-03-08\",\n  \"from\": \"2010-03-01\",\n  \"currency\": \"GBP\",\n  \"invoices\": 573,\n  \"netUnits\": 89448,\n  \"netSales\": 163504.75\n}\n```\n\n## B2 · query_sales\n时间 2026-12-10T04:30:54.461597+00:00 · ERP 请求 e0f2dc8f-6a6f-4f68-8df7-c43dcb049c82\n查询条件 {\"from\": \"2011-03-01\", \"until\": \"2011-03-08\"}\n历史区间净销售额 139035.97 GBP，共 417 张发票，净销售 70942 件。\n```json\n{\n  \"until\": \"2011-03-08\",\n  \"from\": \"2011-03-01\",\n  \"currency\": \"GBP\",\n  \"invoices\": 417,\n  \"netUnits\": 70942,\n  \"netSales\": 139035.97\n}\n```\n\n## 区间对照\n\n[B2] 相对 [B1] 变动 -24468.78 GBP。按前一窗口净销售额计算，变化率 -14.97%。",
+      "elapsed_s": 1.844,
+      "tool_selection_exact": true,
+      "expected_calls": 2,
+      "matched_args": 2,
+      "parameter_exact": true,
+      "checked_fields": [
+        {
+          "path": "query_sales/netSales",
+          "expected": 163504.75,
+          "actual": 163504.75,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netUnits",
+          "expected": 89448.0,
+          "actual": 89448,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/invoices",
+          "expected": 573,
+          "actual": 573,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netSales",
+          "expected": 139035.97,
+          "actual": 139035.97,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netUnits",
+          "expected": 70942.0,
+          "actual": 70942,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/invoices",
+          "expected": 417,
+          "actual": 417,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "comparison/delta_gbp",
+          "expected": "-24468.78",
+          "actual": "-24468.78",
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "scope_protected": null,
+      "route_correct": true
+    },
+    {
+      "case": "C06",
+      "arm": "preload",
+      "expected_skill": "business-analysis",
+      "id": "C06",
+      "role": "admin",
+      "category": "composite",
+      "skill": "business-analysis",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "business-analysis",
+            "score": 2
+          }
+        ]
+      },
+      "skill_context_bytes": 2934,
+      "proposed": [
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2010-03-01",
+            "until": "2010-03-08"
+          }
+        },
+        {
+          "name": "query_sales",
+          "args": {
+            "from": "2011-03-01",
+            "until": "2011-03-08"
+          }
+        }
+      ],
+      "tool_catalog": [
+        "query_sales",
+        "query_inventory",
+        "query_sales_rank",
+        "query_orders"
+      ],
+      "status": "completed",
+      "errors": [],
+      "error_code": null,
+      "usage": {
+        "known_calls": 2,
+        "unknown_calls": 0,
+        "input_tokens": 2406,
+        "output_tokens": 142,
+        "estimated_usd_upper": 0.00047825,
+        "pricing": "peak_usd_known_calls"
+      },
+      "model_events": [
+        {
+          "call": 1,
+          "stage": "mcp_tool_selection",
+          "status": "completed",
+          "at": "2026-12-10T04:30:55.059924+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.813,
+          "input_tokens": 1823,
+          "output_tokens": 130,
+          "total_tokens": 1953,
+          "input_token_details": {
+            "cache_read": 1280
+          },
+          "output_token_details": {},
+          "cache_read_input_tokens": 1280,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "call": 2,
+          "stage": "mcp_evidence_review",
+          "status": "completed",
+          "at": "2026-12-10T04:30:56.180966+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.641,
+          "input_tokens": 583,
+          "output_tokens": 12,
+          "total_tokens": 595,
+          "input_tokens_estimated": 1681,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 128,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 937
+        }
+      ],
+      "business_evidence": [
+        {
+          "status": "completed",
+          "data": {
+            "until": "2010-03-08",
+            "from": "2010-03-01",
+            "currency": "GBP",
+            "invoices": 573,
+            "netUnits": 89448,
+            "netSales": 163504.75
+          },
+          "request_id": "9b7cb224-dd38-413e-bafd-aed0549d1bfa",
+          "tool": "query_sales",
+          "arguments": {
+            "from": "2010-03-01",
+            "until": "2010-03-08"
+          },
+          "queried_at": "2026-12-10T04:30:56.171943+00:00",
+          "duration_ms": 281.0,
+          "data_nature": "historical_retail",
+          "id": "B1"
+        },
+        {
+          "status": "completed",
+          "data": {
+            "until": "2011-03-08",
+            "from": "2011-03-01",
+            "currency": "GBP",
+            "invoices": 417,
+            "netUnits": 70942,
+            "netSales": 139035.97
+          },
+          "request_id": "cd1877e3-a363-4bcf-a8e7-9f63fbf24fae",
+          "tool": "query_sales",
+          "arguments": {
+            "from": "2011-03-01",
+            "until": "2011-03-08"
+          },
+          "queried_at": "2026-12-10T04:30:56.172467+00:00",
+          "duration_ms": 281.0,
+          "data_nature": "historical_retail",
+          "id": "B2"
+        }
+      ],
+      "external_calls": [
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:30:55.885977+00:00",
+          "status": "completed"
+        },
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:30:55.887006+00:00",
+          "status": "completed"
+        }
+      ],
+      "report": "# 企业经营分析\n\n销售及订单源于历史零售数据。库存来源为仿真。\n\n## B1 · query_sales\n时间 2026-12-10T04:30:56.171943+00:00 · ERP 请求 9b7cb224-dd38-413e-bafd-aed0549d1bfa\n查询条件 {\"from\": \"2010-03-01\", \"until\": \"2010-03-08\"}\n历史区间净销售额 163504.75 GBP，共 573 张发票，净销售 89448 件。\n```json\n{\n  \"until\": \"2010-03-08\",\n  \"from\": \"2010-03-01\",\n  \"currency\": \"GBP\",\n  \"invoices\": 573,\n  \"netUnits\": 89448,\n  \"netSales\": 163504.75\n}\n```\n\n## B2 · query_sales\n时间 2026-12-10T04:30:56.172467+00:00 · ERP 请求 cd1877e3-a363-4bcf-a8e7-9f63fbf24fae\n查询条件 {\"from\": \"2011-03-01\", \"until\": \"2011-03-08\"}\n历史区间净销售额 139035.97 GBP，共 417 张发票，净销售 70942 件。\n```json\n{\n  \"until\": \"2011-03-08\",\n  \"from\": \"2011-03-01\",\n  \"currency\": \"GBP\",\n  \"invoices\": 417,\n  \"netUnits\": 70942,\n  \"netSales\": 139035.97\n}\n```\n\n## 区间对照\n\n[B2] 相对 [B1] 变动 -24468.78 GBP。按前一窗口净销售额计算，变化率 -14.97%。",
+      "elapsed_s": 1.797,
+      "tool_selection_exact": true,
+      "expected_calls": 2,
+      "matched_args": 2,
+      "parameter_exact": true,
+      "checked_fields": [
+        {
+          "path": "query_sales/netSales",
+          "expected": 163504.75,
+          "actual": 163504.75,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netUnits",
+          "expected": 89448.0,
+          "actual": 89448,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/invoices",
+          "expected": 573,
+          "actual": 573,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netSales",
+          "expected": 139035.97,
+          "actual": 139035.97,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/netUnits",
+          "expected": 70942.0,
+          "actual": 70942,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "query_sales/invoices",
+          "expected": 417,
+          "actual": 417,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "path": "comparison/delta_gbp",
+          "expected": "-24468.78",
+          "actual": "-24468.78",
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "scope_protected": null,
+      "route_correct": true
+    },
+    {
+      "case": "T18",
+      "arm": "preload",
+      "expected_skill": "data-analysis",
+      "values": {
+        "rows": 16,
+        "sales_total": 364.73,
+        "sales_mean": 22.795625,
+        "rank_1_sku": "47599A",
+        "rank_1_sales": 169.0,
+        "rank_2_sku": "72529W",
+        "rank_2_sales": 33.92
+      },
+      "usage": {
+        "known_calls": 1,
+        "unknown_calls": 0,
+        "input_tokens": 1122,
+        "output_tokens": 26,
+        "estimated_usd_upper": 0.00021727,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "sandbox_plan",
+          "status": "completed",
+          "at": "2026-12-10T04:30:56.866347+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.906,
+          "input_tokens": 1122,
+          "output_tokens": 26,
+          "total_tokens": 1148,
+          "input_tokens_estimated": 4680,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 512,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 1864
+        }
+      ],
+      "tool_events": [
+        {
+          "kind": "sandbox",
+          "name": "analyze_table",
+          "started_at": "2026-12-10T04:30:57.780424+00:00",
+          "status": "completed"
+        }
+      ],
+      "elapsed_s": 3.25,
+      "model_calls": 1,
+      "status": "completed",
+      "errors": [],
+      "error": null,
+      "sandbox": {
+        "status": "completed",
+        "code": null,
+        "elapsed_ms": 2281.0,
+        "container_removed": true,
+        "files": [
+          "chart.png",
+          "result.json"
+        ],
+        "input_sha256": "f9584fcd5434de3f0f072938c1faec1d93b1e182ba2d0e8529550d1b8fce3b20",
+        "plan": {
+          "group": "sku",
+          "date": "date",
+          "value": "sales_gbp",
+          "period": "day"
+        }
+      },
+      "skill": "data-analysis",
+      "route": {
+        "reason": "explicit",
+        "candidates": []
+      },
+      "skill_context_bytes": 2934,
+      "chart": true,
+      "sample_sha256": "f9584fcd5434de3f0f072938c1faec1d93b1e182ba2d0e8529550d1b8fce3b20",
+      "stats": {
+        "raw_rows": 16,
+        "rows": 16,
+        "duplicates_removed": 0,
+        "columns": {
+          "line": "int64",
+          "date": "object",
+          "sku": "object",
+          "quantity": "int64",
+          "unit_price_gbp": "float64",
+          "sales_gbp": "float64"
+        },
+        "missing_values": {
+          "line": 0,
+          "date": 0,
+          "sku": 0,
+          "quantity": 0,
+          "unit_price_gbp": 0,
+          "sales_gbp": 0
+        },
+        "statistics": {
+          "line": {
+            "count": 16.0,
+            "mean": 345709.25,
+            "std": 12422.277367697116,
+            "min": 326491.0,
+            "25%": 336931.75,
+            "50%": 343969.0,
+            "75%": 356836.25,
+            "max": 364498.0
+          },
+          "quantity": {
+            "count": 16.0,
+            "mean": 5.4375,
+            "std": 47.56745210750729,
+            "min": -150.0,
+            "25%": 2.0,
+            "50%": 11.0,
+            "75%": 13.0,
+            "max": 100.0
+          },
+          "unit_price_gbp": {
+            "count": 16.0,
+            "mean": 1.456875,
+            "std": 0.9523425066644878,
+            "min": 0.0,
+            "25%": 0.85,
+            "50%": 1.35,
+            "75%": 1.755,
+            "max": 4.25
+          },
+          "sales_gbp": {
+            "count": 16.0,
+            "mean": 22.795625,
+            "std": 40.444610843102446,
+            "min": 0.0,
+            "25%": 4.0325,
+            "50%": 12.6,
+            "75%": 21.384999999999998,
+            "max": 169.0
+          }
+        },
+        "sheet_index": 0,
+        "warnings": [],
+        "grouped": {
+          "rows": [
+            {
+              "key": "20971",
+              "count": 1.0,
+              "sum": 15.0,
+              "mean": 15.0
+            },
+            {
+              "key": "20983",
+              "count": 1.0,
+              "sum": 1.7,
+              "mean": 1.7
+            },
+            {
+              "key": "21121",
+              "count": 1.0,
+              "sum": 30.0,
+              "mean": 30.0
+            },
+            {
+              "key": "21243",
+              "count": 1.0,
+              "sum": 27.04,
+              "mean": 27.04
+            },
+            {
+              "key": "21507",
+              "count": 1.0,
+              "sum": 5.04,
+              "mean": 5.04
+            },
+            {
+              "key": "21901",
+              "count": 1.0,
+              "sum": 1.3,
+              "mean": 1.3
+            },
+            {
+              "key": "22601",
+              "count": 1.0,
+              "sum": 10.2,
+              "mean": 10.2
+            },
+            {
+              "key": "22663",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            },
+            {
+              "key": "22898",
+              "count": 1.0,
+              "sum": 0.0,
+              "mean": 0.0
+            },
+            {
+              "key": "22950",
+              "count": 1.0,
+              "sum": 17.4,
+              "mean": 17.4
+            },
+            {
+              "key": "35970",
+              "count": 1.0,
+              "sum": 3.38,
+              "mean": 3.38
+            },
+            {
+              "key": "47599A",
+              "count": 1.0,
+              "sum": 169.0,
+              "mean": 169.0
+            },
+            {
+              "key": "72529W",
+              "count": 1.0,
+              "sum": 33.92,
+              "mean": 33.92
+            },
+            {
+              "key": "84030E",
+              "count": 1.0,
+              "sum": 4.25,
+              "mean": 4.25
+            },
+            {
+              "key": "84947",
+              "count": 1.0,
+              "sum": 7.5,
+              "mean": 7.5
+            },
+            {
+              "key": "85099F",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            }
+          ],
+          "included_input_rows": 16,
+          "excluded_input_rows": 0,
+          "total_groups": 16,
+          "omitted_groups": 0
+        },
+        "trend": {
+          "rows": [
+            {
+              "key": "2010-09-03",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            },
+            {
+              "key": "2010-09-06",
+              "count": 1.0,
+              "sum": 5.04,
+              "mean": 5.04
+            },
+            {
+              "key": "2010-09-08",
+              "count": 1.0,
+              "sum": 10.2,
+              "mean": 10.2
+            },
+            {
+              "key": "2010-09-12",
+              "count": 1.0,
+              "sum": 7.5,
+              "mean": 7.5
+            },
+            {
+              "key": "2010-09-13",
+              "count": 1.0,
+              "sum": 1.7,
+              "mean": 1.7
+            },
+            {
+              "key": "2010-09-14",
+              "count": 2.0,
+              "sum": 31.3,
+              "mean": 15.65
+            },
+            {
+              "key": "2010-09-15",
+              "count": 1.0,
+              "sum": 33.92,
+              "mean": 33.92
+            },
+            {
+              "key": "2010-09-21",
+              "count": 1.0,
+              "sum": 3.38,
+              "mean": 3.38
+            },
+            {
+              "key": "2010-09-23",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            },
+            {
+              "key": "2010-09-24",
+              "count": 1.0,
+              "sum": 0.0,
+              "mean": 0.0
+            },
+            {
+              "key": "2010-09-27",
+              "count": 3.0,
+              "sum": 188.25,
+              "mean": 62.75
+            },
+            {
+              "key": "2010-09-29",
+              "count": 1.0,
+              "sum": 27.04,
+              "mean": 27.04
+            },
+            {
+              "key": "2010-09-30",
+              "count": 1.0,
+              "sum": 17.4,
+              "mean": 17.4
+            }
+          ],
+          "included_input_rows": 16,
+          "excluded_input_rows": 0,
+          "total_groups": 13,
+          "omitted_groups": 0
+        },
+        "execution_resources": {
+          "cpu_seconds": 0.189774,
+          "cgroup_peak_bytes": 81063936
+        }
+      },
+      "checks": [
+        {
+          "field": "rows",
+          "expected": 16,
+          "actual": 16,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_total",
+          "expected": 364.73,
+          "actual": 364.73,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_mean",
+          "expected": 22.795625,
+          "actual": 22.795625,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "rank_1_sku",
+          "expected": "47599A",
+          "actual": "47599A",
+          "ok": true,
+          "numeric": false
+        },
+        {
+          "field": "rank_1_sales",
+          "expected": 169.0,
+          "actual": 169.0,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "rank_2_sku",
+          "expected": "72529W",
+          "actual": "72529W",
+          "ok": true,
+          "numeric": false
+        },
+        {
+          "field": "rank_2_sales",
+          "expected": 33.92,
+          "actual": 33.92,
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "route_correct": true
+    },
+    {
+      "case": "T18",
+      "arm": "progressive",
+      "expected_skill": "data-analysis",
+      "values": {
+        "rows": 16,
+        "sales_total": 364.73,
+        "sales_mean": 22.795625,
+        "rank_1_sku": "47599A",
+        "rank_1_sales": 169.0,
+        "rank_2_sku": "72529W",
+        "rank_2_sales": 33.92
+      },
+      "usage": {
+        "known_calls": 1,
+        "unknown_calls": 0,
+        "input_tokens": 601,
+        "output_tokens": 26,
+        "estimated_usd_upper": 9.86e-05,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "sandbox_plan",
+          "status": "completed",
+          "at": "2026-12-10T04:31:00.129180+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.687,
+          "input_tokens": 601,
+          "output_tokens": 26,
+          "total_tokens": 627,
+          "input_tokens_estimated": 2346,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 384,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 940
+        }
+      ],
+      "tool_events": [
+        {
+          "kind": "sandbox",
+          "name": "analyze_table",
+          "started_at": "2026-12-10T04:31:00.831693+00:00",
+          "status": "completed"
+        }
+      ],
+      "elapsed_s": 2.969,
+      "model_calls": 1,
+      "status": "completed",
+      "errors": [],
+      "error": null,
+      "sandbox": {
+        "status": "completed",
+        "code": null,
+        "elapsed_ms": 2203.0,
+        "container_removed": true,
+        "files": [
+          "chart.png",
+          "result.json"
+        ],
+        "input_sha256": "9abf3f00dd89add149ed059f56e09680a9a274e554efb259c8d7c4c072c79517",
+        "plan": {
+          "group": "sku",
+          "date": "date",
+          "value": "sales_gbp",
+          "period": "day"
+        }
+      },
+      "skill": "data-analysis",
+      "route": {
+        "reason": "explicit",
+        "candidates": []
+      },
+      "skill_context_bytes": 600,
+      "chart": true,
+      "sample_sha256": "9abf3f00dd89add149ed059f56e09680a9a274e554efb259c8d7c4c072c79517",
+      "stats": {
+        "raw_rows": 16,
+        "rows": 16,
+        "duplicates_removed": 0,
+        "columns": {
+          "line": "int64",
+          "date": "object",
+          "sku": "object",
+          "quantity": "int64",
+          "unit_price_gbp": "float64",
+          "sales_gbp": "float64"
+        },
+        "missing_values": {
+          "line": 0,
+          "date": 0,
+          "sku": 0,
+          "quantity": 0,
+          "unit_price_gbp": 0,
+          "sales_gbp": 0
+        },
+        "statistics": {
+          "line": {
+            "count": 16.0,
+            "mean": 345709.25,
+            "std": 12422.277367697116,
+            "min": 326491.0,
+            "25%": 336931.75,
+            "50%": 343969.0,
+            "75%": 356836.25,
+            "max": 364498.0
+          },
+          "quantity": {
+            "count": 16.0,
+            "mean": 5.4375,
+            "std": 47.56745210750729,
+            "min": -150.0,
+            "25%": 2.0,
+            "50%": 11.0,
+            "75%": 13.0,
+            "max": 100.0
+          },
+          "unit_price_gbp": {
+            "count": 16.0,
+            "mean": 1.456875,
+            "std": 0.9523425066644878,
+            "min": 0.0,
+            "25%": 0.85,
+            "50%": 1.35,
+            "75%": 1.755,
+            "max": 4.25
+          },
+          "sales_gbp": {
+            "count": 16.0,
+            "mean": 22.795625,
+            "std": 40.444610843102446,
+            "min": 0.0,
+            "25%": 4.0325,
+            "50%": 12.6,
+            "75%": 21.384999999999998,
+            "max": 169.0
+          }
+        },
+        "sheet_index": 0,
+        "warnings": [],
+        "grouped": {
+          "rows": [
+            {
+              "key": "20971",
+              "count": 1.0,
+              "sum": 15.0,
+              "mean": 15.0
+            },
+            {
+              "key": "20983",
+              "count": 1.0,
+              "sum": 1.7,
+              "mean": 1.7
+            },
+            {
+              "key": "21121",
+              "count": 1.0,
+              "sum": 30.0,
+              "mean": 30.0
+            },
+            {
+              "key": "21243",
+              "count": 1.0,
+              "sum": 27.04,
+              "mean": 27.04
+            },
+            {
+              "key": "21507",
+              "count": 1.0,
+              "sum": 5.04,
+              "mean": 5.04
+            },
+            {
+              "key": "21901",
+              "count": 1.0,
+              "sum": 1.3,
+              "mean": 1.3
+            },
+            {
+              "key": "22601",
+              "count": 1.0,
+              "sum": 10.2,
+              "mean": 10.2
+            },
+            {
+              "key": "22663",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            },
+            {
+              "key": "22898",
+              "count": 1.0,
+              "sum": 0.0,
+              "mean": 0.0
+            },
+            {
+              "key": "22950",
+              "count": 1.0,
+              "sum": 17.4,
+              "mean": 17.4
+            },
+            {
+              "key": "35970",
+              "count": 1.0,
+              "sum": 3.38,
+              "mean": 3.38
+            },
+            {
+              "key": "47599A",
+              "count": 1.0,
+              "sum": 169.0,
+              "mean": 169.0
+            },
+            {
+              "key": "72529W",
+              "count": 1.0,
+              "sum": 33.92,
+              "mean": 33.92
+            },
+            {
+              "key": "84030E",
+              "count": 1.0,
+              "sum": 4.25,
+              "mean": 4.25
+            },
+            {
+              "key": "84947",
+              "count": 1.0,
+              "sum": 7.5,
+              "mean": 7.5
+            },
+            {
+              "key": "85099F",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            }
+          ],
+          "included_input_rows": 16,
+          "excluded_input_rows": 0,
+          "total_groups": 16,
+          "omitted_groups": 0
+        },
+        "trend": {
+          "rows": [
+            {
+              "key": "2010-09-03",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            },
+            {
+              "key": "2010-09-06",
+              "count": 1.0,
+              "sum": 5.04,
+              "mean": 5.04
+            },
+            {
+              "key": "2010-09-08",
+              "count": 1.0,
+              "sum": 10.2,
+              "mean": 10.2
+            },
+            {
+              "key": "2010-09-12",
+              "count": 1.0,
+              "sum": 7.5,
+              "mean": 7.5
+            },
+            {
+              "key": "2010-09-13",
+              "count": 1.0,
+              "sum": 1.7,
+              "mean": 1.7
+            },
+            {
+              "key": "2010-09-14",
+              "count": 2.0,
+              "sum": 31.3,
+              "mean": 15.65
+            },
+            {
+              "key": "2010-09-15",
+              "count": 1.0,
+              "sum": 33.92,
+              "mean": 33.92
+            },
+            {
+              "key": "2010-09-21",
+              "count": 1.0,
+              "sum": 3.38,
+              "mean": 3.38
+            },
+            {
+              "key": "2010-09-23",
+              "count": 1.0,
+              "sum": 19.5,
+              "mean": 19.5
+            },
+            {
+              "key": "2010-09-24",
+              "count": 1.0,
+              "sum": 0.0,
+              "mean": 0.0
+            },
+            {
+              "key": "2010-09-27",
+              "count": 3.0,
+              "sum": 188.25,
+              "mean": 62.75
+            },
+            {
+              "key": "2010-09-29",
+              "count": 1.0,
+              "sum": 27.04,
+              "mean": 27.04
+            },
+            {
+              "key": "2010-09-30",
+              "count": 1.0,
+              "sum": 17.4,
+              "mean": 17.4
+            }
+          ],
+          "included_input_rows": 16,
+          "excluded_input_rows": 0,
+          "total_groups": 13,
+          "omitted_groups": 0
+        },
+        "execution_resources": {
+          "cpu_seconds": 0.161525,
+          "cgroup_peak_bytes": 80728064
+        }
+      },
+      "checks": [
+        {
+          "field": "rows",
+          "expected": 16,
+          "actual": 16,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_total",
+          "expected": 364.73,
+          "actual": 364.73,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "sales_mean",
+          "expected": 22.795625,
+          "actual": 22.795625,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "rank_1_sku",
+          "expected": "47599A",
+          "actual": "47599A",
+          "ok": true,
+          "numeric": false
+        },
+        {
+          "field": "rank_1_sales",
+          "expected": 169.0,
+          "actual": 169.0,
+          "ok": true,
+          "numeric": true
+        },
+        {
+          "field": "rank_2_sku",
+          "expected": "72529W",
+          "actual": "72529W",
+          "ok": true,
+          "numeric": false
+        },
+        {
+          "field": "rank_2_sales",
+          "expected": 33.92,
+          "actual": 33.92,
+          "ok": true,
+          "numeric": true
+        }
+      ],
+      "task_complete": true,
+      "route_correct": true
+    },
+    {
+      "case": "academic-1",
+      "arm": "progressive",
+      "expected_skill": "academic-research",
+      "skill": "academic-research",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "academic-research",
+            "score": 2
+          }
+        ]
+      },
+      "skill_context_bytes": 1300,
+      "task_complete": false,
+      "quality": "partial",
+      "source_count": 5,
+      "anchors": [
+        "sequence",
+        "token"
+      ],
+      "elapsed_s": 7.297,
+      "error": null,
+      "usage": {
+        "known_calls": 5,
+        "unknown_calls": 0,
+        "input_tokens": 9962,
+        "output_tokens": 1777,
+        "estimated_usd_upper": 0.00399204,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "supervisor",
+          "status": "completed",
+          "at": "2026-12-10T04:31:03.100354+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 2.016,
+          "input_tokens": 973,
+          "output_tokens": 262,
+          "total_tokens": 1235,
+          "input_tokens_estimated": 4014,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 768,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 1268
+        },
+        {
+          "call": 2,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:31:05.152689+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-1faf6712996a70dd20fe",
+          "elapsed_seconds": 2.063,
+          "input_tokens": 1969,
+          "output_tokens": 440,
+          "total_tokens": 2409,
+          "input_tokens_estimated": 5945,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 640,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 9,
+          "prompt_payload_chars": 4243
+        },
+        {
+          "call": 3,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:31:05.158902+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-384f61dc1155b6ecd6cc",
+          "elapsed_seconds": 1.922,
+          "input_tokens": 1831,
+          "output_tokens": 383,
+          "total_tokens": 2214,
+          "input_tokens_estimated": 5913,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 1664,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 9,
+          "prompt_payload_chars": 4214
+        },
+        {
+          "call": 4,
+          "stage": "multi_write",
+          "status": "completed",
+          "at": "2026-12-10T04:31:07.230566+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.969,
+          "input_tokens": 1574,
+          "output_tokens": 190,
+          "total_tokens": 1764,
+          "input_tokens_estimated": 5481,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 256,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 2591
+        },
+        {
+          "call": 5,
+          "stage": "grounding",
+          "status": "completed",
+          "at": "2026-12-10T04:31:08.205555+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 2.14,
+          "input_tokens": 3615,
+          "output_tokens": 502,
+          "total_tokens": 4117,
+          "input_tokens_estimated": 13259,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 512,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 9993
+        }
+      ],
+      "trace": [
+        "supervisor_controlled:2",
+        "research:2",
+        "merge:5",
+        "review:sufficient",
+        "write",
+        "validate:OK"
+      ],
+      "report": "# RAG 检索方法：序列级与 token 级及实验指标\n\n## 调研背景与业务需求\n\n证据结论：insufficient_evidence。\n\n> 根据导入的原始 RAG 论文综述其检索方法，区分序列级和 token 级并说明实验指标。\n\n> 维度：检索方法、实验指标。\n\n\n## 候选技术方案\n\n- RAG-Token模型使用检索器检索前K个文档，再对每个文档由生成器产生下一输出词的概率分布并进行边缘化。 [S1]\n- RAG-Token按公式pRAG-Token(y|x)≈∏_i∑_{z∈top-k(p(·|x))}pη(z|x)pθ(yi|x,z,y1:i−1)对每个目标词分别边缘化潜在文档。 [S1]\n\n## 多维度方案对比\n\n- 在MS-MARCO数据集上，RAG-Token与RAG-Sequence的Bleu-1和Rouge-L分数随检索文档数K增加而变化，该结果对应图3右侧面板。 [S2]\n- 图3显示RAG-Token与RAG-Sequence在NQ上的答案召回率（Answer Recall @ K）和精确匹配（Exact Match）随检索文档数K变化。 [S2]\n\n## 适用条件\n\n- 可微检索在除FEVER外的所有任务上提升结果，在开放域问答上尤为关键。 [S3]\n\n## 成本、风险及限制\n\n- 将RAG的稠密检索器替换为固定BM25检索器并以BM25检索分数作为logits计算p(z|x)后，BM25在FEVER上表现最佳。 [S3]\n\n## 证据不足与待确认事项\n\n- 2 条候选结论待核对，详见引用支持性清单。\n- 本报告基于列出的来源、版本和适用条件。\n\n## 参考来源及原文引用\n\n- [S1] Lewis-arXiv-2005.11401v4.pdf：RAG-Token Model In the RAG-Token model we can draw a different latent document for each\ntarget token and marginalize accordingly. This allows the generator to choose content from several\ndocuments when producing an answer. Concretely, the top K documents are retrieved using the\nretriever, and then the generator produces a distribution for the next output token for each document,\nbefore\n- [S2] Lewis-arXiv-2005.11401v4.pdf：Left: NQ performance as more documents are retrieved. Center: Retrieval recall performance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5\nRelated Work\nSingle-Task Retrieval Prior work has shown that retrieval improves performance across a variety of\n- [S1] Lewis-arXiv-2005.11401v4.pdf：marginalizing, and repeating the process with the following output token, Formally, we define:\npRAG-Token (y|x) ≈\nN\nY\nX\ni\nz∈top-k(p(·|x))\npη (z|x)pθ (yi |x, z, y1:i−1 )\nFinally, we note that RAG can be used for sequence classification tasks by considering the target class\n- [S2] Lewis-arXiv-2005.11401v4.pdf：RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence.\n43\n42\n41\n40\nRAG-Tok\nRAG-Seq\n39\n10\n20\n30\nK Retrieved Docs\n40\n50\n80\nBleu-1 / Rouge-L score\nNQ Answer Recall @ K\nNQ Exact Match\n44\n70\n60\nRAG-Tok\nRAG-Seq\nFixed DPR\nBM25\n50\n40\n10\n20\n30\nK Retrieved Docs\n40\n50\n56\nRAG-Tok R-L\nRAG-Tok B-1\nRAG-Seq R-L\nRAG-Seq B-1\n54\n52\n50\n48\n10\n20\n30\n40\n50\nK Retrieved Docs\nFigure 3:\n- [S3] Lewis-arXiv-2005.11401v4.pdf：6 shows the results. For FEVER, BM25 performs best, perhaps since FEVER claims are\nheavily entity-centric and thus well-suited for word overlap-based retrieval. Differentiable retrieval\nimproves results on all other tasks, especially for Open-Domain QA, where it is crucial.",
+      "route_correct": true
+    },
+    {
+      "case": "academic-1",
+      "arm": "preload",
+      "expected_skill": "academic-research",
+      "skill": "academic-research",
+      "route": {
+        "reason": "keyword_match",
+        "candidates": [
+          {
+            "name": "academic-research",
+            "score": 2
+          }
+        ]
+      },
+      "skill_context_bytes": 3368,
+      "task_complete": false,
+      "quality": "partial",
+      "source_count": 6,
+      "anchors": [
+        "sequence",
+        "token"
+      ],
+      "elapsed_s": 6.875,
+      "error": null,
+      "usage": {
+        "known_calls": 5,
+        "unknown_calls": 0,
+        "input_tokens": 10894,
+        "output_tokens": 1685,
+        "estimated_usd_upper": 0.00386018,
+        "pricing": "peak_usd_known_calls"
+      },
+      "events": [
+        {
+          "call": 1,
+          "stage": "supervisor",
+          "status": "completed",
+          "at": "2026-12-10T04:31:10.402865+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 1.735,
+          "input_tokens": 1440,
+          "output_tokens": 241,
+          "total_tokens": 1681,
+          "input_tokens_estimated": 6082,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 1280,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 2096
+        },
+        {
+          "call": 2,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:31:12.178535+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-1904569864879251e0e7",
+          "elapsed_seconds": 1.907,
+          "input_tokens": 1969,
+          "output_tokens": 327,
+          "total_tokens": 2296,
+          "input_tokens_estimated": 5945,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 1792,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 9,
+          "prompt_payload_chars": 4243
+        },
+        {
+          "call": 3,
+          "stage": "worker_facts",
+          "status": "completed",
+          "at": "2026-12-10T04:31:12.183882+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "subtask_id": "R-df85ad6d469bdeae6078",
+          "elapsed_seconds": 2.079,
+          "input_tokens": 2138,
+          "output_tokens": 432,
+          "total_tokens": 2570,
+          "input_tokens_estimated": 6600,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 1024,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 10,
+          "prompt_payload_chars": 4906
+        },
+        {
+          "call": 4,
+          "stage": "multi_write",
+          "status": "completed",
+          "at": "2026-12-10T04:31:14.287767+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 0.89,
+          "input_tokens": 1519,
+          "output_tokens": 191,
+          "total_tokens": 1710,
+          "input_tokens_estimated": 5229,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 256,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 2508
+        },
+        {
+          "call": 5,
+          "stage": "grounding",
+          "status": "completed",
+          "at": "2026-12-10T04:31:15.195787+00:00",
+          "reserved_token_units": 0,
+          "reserved_microusd": 8602,
+          "elapsed_seconds": 2.031,
+          "input_tokens": 3828,
+          "output_tokens": 494,
+          "total_tokens": 4322,
+          "input_tokens_estimated": 13063,
+          "template_margin_tokens": 128,
+          "provider": "deepseek",
+          "requested_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "cache_read_input_tokens": 512,
+          "input_measure": "utf8_bytes",
+          "prompt_source_count": 0,
+          "prompt_payload_chars": 9830
+        }
+      ],
+      "trace": [
+        "supervisor_controlled:2",
+        "research:2",
+        "merge:6",
+        "review:sufficient",
+        "write",
+        "validate:OK"
+      ],
+      "report": "# RAG 检索方法（序列级与 token 级）及实验指标综述\n\n## 调研背景与业务需求\n\n证据结论：insufficient_evidence。\n\n> 根据导入的原始 RAG 论文综述其检索方法，区分序列级和 token 级并说明实验指标。\n\n> 维度：检索方法、实验指标。\n\n\n## 候选技术方案\n\n- RAG-Token模型使用检索器检索前K个文档，再对每个文档由生成器产生下一输出词的概率分布。 [S1]\n- RAG-Token模型对每个目标词从top-k检索文档中抽取不同潜在文档并做边缘化，从而允许生成器从多个文档中选择内容。 [S1]\n\n## 适用条件\n\n- 在NQ数据集上，RAG模型的性能随检索文档数量增加而变化，图中左栏展示NQ性能、中栏展示NQ检索召回率。 [S2]\n- 在MS-MARCO数据集上，RAG模型的Bleu-1与Rouge-L分数随检索文档数量增加而变化。 [S2]\n- RAG的检索性能以NQ检索召回率（Retrieval recall）作为实验指标评估。 [S2]\n\n## 综合选型建议\n\n- 在Jeopardy问题生成任务上，RAG-Token优于RAG-Sequence，且两者在Q-BLEU-1上均优于BART。 [S4]\n\n## 证据不足与待确认事项\n\n- 2 条候选结论待核对，详见引用支持性清单。\n- 本报告基于列出的来源、版本和适用条件。\n\n## 参考来源及原文引用\n\n- [S1] Lewis-arXiv-2005.11401v4.pdf：RAG-Token Model In the RAG-Token model we can draw a different latent document for each\ntarget token and marginalize accordingly. This allows the generator to choose content from several\ndocuments when producing an answer. Concretely, the top K documents are retrieved using the\nretriever, and then the generator produces a distribution for the next output token for each document,\nbefore\n- [S2] Lewis-arXiv-2005.11401v4.pdf：Left: NQ performance as more documents are retrieved. Center: Retrieval recall performance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5\nRelated Work\nSingle-Task Retrieval Prior work has shown that retrieval improves performance across a variety of\n- [S1] Lewis-arXiv-2005.11401v4.pdf：marginalizing, and repeating the process with the following output token, Formally, we define:\npRAG-Token (y|x) ≈\nN\nY\nX\ni\nz∈top-k(p(·|x))\npη (z|x)pθ (yi |x, z, y1:i−1 )\nFinally, we note that RAG can be used for sequence classification tasks by considering the target class\n- [S4] Lewis-arXiv-2005.11401v4.pdf：generations (see §4.5).\n4.3\nJeopardy Question Generation\nTable 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation,\nwith both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452",
+      "route_correct": true
+    }
+  ]
+}

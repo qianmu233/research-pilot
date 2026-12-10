@@ -1,25 +1,13 @@
 """Validated model contracts for enterprise research."""
-from typing import Annotated, Literal
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field
 
-from .schema import GroundedClaim, StructuredReport
-
-Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
-Detail = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
-Query = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+from .schema import Detail, GroundedClaim, Label, Query, StructuredReport, SubtaskSpec
 
 
 class Contract(BaseModel):
     model_config = ConfigDict(extra="forbid")
-
-
-class SubtaskSpec(Contract):
-    objective: Detail
-    scope: Detail
-    dimensions: list[Label] = Field(min_length=1, max_length=8)
-    constraints: list[Detail] = Field(max_length=4)
-    queries: list[Query] = Field(min_length=1, max_length=2)
 
 
 class SupervisorPlan(Contract):

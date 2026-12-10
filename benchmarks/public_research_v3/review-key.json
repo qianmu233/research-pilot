@@ -1,0 +1,390 @@
+{
+  "seed": 310762,
+  "rows": [
+    {
+      "review_id": "RP-001",
+      "matrix": "deepseek-final.json",
+      "case": "mixed-inference",
+      "arm": "C_dynamic",
+      "original_task_id": "44bea20088a842c5a2a2880519c319ec"
+    },
+    {
+      "review_id": "RP-002",
+      "matrix": "final-matrix.json",
+      "case": "streams-worker-handoff",
+      "arm": "E_controlled",
+      "original_task_id": "d65aad57c9e34fdc9c13188fabbda165"
+    },
+    {
+      "review_id": "RP-003",
+      "matrix": "final-matrix.json",
+      "case": "streams-worker-handoff",
+      "arm": "B_generic",
+      "original_task_id": "ca4471eca2bb47cc9cd254e9675ae262"
+    },
+    {
+      "review_id": "RP-004",
+      "matrix": "deepseek-final.json",
+      "case": "mixed-inference",
+      "arm": "A_single",
+      "original_task_id": "cbe89070856e423a81e0ec14e3164b4f"
+    },
+    {
+      "review_id": "RP-005",
+      "matrix": "final-matrix.json",
+      "case": "spring-conversation-memory",
+      "arm": "C_dynamic",
+      "original_task_id": "748cbaad65c04739b114d8d6cf57ae1e"
+    },
+    {
+      "review_id": "RP-006",
+      "matrix": "deepseek-final.json",
+      "case": "conversation-contract",
+      "arm": "D_supplement",
+      "original_task_id": "8f22b32f780f460e8f7b48087e031ac7"
+    },
+    {
+      "review_id": "RP-007",
+      "matrix": "deepseek-final.json",
+      "case": "fanout-result",
+      "arm": "C_dynamic",
+      "original_task_id": "b02431c322d44f02a034abe65ae9135b"
+    },
+    {
+      "review_id": "RP-008",
+      "matrix": "deepseek-final.json",
+      "case": "data-boundary",
+      "arm": "C_dynamic",
+      "original_task_id": "700b79c2b2704a0bac73bf5ed30787ee"
+    },
+    {
+      "review_id": "RP-009",
+      "matrix": "final-matrix.json",
+      "case": "stream-table-cache",
+      "arm": "B_generic",
+      "original_task_id": "331685ba930a4e108b9cdb0176f5a1fc"
+    },
+    {
+      "review_id": "RP-010",
+      "matrix": "deepseek-final.json",
+      "case": "build-handoff",
+      "arm": "D_supplement",
+      "original_task_id": "4bfa275282a04a1189f829b4731b8340"
+    },
+    {
+      "review_id": "RP-011",
+      "matrix": "final-matrix.json",
+      "case": "spring-conversation-memory",
+      "arm": "D_supplement",
+      "original_task_id": "28114a690f904999a02226cdcd3c7dc2"
+    },
+    {
+      "review_id": "RP-012",
+      "matrix": "final-matrix.json",
+      "case": "stream-table-cache",
+      "arm": "E_controlled",
+      "original_task_id": "581981814e7d4eb19fdb0153bf575972"
+    },
+    {
+      "review_id": "RP-013",
+      "matrix": "final-matrix.json",
+      "case": "stream-table-cache",
+      "arm": "D_supplement",
+      "original_task_id": "f6349267c07243bda64334b5d19cc88d"
+    },
+    {
+      "review_id": "RP-014",
+      "matrix": "deepseek-final.json",
+      "case": "conversation-contract",
+      "arm": "B_fixed",
+      "original_task_id": "99361a38b39440caa8185654d5c6f200"
+    },
+    {
+      "review_id": "RP-015",
+      "matrix": "deepseek-final.json",
+      "case": "fanout-result",
+      "arm": "B_fixed",
+      "original_task_id": "2fde0dd717c64c3fba0572fcf18d7ed6"
+    },
+    {
+      "review_id": "RP-016",
+      "matrix": "deepseek-final.json",
+      "case": "fanout-result",
+      "arm": "A_single",
+      "original_task_id": "0ccaf61b160a4ea5a752af839965c923"
+    },
+    {
+      "review_id": "RP-017",
+      "matrix": "deepseek-final.json",
+      "case": "order-audit",
+      "arm": "B_fixed",
+      "original_task_id": "1f7b12ca1f2a4826a234cc71b715126a"
+    },
+    {
+      "review_id": "RP-018",
+      "matrix": "deepseek-final.json",
+      "case": "order-audit",
+      "arm": "D_supplement",
+      "original_task_id": "357d2f47d91441e597f1f639d652fbc7"
+    },
+    {
+      "review_id": "RP-019",
+      "matrix": "deepseek-final.json",
+      "case": "build-handoff",
+      "arm": "C_dynamic",
+      "original_task_id": "21d07776f00745aa97ad53763538515e"
+    },
+    {
+      "review_id": "RP-020",
+      "matrix": "deepseek-final.json",
+      "case": "rollout-drain",
+      "arm": "A_single",
+      "original_task_id": "676a68079e154309b72a7fc536be0070"
+    },
+    {
+      "review_id": "RP-021",
+      "matrix": "final-matrix.json",
+      "case": "stream-table-cache",
+      "arm": "A_single",
+      "original_task_id": "60c393d433ac4503a1648bf7363bc8c5"
+    },
+    {
+      "review_id": "RP-022",
+      "matrix": "deepseek-final.json",
+      "case": "rollout-drain",
+      "arm": "D_supplement",
+      "original_task_id": "b2860a98a3534506acc346a62c6c865e"
+    },
+    {
+      "review_id": "RP-023",
+      "matrix": "deepseek-final.json",
+      "case": "mixed-inference",
+      "arm": "D_supplement",
+      "original_task_id": "b5c0d924e20a4c66afb8f9e5beb8b93e"
+    },
+    {
+      "review_id": "RP-024",
+      "matrix": "deepseek-final.json",
+      "case": "trace-stream",
+      "arm": "C_dynamic",
+      "original_task_id": "a43f980c362249579d965b041ecdb91d"
+    },
+    {
+      "review_id": "RP-025",
+      "matrix": "deepseek-final.json",
+      "case": "mixed-inference",
+      "arm": "B_fixed",
+      "original_task_id": "ae21f8ed375242bfb56a8a6b4881a914"
+    },
+    {
+      "review_id": "RP-026",
+      "matrix": "final-matrix.json",
+      "case": "streams-worker-handoff",
+      "arm": "A_single",
+      "original_task_id": "209d7bcc168640d49661860bb715cc52"
+    },
+    {
+      "review_id": "RP-027",
+      "matrix": "deepseek-final.json",
+      "case": "inventory-events",
+      "arm": "B_fixed",
+      "original_task_id": "398299456f3146d6a40a0f89ad845351"
+    },
+    {
+      "review_id": "RP-028",
+      "matrix": "deepseek-final.json",
+      "case": "build-handoff",
+      "arm": "B_fixed",
+      "original_task_id": "46d9578ca9f44f92ae9233168321e659"
+    },
+    {
+      "review_id": "RP-029",
+      "matrix": "deepseek-final.json",
+      "case": "inventory-events",
+      "arm": "D_supplement",
+      "original_task_id": "4ca2b664812742f1879d52299356050d"
+    },
+    {
+      "review_id": "RP-030",
+      "matrix": "final-matrix.json",
+      "case": "streams-worker-handoff",
+      "arm": "D_supplement",
+      "original_task_id": "e059c461f6744415a74dc687aad61f59"
+    },
+    {
+      "review_id": "RP-031",
+      "matrix": "deepseek-final.json",
+      "case": "fanout-result",
+      "arm": "D_supplement",
+      "original_task_id": "788062c55d8f4d6d8bf23a6599ac103f"
+    },
+    {
+      "review_id": "RP-032",
+      "matrix": "deepseek-final.json",
+      "case": "data-boundary",
+      "arm": "D_supplement",
+      "original_task_id": "2ddfbf88dd714b5ba8c5343aebcf6bc1"
+    },
+    {
+      "review_id": "RP-033",
+      "matrix": "deepseek-final.json",
+      "case": "tenant-filter",
+      "arm": "A_single",
+      "original_task_id": "77153aeff17a4a50b670edef0596178b"
+    },
+    {
+      "review_id": "RP-034",
+      "matrix": "deepseek-final.json",
+      "case": "trace-stream",
+      "arm": "B_fixed",
+      "original_task_id": "c7175bd5fd9b4325a8913a92112181f2"
+    },
+    {
+      "review_id": "RP-035",
+      "matrix": "deepseek-final.json",
+      "case": "conversation-contract",
+      "arm": "C_dynamic",
+      "original_task_id": "feb21855141e447ba09ead834ca4878c"
+    },
+    {
+      "review_id": "RP-036",
+      "matrix": "deepseek-final.json",
+      "case": "order-audit",
+      "arm": "A_single",
+      "original_task_id": "309ae8d6a40e43d5bffe5105a87c8e93"
+    },
+    {
+      "review_id": "RP-037",
+      "matrix": "deepseek-final.json",
+      "case": "conversation-contract",
+      "arm": "A_single",
+      "original_task_id": "65f8c1b71f454ca08739765f46a0c557"
+    },
+    {
+      "review_id": "RP-038",
+      "matrix": "deepseek-final.json",
+      "case": "trace-stream",
+      "arm": "D_supplement",
+      "original_task_id": "a86e2cd7da744a018af2b0d110d20993"
+    },
+    {
+      "review_id": "RP-039",
+      "matrix": "deepseek-final.json",
+      "case": "data-boundary",
+      "arm": "B_fixed",
+      "original_task_id": "167b1ee7bcb34b7e9ee532a9fbead6d2"
+    },
+    {
+      "review_id": "RP-040",
+      "matrix": "deepseek-final.json",
+      "case": "tenant-filter",
+      "arm": "D_supplement",
+      "original_task_id": "39ecb1321650422786080efd3a3c142a"
+    },
+    {
+      "review_id": "RP-041",
+      "matrix": "deepseek-final.json",
+      "case": "trace-stream",
+      "arm": "A_single",
+      "original_task_id": "9ff3a59b5784425093eb5ed42d5841ef"
+    },
+    {
+      "review_id": "RP-042",
+      "matrix": "deepseek-final.json",
+      "case": "tenant-filter",
+      "arm": "C_dynamic",
+      "original_task_id": "34ebf578dd3349199fd8ea024f178640"
+    },
+    {
+      "review_id": "RP-043",
+      "matrix": "deepseek-final.json",
+      "case": "rollout-drain",
+      "arm": "B_fixed",
+      "original_task_id": "8150544270c2443088faaf273a6a37b5"
+    },
+    {
+      "review_id": "RP-044",
+      "matrix": "deepseek-final.json",
+      "case": "rollout-drain",
+      "arm": "C_dynamic",
+      "original_task_id": "6222698627b64f01a33e4801d8eb499d"
+    },
+    {
+      "review_id": "RP-045",
+      "matrix": "final-matrix.json",
+      "case": "stream-table-cache",
+      "arm": "C_dynamic",
+      "original_task_id": "07dfcdf8838140fbba7bb6f72849a675"
+    },
+    {
+      "review_id": "RP-046",
+      "matrix": "final-matrix.json",
+      "case": "spring-conversation-memory",
+      "arm": "B_generic",
+      "original_task_id": "fe55d794b53d4e31956b01a434c44c86"
+    },
+    {
+      "review_id": "RP-047",
+      "matrix": "final-matrix.json",
+      "case": "spring-conversation-memory",
+      "arm": "A_single",
+      "original_task_id": "d53ebcb7f3024725a6157fbc287d432b"
+    },
+    {
+      "review_id": "RP-048",
+      "matrix": "deepseek-final.json",
+      "case": "tenant-filter",
+      "arm": "B_fixed",
+      "original_task_id": "726f8880862d46fe8d4b65b773614c6e"
+    },
+    {
+      "review_id": "RP-049",
+      "matrix": "deepseek-final.json",
+      "case": "data-boundary",
+      "arm": "A_single",
+      "original_task_id": "0e7818cf7f8a409ca1a11ec5a9c13605"
+    },
+    {
+      "review_id": "RP-050",
+      "matrix": "final-matrix.json",
+      "case": "streams-worker-handoff",
+      "arm": "C_dynamic",
+      "original_task_id": "8a87e7d3260542d6a3400d4fd8fb11c6"
+    },
+    {
+      "review_id": "RP-051",
+      "matrix": "deepseek-final.json",
+      "case": "inventory-events",
+      "arm": "C_dynamic",
+      "original_task_id": "bea1cc435936456ab544e0e871ed4fc3"
+    },
+    {
+      "review_id": "RP-052",
+      "matrix": "deepseek-final.json",
+      "case": "build-handoff",
+      "arm": "A_single",
+      "original_task_id": "ccf9a7963f544ad4bc5d86a400cf91df"
+    },
+    {
+      "review_id": "RP-053",
+      "matrix": "deepseek-final.json",
+      "case": "inventory-events",
+      "arm": "A_single",
+      "original_task_id": "e3d741a2eb6143d8a34f573bf09bb0f4"
+    },
+    {
+      "review_id": "RP-054",
+      "matrix": "final-matrix.json",
+      "case": "spring-conversation-memory",
+      "arm": "E_controlled",
+      "original_task_id": "673154e1b3d74b8595ee07354dda75f6"
+    },
+    {
+      "review_id": "RP-055",
+      "matrix": "deepseek-final.json",
+      "case": "order-audit",
+      "arm": "C_dynamic",
+      "original_task_id": "89c5ed34c5b440cdaa3590b55256a77b"
+    }
+  ]
+}
