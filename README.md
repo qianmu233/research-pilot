@@ -22,11 +22,188 @@
 
 ## 系统架构
 
-[![平台架构，点击放大](docs/assets/showcase/architecture.svg)](docs/assets/showcase/architecture.svg)
+平台采用分层架构，将普通 AI 对话、确定性经营问数和复杂 Agent 任务分离处理，并通过统一身份体系、模型适配层和持久化机制连接企业知识检索、业务工具与飞书协同。
 
-[Mermaid 图源](docs/assets/showcase/architecture.mmd) · [Web 请求路由](research_pilot/chat_routing.py) · [任务图](research_pilot/multi_workflow.py) · [飞书事件处理](research_pilot/retail_bot.py)
+### 1. 系统总体架构
 
-Web 入口先检查账号和数据范围，再选择执行路径。飞书事件单独校验发送者与会话授权，按消息去重入队。图中展示各分支可用的能力，普通聊天和标准问数无需执行完整任务图。
+```mermaid
+flowchart TB
+    subgraph ENTRY["用户入口"]
+        WEB["React Web 工作台"]
+        FEISHU["飞书机器人<br/>长连接接收消息"]
+    end
+
+    subgraph ACCESS["接入与安全"]
+        API["FastAPI API"]
+        AUTH["身份认证与 RBAC<br/>账号、角色和数据范围校验"]
+        EVENT["飞书事件处理<br/>身份映射 / 消息去重"]
+        SSO["短时一次性 SSO 凭证<br/>浏览器免密兑换"]
+    end
+
+    subgraph ROUTING["请求分流"]
+        ROUTER["Chat API 路由"]
+        CHAT["普通多轮对话"]
+        QUERY["确定性经营问数"]
+        AGENT["复杂 Agent 任务"]
+        KNOWLEDGE["企业知识问答 / 技术调研"]
+    end
+
+    subgraph CORE["核心能力"]
+        MODEL["统一模型适配层<br/>Ollama / OpenAI 兼容 API"]
+        RAG["RAG 检索<br/>BM25 + BGE + RRF"]
+        SKILLS["Agent Skills<br/>技能匹配 / 按需加载"]
+        GRAPH["LangGraph Supervisor<br/>Send 并行调度 Worker"]
+        MCP["MCP 企业业务工具"]
+        SANDBOX["Docker Sandbox<br/>注册脚本隔离执行"]
+    end
+
+    subgraph DATA["数据与持久化"]
+        RETAIL["零售数据快照<br/>SQLite / 只读查询"]
+        VECTOR["知识文档与向量索引<br/>可选 PostgreSQL / pgvector"]
+        ERP["Java ERP 服务"]
+        STATE["SQLite 持久化<br/>会话 / 任务 / Checkpoint / 记忆"]
+    end
+
+    subgraph DELIVERY["结果与交付"]
+        RESULT["流式回答 / 指标卡 / 分析报告"]
+        APPROVAL["人工审批与版本确认"]
+        FEISHU_DOC["飞书云文档 / 多维表格"]
+    end
+
+    WEB --> API
+    API --> AUTH
+    AUTH --> ROUTER
+
+    FEISHU --> EVENT
+    EVENT --> AUTH
+    EVENT --> SSO
+    SSO --> WEB
+
+    ROUTER --> CHAT
+    ROUTER --> QUERY
+    ROUTER --> AGENT
+    ROUTER --> KNOWLEDGE
+
+    CHAT --> MODEL
+
+    KNOWLEDGE --> RAG
+    RAG --> VECTOR
+    RAG --> MODEL
+
+    QUERY --> RETAIL
+
+    AGENT --> SKILLS
+    SKILLS --> GRAPH
+
+    GRAPH --> MODEL
+    GRAPH --> RETAIL
+    GRAPH --> RAG
+    GRAPH --> MCP
+    MCP --> ERP
+    GRAPH --> SANDBOX
+
+    API --> STATE
+    GRAPH --> STATE
+
+    CHAT --> RESULT
+    QUERY --> RESULT
+    GRAPH --> RESULT
+    MODEL --> RESULT
+
+    RESULT --> WEB
+    RESULT --> FEISHU
+    RESULT -.->|正式交付时| APPROVAL
+    APPROVAL --> FEISHU_DOC
+```
+
+### 2. 核心请求执行流程
+
+系统根据用户请求的类型选择不同的执行路径，避免所有请求都进入复杂 Agent 工作流。
+
+```mermaid
+flowchart TB
+    USER["用户问题 / 飞书消息"]
+    AUTH["身份认证与权限校验"]
+    ROUTER{"Chat API 请求路由"}
+
+    USER --> AUTH
+    AUTH --> ROUTER
+
+    subgraph CHAT["普通 AI 对话"]
+        HISTORY["读取当前会话历史"]
+        CHAT_MODEL["调用已配置模型"]
+        CHAT_OUT["流式回答"]
+        HISTORY --> CHAT_MODEL --> CHAT_OUT
+    end
+
+    subgraph QUERY["确定性经营问数"]
+        PARSE["解析日期 / 指标 / 维度 / 筛选条件"]
+        SEMANTIC["统一业务语义层"]
+        READ["只读查询零售数据快照<br/>无需 LLM 生成 SQL"]
+        VALIDATE["指标口径与结果校验"]
+        KPI["指标卡 / 趋势 / 查询条件"]
+        PARSE --> SEMANTIC --> READ --> VALIDATE --> KPI
+    end
+
+    subgraph AGENT["复杂经营分析与复盘"]
+        SKILL["匹配并加载零售 Agent Skill"]
+        SUPERVISOR["Supervisor 规划分析任务"]
+        SEND["LangGraph Send 并行分发"]
+        WORKERS["销售 / 商品 / 地区 / 客户<br/>退货 / 波动分析 Worker"]
+        RECON["统一快照计算与贡献核对"]
+        REPORT["结构化经营复盘报告"]
+
+        SKILL --> SUPERVISOR
+        SUPERVISOR --> SEND
+        SEND --> WORKERS
+        WORKERS --> RECON
+        RECON --> REPORT
+    end
+
+    subgraph RAG["企业知识问答与技术调研"]
+        RETRIEVE["BM25 + BGE 检索"]
+        FUSION["RRF 融合与可选重排"]
+        GENERATE["结合检索证据生成回答 / 报告"]
+        VERIFY["原文证据与引用核验"]
+        KNOWLEDGE_OUT["带出处的回答 / 调研报告"]
+
+        RETRIEVE --> FUSION
+        FUSION --> GENERATE
+        GENERATE --> VERIFY
+        VERIFY --> KNOWLEDGE_OUT
+    end
+
+    ROUTER -->|普通聊天| HISTORY
+    ROUTER -->|标准经营指标| PARSE
+    ROUTER -->|复杂经营复盘| SKILL
+    ROUTER -->|知识问答 / 技术调研| RETRIEVE
+
+    subgraph DELIVERY["结果持久化与协同交付"]
+        STORE["SQLite<br/>会话 / 任务 / 执行状态"]
+        GATE{"是否需要正式交付？"}
+        APPROVAL["人工审批与版本确认"]
+        FEISHU_DOC["飞书云文档发布<br/>多维表格登记"]
+    end
+
+    CHAT_OUT --> STORE
+    KPI --> STORE
+    REPORT --> STORE
+    KNOWLEDGE_OUT --> STORE
+
+    REPORT --> GATE
+    GATE -->|否| STORE
+    GATE -->|是| APPROVAL
+    APPROVAL --> FEISHU_DOC
+```
+
+**架构说明：**
+
+- 普通聊天直接使用模型适配层，支持多轮上下文。
+- 标准经营问数通过确定性业务语义层完成，不依赖 LLM 生成 SQL。
+- 复杂经营任务通过 Agent Skills 和 LangGraph Supervisor-Worker 工作流执行。
+- RAG 为企业知识问答及调研任务提供检索证据与引用核验。
+- MCP 和 Docker Sandbox 分别提供外部业务工具调用及隔离计算能力。
+- 飞书入口与 Web 共用业务身份和任务体系，正式报告经过人工审批后交付。
 
 ## 真实运行截图
 
