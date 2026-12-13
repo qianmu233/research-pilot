@@ -1,0 +1,9 @@
+{
+  "technology-research": {"capability": "documents"},
+  "academic-research": {
+    "capability": "documents",
+    "resources": {"references/assessment.md": ["局限", "局限性", "实验指标", "limitations", "ablation"]}
+  },
+  "business-analysis": {"capability": "erp"},
+  "data-analysis": {"capability": "sandbox"}
+}

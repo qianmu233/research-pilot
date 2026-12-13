@@ -1,0 +1,9 @@
+{
+  "role": "USER",
+  "enabled": true,
+  "retail_catalog": 200,
+  "admin_users": 403,
+  "other_account_task": 404,
+  "other_account_report": 404,
+  "delivery": 403
+}

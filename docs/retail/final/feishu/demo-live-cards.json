@@ -1,0 +1,51 @@
+{
+  "account_role": "USER",
+  "durable_bindings": 1,
+  "successful_private_tasks": 3,
+  "ack_cards": 3,
+  "result_cards": 3,
+  "process_startup_messages": 1,
+  "legacy_account_root_excluded": true,
+  "tasks": [
+    {
+      "kind": "sales",
+      "status": "completed",
+      "model_calls": 0,
+      "sections": [
+        "sales"
+      ],
+      "sales_gbp": "1456145.8"
+    },
+    {
+      "kind": "diagnosis",
+      "status": "completed",
+      "model_calls": 0,
+      "sections": [
+        "sales",
+        "diagnosis"
+      ],
+      "sales_gbp": "1456145.8"
+    },
+    {
+      "kind": "review",
+      "status": "completed",
+      "model_calls": 0,
+      "sections": [
+        "sales",
+        "products",
+        "regions",
+        "customers",
+        "returns",
+        "diagnosis"
+      ],
+      "sales_gbp": "1456145.8"
+    }
+  ],
+  "diagnostic_image_upload_fallback": true,
+  "desktop_report_button_raised_os_chooser": true,
+  "new_external_document_writes": 0,
+  "desktop_report_link_opened_matching_chrome_url": true,
+  "report_route_requires_login": true,
+  "bot_restart_reused_encrypted_profile": true,
+  "repeat_combined_launch_reused_bot_process": true
+}

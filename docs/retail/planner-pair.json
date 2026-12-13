@@ -1,0 +1,58 @@
+[
+  {
+    "local_plan": false,
+    "seconds": 1.532,
+    "trace": [
+      "retail_supervisor",
+      "retail_plan:rules",
+      "retail_dispatch:6",
+      "retail_reconcile",
+      "retail_report"
+    ],
+    "usage": {
+      "known_calls": 0,
+      "unknown_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd_upper": null
+    },
+    "quality": "full",
+    "sections": [
+      "customers",
+      "diagnosis",
+      "products",
+      "regions",
+      "returns",
+      "sales"
+    ],
+    "citations": 4
+  },
+  {
+    "local_plan": true,
+    "seconds": 32.437,
+    "trace": [
+      "retail_supervisor",
+      "retail_plan:local_model",
+      "retail_dispatch:6",
+      "retail_reconcile",
+      "retail_report"
+    ],
+    "usage": {
+      "known_calls": 1,
+      "unknown_calls": 0,
+      "input_tokens": 203,
+      "output_tokens": 14,
+      "estimated_usd_upper": null
+    },
+    "quality": "full",
+    "sections": [
+      "customers",
+      "diagnosis",
+      "products",
+      "regions",
+      "returns",
+      "sales"
+    ],
+    "citations": 4
+  }
+]

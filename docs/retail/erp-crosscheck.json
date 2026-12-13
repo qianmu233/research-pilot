@@ -1,0 +1,28 @@
+{
+  "protocol": "2025-11-25",
+  "tool": "query_sales",
+  "results": [
+    {
+      "status": "completed",
+      "data": {
+        "until": "2011-11-01",
+        "netSales": 1069368.23,
+        "netUnits": 569749,
+        "invoices": 2637,
+        "currency": "GBP",
+        "from": "2011-10-01"
+      }
+    },
+    {
+      "status": "completed",
+      "data": {
+        "until": "2011-12-01",
+        "netSales": 1456145.8,
+        "netUnits": 737182,
+        "invoices": 3462,
+        "currency": "GBP",
+        "from": "2011-11-01"
+      }
+    }
+  ]
+}

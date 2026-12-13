@@ -1,0 +1,15 @@
+Windows local environment
+Node.js v24.17.0
+Python 3.12.3
+Ollama installed: True
+Ollama API: True
+ResearchPilot API ready at http://127.0.0.1:8051
+Frontend ready at http://127.0.0.1:5191
+Feishu credential-free startup: Web healthy; bot setup required
+Owned-process stop: ports 5191 and 8051 released
+Existing default listeners preserved: 2
+Restart and repeated launch: existing frontend build and verified preview reused
+Feishu SDK connected with persisted configuration and binding
+Bot restart: new process connected without credential entry or account selection
+Repeated combined launch: same bot process reused
+Final cold start: all three services used the saved profile with no manually injected settings

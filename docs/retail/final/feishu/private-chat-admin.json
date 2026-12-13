@@ -1,0 +1,130 @@
+{
+  "channel": "Feishu test tenant private chat",
+  "results": [
+    {
+      "test": "经营问数",
+      "status": "completed",
+      "quality": "full",
+      "period": {
+        "kind": "sales",
+        "start": "2011-11-01",
+        "end": "2011-12-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "sections": [
+        "sales"
+      ],
+      "net_gbp": "1456145.8",
+      "orders": 2769,
+      "positive_basket_gbp": "543.1083",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:rules",
+        "retail_dispatch:1",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "client_acknowledgement_verified": true,
+      "client_result_verified": true
+    },
+    {
+      "test": "波动诊断",
+      "status": "completed",
+      "quality": "full",
+      "period": {
+        "kind": "diagnosis",
+        "start": "2011-11-01",
+        "end": "2011-12-01",
+        "previous_start": "2011-10-01",
+        "previous_end": "2011-11-01",
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "sections": [
+        "sales",
+        "diagnosis"
+      ],
+      "net_gbp": "1456145.8",
+      "orders": 2769,
+      "positive_basket_gbp": "543.1083",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:rules",
+        "retail_dispatch:2",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "client_acknowledgement_verified": true,
+      "client_result_verified": true,
+      "net_change_gbp": "386777.57",
+      "contributions": {
+        "sku": {
+          "delta_gbp": "386777.57",
+          "reconciled": true
+        },
+        "country": {
+          "delta_gbp": "386777.57",
+          "reconciled": true
+        }
+      }
+    },
+    {
+      "test": "经营复盘",
+      "status": "completed",
+      "quality": "full",
+      "period": {
+        "kind": "review",
+        "start": "2011-11-01",
+        "end": "2011-12-01",
+        "previous_start": "2011-10-01",
+        "previous_end": "2011-11-01",
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "sections": [
+        "sales",
+        "products",
+        "regions",
+        "customers",
+        "returns",
+        "diagnosis"
+      ],
+      "net_gbp": "1456145.8",
+      "orders": 2769,
+      "positive_basket_gbp": "543.1083",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:rules",
+        "retail_dispatch:6",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "client_acknowledgement_verified": true,
+      "client_result_verified": true,
+      "net_change_gbp": "386777.57",
+      "contributions": {
+        "sku": {
+          "delta_gbp": "386777.57",
+          "reconciled": true
+        },
+        "country": {
+          "delta_gbp": "386777.57",
+          "reconciled": true
+        },
+        "customer": {
+          "delta_gbp": "386777.57",
+          "reconciled": true
+        }
+      }
+    }
+  ]
+}

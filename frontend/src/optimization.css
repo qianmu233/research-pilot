@@ -1,0 +1,24 @@
+.op-page {display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr);font-size:14px}
+.op-page .page-heading {margin-bottom:0}
+.op-page .op-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr));gap:16px;align-items:start}
+.op-page .op-card {padding:22px;display:grid;gap:14px;min-width:0;overflow-wrap:anywhere;line-height:1.7}
+.op-card header,.op-card footer,.op-filters,.op-strip,.op-mix {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.op-card header {justify-content:space-between;font-size:13px;color:#53647b}
+.op-card header b,.op-mix span {font-size:12px;padding:3px 8px;background:#f1f5f9;border-radius:5px}
+.op-card header b[data-state=approved] {background:#e1f6ee;color:#087052}
+.op-card header b[data-state=pending] {background:#fff4de;color:#976419}
+.op-card h2 {font-size:17px;font-weight:600;color:#172e4e}
+.op-card details {border-top:1px solid #e7ecf2;padding-top:12px}
+.op-card summary {cursor:pointer}
+.op-page small,.op-sub,.op-card details {font-size:13px;color:#596a82}
+.op-strip {padding:18px 22px;gap:20px;overflow-wrap:anywhere}
+.op-strip div {flex:1 1 126px}
+.op-strip strong {display:block;font-size:21px;margin-top:5px;font-weight:600;font-variant-numeric:tabular-nums}
+.op-page select,.op-page input,.op-page textarea {max-width:100%;padding:9px;border:1px solid #d3dce8;border-radius:9px;background:white}
+.op-page input,.op-page textarea {display:block;width:100%;margin-bottom:10px}
+.op-page progress {display:block;width:74px;height:6px;accent-color:#365ec3}
+.op-page .table-scroll {overflow:auto}
+.op-page .platform-table td:first-child {min-width:135px;width:auto}
+.op-page .platform-table small {overflow-wrap:anywhere;max-width:420px;white-space:normal}
+.op-mix {gap:4px;min-width:175px}
+.op-page [role=alert] {color:#a22}

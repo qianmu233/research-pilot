@@ -1,0 +1,74 @@
+{
+  "mcp": {
+    "child_exit_code": 37,
+    "before": {
+      "status": "interrupted",
+      "phase": "interrupted",
+      "trace": [
+        "mcp_supervisor",
+        "mcp_dispatch:1"
+      ],
+      "external_calls": [
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:32:57.616866+00:00",
+          "status": "completed"
+        }
+      ],
+      "model_calls": 0,
+      "skill": "business-analysis"
+    },
+    "after": {
+      "status": "completed",
+      "phase": "complete",
+      "trace": [
+        "mcp_supervisor",
+        "mcp_dispatch:1",
+        "mcp_report"
+      ],
+      "external_calls": [
+        {
+          "kind": "mcp",
+          "name": "query_sales",
+          "started_at": "2026-12-10T04:32:57.616866+00:00",
+          "status": "completed"
+        }
+      ],
+      "model_calls": 0,
+      "skill": "business-analysis"
+    }
+  },
+  "sandbox": {
+    "child_exit_code": 37,
+    "before": {
+      "status": "interrupted",
+      "phase": "interrupted",
+      "trace": [
+        "sandbox_supervisor"
+      ],
+      "external_calls": [],
+      "model_calls": 0,
+      "skill": "data-analysis"
+    },
+    "after": {
+      "status": "completed",
+      "phase": "complete",
+      "trace": [
+        "sandbox_supervisor",
+        "sandbox_worker",
+        "sandbox_report"
+      ],
+      "external_calls": [
+        {
+          "kind": "sandbox",
+          "name": "analyze_table",
+          "started_at": "2026-12-10T04:33:04.630423+00:00",
+          "status": "completed"
+        }
+      ],
+      "model_calls": 0,
+      "skill": "data-analysis"
+    }
+  }
+}

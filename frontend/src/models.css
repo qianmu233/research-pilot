@@ -1,0 +1,19 @@
+.registry.picker .pop{width:min(350px,80vw);max-height:72vh;overflow:auto}
+.registry h4{font-size:12px;color:var(--dim);padding:10px 14px 4px}
+.registry span,.modelhub strong{overflow-wrap:anywhere}
+.registry>button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(55vw,360px)}
+.modelhub{max-width:900px;margin:4vh auto;padding:12px;color:#20282f;font-size:14px}
+.modelhub header,.modelrow,.modelhub button,.modelhub h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.modelhub header{justify-content:space-between;margin-bottom:15px}
+.modelhub h1{font-size:26px;font-weight:650}
+.modelhub h2{font-size:17px;font-weight:600}
+.modelhub p,.modelhub small{color:#61707a;font-size:13px;margin:6px 0}
+.modelhub article{border:1px solid #dfe5e8;border-radius:18px;background:white;padding:22px;margin:18px 0}
+.modelrow{padding:16px 0 10px;border-top:1px solid #edf0f2}
+.modelrow>div,.modelrow input{flex:1;min-width:160px}
+.modelhub button,.modelhub input{border:1px solid #d9e0e3;border-radius:9px;padding:8px 13px;font-size:13px}
+.modelhub button:disabled{opacity:.48}
+.modelhub button:hover:not(:disabled){background:#f1f5f6}
+.modelhub svg{width:17px;height:17px}
+.modelhub b{color:#126654;background:#ebf7f3;border-radius:8px;font-size:12px;font-weight:500;padding:6px 10px}
+.modelhub a{text-decoration:underline}

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1664.7589375 978.7999999999998" width="1664.7589375" height="978.7999999999998" style="background:#ffffff">
+<style>text {font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif}</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="#007c73" stroke="#007c73" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="#007c73" stroke="#007c73" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Web" data-to="Api" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="216.17024999999998,384.5 216.17024999999998,404.5 295.14283333333333,404.5 295.14283333333333,424.5" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Bot" data-to="Bind" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="589.0183749999999,76.9 589.018375,116.9" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Bind" data-to="Queue" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="589.018375,153.8 589.018375,193.8" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Queue" data-to="Cards" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="589.018375,230.70000000000002 589.018375,250.70000000000005 423.42824999999993,250.70000000000005 423.42824999999993,270.70000000000005" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Cards" data-to="SSO" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="423.42824999999993,307.6 423.42824999999993,347.6" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SSO" data-to="Api" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="423.42824999999993,384.5 423.42824999999993,404.5 295.14283333333333,404.5 295.14283333333333,424.5" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Api" data-to="Route" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="295.14283333333333,461.4 295.1428333333333,501.4" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Route" data-to="Chat" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="295.1428333333333,538.3 295.1428333333333,558.3 132.605,558.3 132.605,661.1999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Route" data-to="Direct" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="295.1428333333333,538.3 295.1428333333333,558.3 306.8643541666666,558.3 306.8643541666666,578.3" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Route" data-to="Graph" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="295.1428333333333,538.3 295.1428333333333,558.3 813.9865833333332,558.3 813.9865833333332,578.3" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Queue" data-to="Graph" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="589.018375,230.70000000000002 589.018375,250.70000000000005 813.9865833333332,250.70000000000005 813.9865833333332,578.3" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Skills" data-to="Graph" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="896.8134583333333,538.3 896.8134583333333,566.3 877.6408333333333,566.3 877.6408333333333,578.3" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Chat" data-to="Model" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="132.605,698.0999999999999 132.605,718.0999999999999 217.67193749999996,718.0999999999999 217.67193749999996,738.0999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Graph" data-to="Model" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="813.9865833333332,615.1999999999999 813.9865833333332,638.1999999999999 217.67193749999996,638.1999999999999 217.67193749999996,738.0999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Graph" data-to="Retail" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="813.9865833333332,615.1999999999999 813.9865833333332,638.1999999999999 1538.5759375,638.1999999999999 1538.5759375,738.0999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Retail" data-to="SQL" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1538.5759375,774.9999999999999 1538.5759375,793.9999999999999 409.2668958333333,793.9999999999999 409.2668958333333,812.9999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Direct" data-to="SQL" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="306.8643541666666,615.1999999999999 306.8643541666666,793.9999999999999 409.2668958333333,793.9999999999999 409.2668958333333,812.9999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SQL" data-to="Data" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="409.2668958333333,849.8999999999999 409.2668958333333,897.8999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Graph" data-to="Research" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="813.9865833333332,615.1999999999999 813.9865833333332,638.1999999999999 1420.5334375,638.1999999999999 1420.5334375,661.1999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Graph" data-to="ERP" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="813.9865833333332,615.1999999999999 813.9865833333332,638.1999999999999 1168.4449375000002,638.1999999999999 1168.4449375000002,738.0999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Graph" data-to="Files" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="813.9865833333332,615.1999999999999 813.9865833333332,638.1999999999999 917.8384375,638.1999999999999 917.8384375,738.0999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Graph" data-to="Check" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="813.9865833333332,615.1999999999999 813.9865833333332,638.1999999999999 674.2714374999999,638.1999999999999 674.2714374999999,661.1999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Graph" data-to="Report" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="813.9865833333332,615.1999999999999 813.9865833333332,638.1999999999999 552.2649375,638.1999999999999 552.2649375,738.0999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Chat" data-to="Store" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="132.605,698.0999999999999 132.605,718.0999999999999 146.19,718.0999999999999 146.19,812.9999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Report" data-to="Store" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="552.2649375,774.9999999999999 552.2649375,793.9999999999999 146.19,793.9999999999999 146.19,812.9999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Report" data-to="Review" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="552.2649375,774.9999999999999 552.2649375,793.9999999999999 627.6398958333333,793.9999999999999 627.6398958333333,812.9999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Review" data-to="Doc" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="627.6398958333333,849.8999999999999 627.6398958333333,897.8999999999999" fill="none" stroke="#627f84" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="Web" data-label="React · AI 聊天工作台" data-shape="rectangle">
+  <rect x="128.13475" y="347.6" width="176.07099999999997" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="216.17024999999998" y="366.05" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">React · AI 聊天工作台</text>
+</g>
+<g class="node" data-id="Api" data-label="FastAPI · 会话与 RBAC" data-shape="rectangle">
+  <rect x="203.40233333333336" y="424.5" width="183.48099999999997" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="295.14283333333333" y="442.95" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">FastAPI · 会话与 RBAC</text>
+</g>
+<g class="node" data-id="Bot" data-label="飞书机器人 · SDK 长连接" data-shape="rectangle">
+  <rect x="488.38587499999994" y="40" width="201.265" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="589.0183749999999" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">飞书机器人 · SDK 长连接</text>
+</g>
+<g class="node" data-id="Bind" data-label="身份绑定与群授权" data-shape="rectangle">
+  <rect x="508.763375" y="116.9" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="589.018375" y="135.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">身份绑定与群授权</text>
+</g>
+<g class="node" data-id="Queue" data-label="SQLite 事件去重与异步任务" data-shape="rectangle">
+  <rect x="480.234875" y="193.8" width="217.56699999999995" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="589.018375" y="212.25" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">SQLite 事件去重与异步任务</text>
+</g>
+<g class="node" data-id="Cards" data-label="受理与结果卡片" data-shape="rectangle">
+  <rect x="350.5832499999999" y="270.70000000000005" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="423.42824999999993" y="289.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">受理与结果卡片</text>
+</g>
+<g class="node" data-id="SSO" data-label="飞书 SSO · 一次性兑换" data-shape="rectangle">
+  <rect x="330.20574999999997" y="347.6" width="186.44499999999996" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="423.42824999999993" y="366.05" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">飞书 SSO · 一次性兑换</text>
+</g>
+<g class="node" data-id="Route" data-label="请求分流" data-shape="rectangle">
+  <rect x="244.5278333333333" y="501.4" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="295.1428333333333" y="519.85" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">请求分流</text>
+</g>
+<g class="node" data-id="Chat" data-label="普通多轮对话" data-shape="rectangle">
+  <rect x="67.16999999999999" y="661.1999999999999" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="132.605" y="679.65" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">普通多轮对话</text>
+</g>
+<g class="node" data-id="Direct" data-label="标准经营问数" data-shape="rectangle">
+  <rect x="241.4293541666666" y="578.3" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="306.8643541666666" y="596.75" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">标准经营问数</text>
+</g>
+<g class="node" data-id="Graph" data-label="LangGraph · Supervisor 与 Worker" data-shape="rectangle">
+  <rect x="686.6780833333332" y="578.3" width="254.617" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="813.9865833333332" y="596.75" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">LangGraph · Supervisor 与 Worker</text>
+</g>
+<g class="node" data-id="Skills" data-label="Agent Skills · 按需加载" data-shape="rectangle">
+  <rect x="805.8139583333333" y="501.4" width="181.999" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="896.8134583333333" y="519.85" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">Agent Skills · 按需加载</text>
+</g>
+<g class="node" data-id="Model" data-label="Ollama 或管理员云端模型" data-shape="rectangle">
+  <rect x="117.03943749999998" y="738.0999999999999" width="201.265" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="217.67193749999996" y="756.55" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">Ollama 或管理员云端模型</text>
+</g>
+<g class="node" data-id="Retail" data-label="经营复盘 · 分章并行" data-shape="rectangle">
+  <rect x="1452.3929375" y="738.0999999999999" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="1538.5759375" y="756.55" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">经营复盘 · 分章并行</text>
+</g>
+<g class="node" data-id="SQL" data-label="统一指标 · 只读 SQL" data-shape="rectangle">
+  <rect x="323.4543958333333" y="812.9999999999999" width="171.62499999999997" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="409.2668958333333" y="831.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">统一指标 · 只读 SQL</text>
+</g>
+<g class="node" data-id="Data" data-label="Online Retail II 快照" data-shape="rectangle">
+  <rect x="332.3463958333333" y="897.8999999999999" width="153.841" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="409.2668958333333" y="916.3499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">Online Retail II 快照</text>
+</g>
+<g class="node" data-id="Research" data-label="知识调研 · RAG 与引用校验" data-shape="rectangle">
+  <rect x="1312.4909375" y="661.1999999999999" width="216.08499999999998" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="1420.5334375" y="679.65" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">知识调研 · RAG 与引用校验</text>
+</g>
+<g class="node" data-id="ERP" data-label="ERP 分支 · Java MCP 只读工具" data-shape="rectangle">
+  <rect x="1050.3989375" y="738.0999999999999" width="236.09199999999996" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="1168.4449375000002" y="756.55" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">ERP 分支 · Java MCP 只读工具</text>
+</g>
+<g class="node" data-id="Files" data-label="文件分析 · Docker Sandbox" data-shape="rectangle">
+  <rect x="811.2779375" y="738.0999999999999" width="213.12099999999998" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="917.8384375" y="756.55" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">文件分析 · Docker Sandbox</text>
+</g>
+<g class="node" data-id="Check" data-label="SQLite Checkpoint · 任务恢复" data-shape="rectangle">
+  <rect x="563.2649375" y="661.1999999999999" width="222.013" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="674.2714374999999" y="679.65" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">SQLite Checkpoint · 任务恢复</text>
+</g>
+<g class="node" data-id="Report" data-label="经营与调研报告" data-shape="rectangle">
+  <rect x="479.41993749999995" y="738.0999999999999" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="552.2649375" y="756.55" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">经营与调研报告</text>
+</g>
+<g class="node" data-id="Store" data-label="SQLite · 分账号会话与任务" data-shape="rectangle">
+  <rect x="40" y="812.9999999999999" width="212.37999999999997" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="146.19" y="831.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">SQLite · 分账号会话与任务</text>
+</g>
+<g class="node" data-id="Review" data-label="工作台人工审批" data-shape="rectangle">
+  <rect x="554.7948958333333" y="812.9999999999999" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="627.6398958333333" y="831.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">工作台人工审批</text>
+</g>
+<g class="node" data-id="Doc" data-label="飞书 CLI · 云文档与 Base 登记" data-shape="rectangle">
+  <rect x="512.1873958333333" y="897.8999999999999" width="230.905" height="36.900000000000006" rx="0" ry="0" fill="#f1faf9" stroke="#6c9694" stroke-width="0.75" />
+  <text x="627.6398958333333" y="916.3499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#122f38" dy="4.55">飞书 CLI · 云文档与 Base 登记</text>
+</g>
+</svg>

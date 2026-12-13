@@ -1,0 +1,18 @@
+{
+  "task_status": "completed",
+  "delivery_status": "completed",
+  "states": [
+    "prepared",
+    "confirmed_doc",
+    "document_verified",
+    "record_verified"
+  ],
+  "doc_attempts": 1,
+  "base_attempts": 1,
+  "unique_target_document": true,
+  "remote_revision": 7,
+  "visible_text_matches": true,
+  "base_fields_match": true,
+  "base_field_count": 7,
+  "base_task_and_operation_unique": true
+}

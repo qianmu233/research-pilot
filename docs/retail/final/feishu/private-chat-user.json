@@ -1,0 +1,28 @@
+{
+  "environment": "Feishu test tenant and the live local service",
+  "channel": "private_chat",
+  "account_role": "USER",
+  "account_enabled": true,
+  "question": "查询2011年11月的净销售额和有效订单数",
+  "period": {
+    "inclusive_start": "2011-11-01",
+    "exclusive_end": "2011-12-01"
+  },
+  "observed_client": {
+    "acknowledgement": true,
+    "result_card": true
+  },
+  "inbox_events_for_owner": 1,
+  "inbox_state": "done",
+  "event_body_cleared_after_completion": true,
+  "tasks_for_owner": 1,
+  "task_state": "completed",
+  "absent_from_admin_task_store": true,
+  "skill": "retail-sales",
+  "model_calls": 0,
+  "trace_entries": 5,
+  "sales": {
+    "net_gbp": "1456145.80",
+    "effective_orders": 2769
+  }
+}

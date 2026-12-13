@@ -1,0 +1,55 @@
+relevant_title	english_query	chinese_query	anchor
+Apache Kafka Configuration	In Kafka 4.0 how do per-broker and cluster-wide dynamic updates differ from read-only settings?	Kafka 4.0 的 broker 动态配置中，哪些能对单节点或整个集群修改，哪些必须重启？	May be updated dynamically for each broker
+Apache Kafka config streams	Two Kafka Streams deployments would otherwise share an identity. Which application setting separates them?	同一 Kafka 集群中运行两套 Streams 应用时，哪个配置用于区分应用身份？	APPLICATION_ID_CONFIG
+Apache Kafka memory mgmt	When a Kafka Streams KTable caches results, what triggers a flush before the next downstream node?	Kafka Streams 的 KTable 做聚合缓存时，提交周期与缓存压力哪个先触发写出？	commit.interval.ms
+Apache Kafka testing	How can a Kafka Streams topology be exercised with records in a unit test without a running Kafka broker?	没有 Kafka broker 的单元测试里，怎样给 Streams 拓扑送入测试记录并读取结果？	TopologyTestDriver
+RocketMQ Cluster Deployment	What does the RocketMQ 2m-2s-async deployment example describe?	RocketMQ 部署示例里的 2 主 2 从异步复制对应哪一种部署布局？	2m-2s-async
+RocketMQ Scheduled Messages	How does the legacy RocketMQ Java example set the delay level on an individual scheduled message?	旧版 RocketMQ 的 Java 示例如何给单条定时消息指定延迟级别？	setDelayTimeLevel(3)
+RocketMQ Producer Best Practices	When RocketMQ uses synchronous disk flushing, can a send status report that flushing timed out?	RocketMQ 生产端遇到同步刷盘超时时，发送状态应如何理解？	doesn't finish flushing the disk
+RabbitMQ Consumers	How does RabbitMQ let only one consumer receive deliveries while another waits to take over?	RabbitMQ 要让一个消费者收消息、其他消费者待命接替，如何配置消费方式？	single active consumer
+RabbitMQ Queues	What happens to an exclusive RabbitMQ queue when its declaring connection closes?	RabbitMQ 声明的排他队列在客户端断开后是否会自动删除？	the queue will be deleted when that connection closes
+RabbitMQ Reliability Guide	How does RabbitMQ detect silent unresponsive peers sooner than normal TCP failure detection?	RabbitMQ 如何提前发现连接对端失联，而不用一直等 TCP 判定超时？	Heartbeats also defend
+Redis XREADGROUP	What is the effect of NOACK on pending-entry tracking when reading a Redis stream as a group consumer?	通过 Redis XREADGROUP 消费时，启用 NOACK 会怎样影响消费组的待确认记录？	NOACK
+Redis Transactions	How does Redis prevent EXEC from applying a transaction after another client modifies a watched key?	Redis 事务中有其他客户端改了被 WATCH 的键，这次 EXEC 会按什么规则执行？	at least one watched key is modified
+Redis Replication	What two pieces of replication state let Redis decide whether a replica can resume after disconnection?	Redis 副本断线重连后，主节点凭什么复制状态信息判断能否做部分重同步？	Replication ID, offset
+Redis Sentinel	What does the quorum argument in a Redis Sentinel monitor entry control during failure detection?	Redis Sentinel 的 monitor 配置中，quorum 对判定主节点故障有什么作用？	sentinel monitor <master-name> <ip> <port> <quorum>
+Docker context	How can a large directory be kept out of the Docker build context before it reaches the builder?	构建 Docker 镜像时，如何在传给构建器之前排除一个很大的目录？	You can use a `.dockerignore` file to exclude files
+Docker configure	How do I create a Buildx builder that reads a custom BuildKit daemon configuration?	创建 Docker Buildx 构建器时，怎样指定自定义 BuildKit 守护进程配置？	--buildkitd-config /etc/buildkitd.toml
+Docker envvars precedence	If Compose service environment and docker compose run -e both set the same variable, which value wins?	Docker Compose 配置的环境变量和命令行 run -e 冲突时，容器取哪个值？	Set using `docker compose run -e`
+Docker file watch	Which Compose Watch action copies changes into a container and restarts it without rebuilding the image?	Docker Compose 监听配置文件变化时，怎样同步文件并重启容器而不重建镜像？	Compose synchronizes your changes with the service containers and restarts them
+Docker profiles	How can a CI shell turn on a named Docker Compose profile through an environment variable?	CI 脚本怎样通过环境变量开启某个 Docker Compose profile？	COMPOSE_PROFILES=debug docker compose up
+FastAPI Async Tests	Why should an async pytest function call HTTPX directly instead of using FastAPI TestClient?	FastAPI 测试需要同时 await 数据库查询与 HTTP 请求，为什么不能继续用同步 TestClient？	we can no longer use the `TestClient` inside our test functions
+FastAPI behind a proxy (advanced)	Which ASGI setting tells FastAPI that a reverse proxy removed a URL prefix before forwarding requests?	反向代理去掉请求的路径前缀再转发，FastAPI 应设置哪个 ASGI 参数？	The `root_path` is a mechanism provided by the ASGI specification
+FastAPI advanced dependencies (advanced)	How can a configurable instance be used as a dependency that FastAPI calls for each request?	FastAPI 怎样把一个实例用作依赖，分别为不同路由传入它的配置？	we declare a method `__call__`
+FastAPI additional responses (advanced)	How can a FastAPI operation add extra OpenAPI metadata for its existing response model and status code?	FastAPI 接口已声明响应模型和状态码，如何继续给同一个响应补充 OpenAPI 元数据？	including the `response_model`, `status_code`, and `responses` parameters
+FastAPI testing dependencies (advanced)	During FastAPI tests how can I replace one dependency and clear the replacement once the test ends?	FastAPI 测试里怎样临时替换依赖，并在结束时清空这些替换？	app.dependency_overrides
+LangChain Structured Output	When a model supports enforcing an output schema itself, which structured-output strategy does LangChain use?	模型服务端原生支持结构化输出时，LangChain 应选哪种 schema 输出策略？	Uses provider-native structured output
+LangChain Tools	How does a LangChain tool receive injected runtime information without adding it to the user-visible model schema?	LangChain 工具需要获取运行上下文，但不想让模型自行填写上下文参数，应使用什么入口？	ToolRuntime
+LangChain Multi-Agent	Which LangChain coordination pattern treats specialist agents as tools and routes decisions through a main agent?	LangChain 中要让主 Agent 统一调度，把专家 Agent 当作工具调用，对应哪种多智能体模式？	A main agent coordinates subagents as tools
+LangGraph functional api	Which decorator defines the main function of a LangGraph Functional API workflow and handles its execution flow?	LangGraph Functional API 用哪个装饰器声明工作流入口并管理执行流程？	Marks a function as the starting point of a workflow
+LangGraph memory	Where does LangGraph keep long-term memories that must remain available across different conversation threads?	LangGraph 中希望用户偏好可跨线程读取，文档推荐把这种长期记忆放在哪类存储？	shared _across_ conversational threads
+LangGraph subgraph	What does LangGraph recommend when a parent graph and a subgraph share state keys?	LangGraph 主图和子图具有相同状态键时，应怎样将子图纳入主图？	parent and subgraph have **shared state keys**
+LangGraph pregel	In the LangGraph Pregel runtime, how are actors chosen for the next step based on channel updates?	LangGraph Pregel 每轮怎样根据上一轮更新的频道确定本轮需要执行的 actor？	select the **actors** that subscribe to channels updated in the previous step
+Spring AI anthropic chat	Which Spring AI Anthropic property limits the number of tokens generated for a chat completion?	Spring AI 集成 Anthropic 时，哪个对话配置用来限制生成的最大 Token 数？	spring.ai.anthropic.chat.options.max-tokens
+Spring AI azure openai embeddings	How does the Spring AI Azure OpenAI embeddings guide describe endpoint-only authentication with Microsoft Entra ID?	Spring AI 的 Azure OpenAI 向量接口要用 Microsoft Entra ID 免密认证，配置 endpoint 与 key 有什么要求？	For keyless authentication using Microsoft Entra ID
+Spring AI onnx	How does Spring AI load an ONNX model and tokenizer locally to compute text embeddings?	Spring AI 不调用云模型时，如何从导出的 ONNX 模型和分词器文件加载本地文本向量模型？	setTokenizerResource(tokenizerJsonUri)
+Spring AI mcp client boot starter docs	Can the Spring AI MCP client starter connect to a local stdio server and remote SSE servers at the same time?	Spring AI 的 MCP 客户端 starter 能否同时连接本地进程的 STDIO 和远端的 SSE 服务？	starter connects simultaneously to one or more MCP servers
+Spring Boot testcontainers	How can a Spring Boot test obtain the connection details of a Testcontainers service automatically?	Spring Boot 测试启动 Testcontainers 后，怎样让应用自动拿到该服务的连接信息？	service.connection.ServiceConnection
+Spring Boot quartz	Which Spring Boot Quartz configuration switches from in-memory jobs to a JDBC-backed job store?	Spring Boot 集成 Quartz 时，任务要写入数据库而不是内存，应改哪个存储选项？	spring.quartz.job-store-type
+Spring Boot checkpoint restore	How does CRaC checkpoint and restore work for a Spring Boot application on a compatible JDK?	Spring Boot 要借助兼容 JDK 保存并恢复应用进程状态，CRaC 的运行原理是什么？	Coordinated Restore at Checkpoint
+Spring Boot internationalization	What default resource bundle file must exist for Spring Boot message-source auto-configuration to take effect?	Spring Boot 自动配置国际化消息源时，缺少哪个默认资源文件会导致不生效？	messages.properties
+Spring Boot logging	Which Logback configuration filename does Spring Boot recommend for using Boot-specific configuration features?	Spring Boot 想使用自己的日志配置扩展，Logback 应选用哪种带 spring 后缀的配置文件？	logback-spring.xml
+vLLM Optimization and Tuning	With vLLM chunked prefill enabled, how does the batch token budget affect when prefill can follow decode?	vLLM 开启分块预填充后，解码请求怎样获得优先级，剩余批次 Token 怎么分给 prefill？	it schedules pending prefills
+vLLM Docker Deployment	What IPC option do the official vLLM Docker commands use when starting the model server?	用官方 vLLM 镜像启动推理服务时，Docker 进程间通信应该传哪个选项？	--ipc=host
+vLLM nginx	Which balancing method does the vLLM example configure for Nginx to distribute requests across engines?	多个 vLLM 推理后端前面的 Nginx 示例用了什么负载均衡算法？	least_conn;
+vLLM data parallel deployment	How can vLLM combine four data-parallel replicas with tensor parallelism of two at launch?	启动 vLLM 时若要四路数据并行、每路使用双卡张量并行，如何设置两个参数？	--data-parallel-size=4 --tensor-parallel-size=2
+SGLang Attention Backends	Which backend handles prefill when SGLang's TRTLLM MLA path can only decode?	SGLang 的 TRTLLM MLA 只实现 decode 时，prefill 会回退到哪个注意力后端？	it falls back to FlashInfer MLA backend
+SGLang Quantization	Should the SGLang server enable online quantization when the checkpoint is already quantized?	用 SGLang 加载预量化的权重时，还需要打开在线 quantization 参数吗？	do not add `--quantization`
+SGLang hyperparameter tuning	Which SGLang launch setting changes the memory reserved for model weights and the KV cache pool?	SGLang 中想调整模型权重和 KV 缓存池占用的静态显存比例，应调哪个参数？	first two components
+Ollama template	What prompt template is used by default when a model is imported into Ollama without a custom template?	Ollama 导入模型时若没有自定义模板，用户输入默认如何送入模型？	user inputs are sent verbatim to the LLM
+Ollama import	What goes in the Ollama Modelfile when attaching a Safetensors adapter to the same base model used in fine tuning?	Ollama 导入 Safetensors 微调适配器时，Modelfile 怎么指定原始基座和适配器？	points to the directory with your Safetensors adapter
+Ollama OpenAI Compatibility	Which local URL can an OpenAI-compatible client call for Ollama chat completions?	使用 OpenAI 兼容客户端请求 Ollama 的本地聊天补全时，该访问哪个路由？	localhost:11434/v1/chat/completions
+Milvus Operational FAQ	In the archived Milvus 2.0 FAQ, does changing a config file require restarting the Docker service?	旧版 Milvus 2.0 运维 FAQ 中，变更配置文件后是否要重启容器才能生效？	You must restart Milvus Docker for configuration file changes to take effect
+Milvus configuration cluster basic	Which Milvus cluster settings change logging verbosity and the directory used to write log files?	旧版 Milvus 集群要调整日志级别和本地存储目录，milvus.yaml 里的参数叫什么？	log.file.rootPath
+	Which Terraform 1.10 S3 backend setting enables native lock files without DynamoDB?	Terraform 1.10 的 S3 Backend 中，哪个属性可以不用 DynamoDB 而启用原生锁文件？	-
+	Which OpenTelemetry Collector tail sampling policy decides on spans by their trace's elapsed time?	OpenTelemetry Collector 尾部采样时，哪个策略按整条 Trace 的持续时间决定是否保留？	-

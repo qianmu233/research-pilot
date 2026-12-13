@@ -1,0 +1,2350 @@
+{
+  "projects": [
+    {
+      "repository": "spring-projects/spring-boot",
+      "version": "3.5.0",
+      "category": "Java backend",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE.txt",
+      "documents": [
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/external-config.adoc",
+          "title": "Spring Boot Externalized Configuration"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/profiles.adoc",
+          "title": "Spring Boot Profiles"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/task-execution-and-scheduling.adoc",
+          "title": "Spring Boot Task Execution and Scheduling"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/graceful-shutdown.adoc",
+          "title": "Spring Boot Graceful Shutdown"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/endpoints.adoc",
+          "title": "Spring Boot Actuator Endpoints"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/metrics.adoc",
+          "title": "Spring Boot Actuator Metrics"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/observability.adoc",
+          "title": "Spring Boot Observability"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/data/sql.adoc",
+          "title": "Spring Boot SQL Databases"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/kafka.adoc",
+          "title": "Spring Boot Apache Kafka"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/amqp.adoc",
+          "title": "Spring Boot AMQP RabbitMQ"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/spring-security.adoc",
+          "title": "Spring Boot spring security"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/servlet.adoc",
+          "title": "Spring Boot servlet"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/reactive.adoc",
+          "title": "Spring Boot reactive"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/devtools.adoc",
+          "title": "Spring Boot devtools"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/testcontainers.adoc",
+          "title": "Spring Boot testcontainers"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/spring-boot-applications.adoc",
+          "title": "Spring Boot spring boot applications"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/pulsar.adoc",
+          "title": "Spring Boot pulsar"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/rest-client.adoc",
+          "title": "Spring Boot rest client"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/caching.adoc",
+          "title": "Spring Boot caching"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/spring-application.adoc",
+          "title": "Spring Boot spring application"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/logging.adoc",
+          "title": "Spring Boot logging"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/developing-auto-configuration.adoc",
+          "title": "Spring Boot developing auto configuration"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/dev-services.adoc",
+          "title": "Spring Boot dev services"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/data/nosql.adoc",
+          "title": "Spring Boot nosql"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/native-image/advanced-topics.adoc",
+          "title": "Spring Boot advanced topics"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/kotlin.adoc",
+          "title": "Spring Boot kotlin"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/jms.adoc",
+          "title": "Spring Boot jms"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/tracing.adoc",
+          "title": "Spring Boot tracing"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/native-image/introducing-graalvm-native-images.adoc",
+          "title": "Spring Boot introducing graalvm native images"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/spring-graphql.adoc",
+          "title": "Spring Boot spring graphql"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/ssl.adoc",
+          "title": "Spring Boot ssl"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/build-systems.adoc",
+          "title": "Spring Boot build systems"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/monitoring.adoc",
+          "title": "Spring Boot monitoring"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/test-utilities.adoc",
+          "title": "Spring Boot test utilities"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/container-images/dockerfiles.adoc",
+          "title": "Spring Boot dockerfiles"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/rsocket.adoc",
+          "title": "Spring Boot rsocket"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/json.adoc",
+          "title": "Spring Boot json"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/quartz.adoc",
+          "title": "Spring Boot quartz"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/running-your-application.adoc",
+          "title": "Spring Boot running your application"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/auto-configuration.adoc",
+          "title": "Spring Boot auto configuration"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/jta.adoc",
+          "title": "Spring Boot jta"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/structuring-your-code.adoc",
+          "title": "Spring Boot structuring your code"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/jmx.adoc",
+          "title": "Spring Boot jmx"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/container-images/efficient-images.adoc",
+          "title": "Spring Boot efficient images"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/messaging/spring-integration.adoc",
+          "title": "Spring Boot spring integration"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/using-the-springbootapplication-annotation.adoc",
+          "title": "Spring Boot using the springbootapplication annotation"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/cloud-foundry.adoc",
+          "title": "Spring Boot cloud foundry"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/hazelcast.adoc",
+          "title": "Spring Boot hazelcast"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/spring-session.adoc",
+          "title": "Spring Boot spring session"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/loggers.adoc",
+          "title": "Spring Boot loggers"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/class-data-sharing.adoc",
+          "title": "Spring Boot class data sharing"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/webservices.adoc",
+          "title": "Spring Boot webservices"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/checkpoint-restore.adoc",
+          "title": "Spring Boot checkpoint restore"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/web/spring-hateoas.adoc",
+          "title": "Spring Boot spring hateoas"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/configuration-classes.adoc",
+          "title": "Spring Boot configuration classes"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/container-images/cloud-native-buildpacks.adoc",
+          "title": "Spring Boot cloud native buildpacks"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/auditing.adoc",
+          "title": "Spring Boot auditing"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/using/spring-beans-and-dependency-injection.adoc",
+          "title": "Spring Boot spring beans and dependency injection"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/aot.adoc",
+          "title": "Spring Boot aot"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/validation.adoc",
+          "title": "Spring Boot validation"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/process-monitoring.adoc",
+          "title": "Spring Boot process monitoring"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/email.adoc",
+          "title": "Spring Boot email"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/packaging/efficient.adoc",
+          "title": "Spring Boot efficient"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/internationalization.adoc",
+          "title": "Spring Boot internationalization"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/http-exchanges.adoc",
+          "title": "Spring Boot http exchanges"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/test-scope-dependencies.adoc",
+          "title": "Spring Boot test scope dependencies"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/spring-applications.adoc",
+          "title": "Spring Boot spring applications"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/enabling.adoc",
+          "title": "Spring Boot enabling"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/how-to/pages/webserver.adoc",
+          "title": "Spring Boot webserver"
+        },
+        {
+          "path": "spring-boot-project/spring-boot-docs/src/docs/antora/modules/how-to/pages/spring-mvc.adoc",
+          "title": "Spring Boot spring mvc"
+        }
+      ],
+      "revision": "8c2d6453243f319accaef7a190ff8ddf89f482a2"
+    },
+    {
+      "repository": "spring-projects/spring-ai",
+      "version": "1.0.0",
+      "category": "Agent and RAG frameworks",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE.txt",
+      "documents": [
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.adoc",
+          "title": "Spring AI ChatClient"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc",
+          "title": "Spring AI Chat Memory"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/advisors.adoc",
+          "title": "Spring AI Advisors"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/etl-pipeline.adoc",
+          "title": "Spring AI ETL Pipeline"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/retrieval-augmented-generation.adoc",
+          "title": "Spring AI Retrieval Augmented Generation"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output-converter.adoc",
+          "title": "Spring AI Structured Output Converter"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc",
+          "title": "Spring AI Tool Calling"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/pgvector.adoc",
+          "title": "Spring AI PgVector"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/milvus.adoc",
+          "title": "Spring AI Milvus"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/elasticsearch.adoc",
+          "title": "Spring AI Elasticsearch"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrade-notes.adoc",
+          "title": "Spring AI upgrade notes"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/concepts.adoc",
+          "title": "Spring AI concepts"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc",
+          "title": "Spring AI vectordbs"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/prompt.adoc",
+          "title": "Spring AI prompt"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/mcp/mcp-server-boot-starter-docs.adoc",
+          "title": "Spring AI mcp server boot starter docs"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/ollama-embeddings.adoc",
+          "title": "Spring AI ollama embeddings"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/vertexai-gemini-chat.adoc",
+          "title": "Spring AI vertexai gemini chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/prompt-engineering-patterns.adoc",
+          "title": "Spring AI prompt engineering patterns"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/openai-chat.adoc",
+          "title": "Spring AI openai chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/ollama-chat.adoc",
+          "title": "Spring AI ollama chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/nvidia-chat.adoc",
+          "title": "Spring AI nvidia chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/mistralai-chat.adoc",
+          "title": "Spring AI mistralai chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/minimax-chat.adoc",
+          "title": "Spring AI minimax chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/groq-chat.adoc",
+          "title": "Spring AI groq chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/deepseek-chat.adoc",
+          "title": "Spring AI deepseek chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/azure-openai-chat.adoc",
+          "title": "Spring AI azure openai chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/anthropic-chat.adoc",
+          "title": "Spring AI anthropic chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/dmr-chat.adoc",
+          "title": "Spring AI dmr chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/bedrock-converse.adoc",
+          "title": "Spring AI bedrock converse"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/zhipuai-chat.adoc",
+          "title": "Spring AI zhipuai chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/perplexity-chat.adoc",
+          "title": "Spring AI perplexity chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/mcp/mcp-client-boot-starter-docs.adoc",
+          "title": "Spring AI mcp client boot starter docs"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/apache-cassandra.adoc",
+          "title": "Spring AI apache cassandra"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/hana.adoc",
+          "title": "Spring AI hana"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/opensearch.adoc",
+          "title": "Spring AI opensearch"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/couchbase.adoc",
+          "title": "Spring AI couchbase"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/openai-embeddings.adoc",
+          "title": "Spring AI openai embeddings"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatmodel.adoc",
+          "title": "Spring AI chatmodel"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/bedrock-cohere-embedding.adoc",
+          "title": "Spring AI bedrock cohere embedding"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/azure-openai-embeddings.adoc",
+          "title": "Spring AI azure openai embeddings"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/effective-agents.adoc",
+          "title": "Spring AI effective agents"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/bedrock-titan-embedding.adoc",
+          "title": "Spring AI bedrock titan embedding"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/onnx.adoc",
+          "title": "Spring AI onnx"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/neo4j.adoc",
+          "title": "Spring AI neo4j"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/oci-genai/cohere-chat.adoc",
+          "title": "Spring AI cohere chat"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/chroma.adoc",
+          "title": "Spring AI chroma"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/mistralai-embeddings.adoc",
+          "title": "Spring AI mistralai embeddings"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/azure-cosmos-db.adoc",
+          "title": "Spring AI azure cosmos db"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/mongodb.adoc",
+          "title": "Spring AI mongodb"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/zhipuai-embeddings.adoc",
+          "title": "Spring AI zhipuai embeddings"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/mariadb.adoc",
+          "title": "Spring AI mariadb"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/weaviate.adoc",
+          "title": "Spring AI weaviate"
+        },
+        {
+          "path": "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings/minimax-embeddings.adoc",
+          "title": "Spring AI minimax embeddings"
+        }
+      ],
+      "revision": "fcd2803f36f35939c20ed152c9c1b0863fa35dcf"
+    },
+    {
+      "repository": "apache/kafka",
+      "version": "4.0.0",
+      "category": "Messaging",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/design.html",
+          "title": "Apache Kafka Design"
+        },
+        {
+          "path": "docs/configuration.html",
+          "title": "Apache Kafka Configuration"
+        },
+        {
+          "path": "docs/ops.html",
+          "title": "Apache Kafka Operations"
+        },
+        {
+          "path": "docs/introduction.html",
+          "title": "Apache Kafka Introduction"
+        },
+        {
+          "path": "docs/security.html",
+          "title": "Apache Kafka Security"
+        },
+        {
+          "path": "docs/connect.html",
+          "title": "Apache Kafka Connect"
+        },
+        {
+          "path": "docs/documentation/zk2kraft.html",
+          "title": "Kafka ZooKeeper to KRaft Migration"
+        },
+        {
+          "path": "docs/upgrade.html",
+          "title": "Apache Kafka upgrade"
+        },
+        {
+          "path": "docs/quickstart.html",
+          "title": "Apache Kafka quickstart"
+        },
+        {
+          "path": "docs/protocol.html",
+          "title": "Apache Kafka protocol"
+        },
+        {
+          "path": "docs/implementation.html",
+          "title": "Apache Kafka implementation"
+        },
+        {
+          "path": "docs/streams/tutorial.html",
+          "title": "Apache Kafka tutorial"
+        },
+        {
+          "path": "docs/streams/quickstart.html",
+          "title": "Apache Kafka quickstart (streams)"
+        },
+        {
+          "path": "docs/streams/core-concepts.html",
+          "title": "Apache Kafka core concepts"
+        },
+        {
+          "path": "docs/streams/architecture.html",
+          "title": "Apache Kafka architecture"
+        },
+        {
+          "path": "docs/streams/developer-guide/write-streams.html",
+          "title": "Apache Kafka write streams"
+        },
+        {
+          "path": "docs/streams/developer-guide/testing.html",
+          "title": "Apache Kafka testing"
+        },
+        {
+          "path": "docs/streams/developer-guide/running-app.html",
+          "title": "Apache Kafka running app"
+        },
+        {
+          "path": "docs/streams/developer-guide/processor-api.html",
+          "title": "Apache Kafka processor api"
+        },
+        {
+          "path": "docs/streams/developer-guide/memory-mgmt.html",
+          "title": "Apache Kafka memory mgmt"
+        },
+        {
+          "path": "docs/streams/developer-guide/interactive-queries.html",
+          "title": "Apache Kafka interactive queries"
+        },
+        {
+          "path": "docs/streams/developer-guide/dsl-topology-naming.html",
+          "title": "Apache Kafka dsl topology naming"
+        },
+        {
+          "path": "docs/streams/developer-guide/datatypes.html",
+          "title": "Apache Kafka datatypes"
+        },
+        {
+          "path": "docs/streams/developer-guide/config-streams.html",
+          "title": "Apache Kafka config streams"
+        }
+      ],
+      "revision": "985bc99521dd22bbf620591b8db8613c54f596b2"
+    },
+    {
+      "repository": "apache/rocketmq-site",
+      "version": "Legacy docs snapshot, release unspecified",
+      "category": "Messaging",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE.txt",
+      "documents": [
+        {
+          "path": "_docs/03-core-concept.md",
+          "title": "RocketMQ Core Concepts"
+        },
+        {
+          "path": "_docs/05-cluster-deployment.md",
+          "title": "RocketMQ Cluster Deployment"
+        },
+        {
+          "path": "_docs/15-order-message-example .md",
+          "title": "RocketMQ Ordered Messages"
+        },
+        {
+          "path": "_docs/16-rmq-architecture.md",
+          "title": "RocketMQ Architecture"
+        },
+        {
+          "path": "_docs/25-rmq-transaction-example.md",
+          "title": "RocketMQ Transactional Messages"
+        },
+        {
+          "path": "_docs/best-practice-broker.md",
+          "title": "RocketMQ Broker Best Practices"
+        },
+        {
+          "path": "_docs/best-practice-consumer.md",
+          "title": "RocketMQ Consumer Best Practices"
+        },
+        {
+          "path": "_docs/best-practice-producer.md",
+          "title": "RocketMQ Producer Best Practices"
+        },
+        {
+          "path": "_docs/17-rmq-schedule-example.md",
+          "title": "RocketMQ Scheduled Messages"
+        },
+        {
+          "path": "_docs/10-download-releases.md",
+          "title": "RocketMQ 10 download releases"
+        },
+        {
+          "path": "_docs/08-release-manual.md",
+          "title": "RocketMQ 08 release manual"
+        },
+        {
+          "path": "_docs/24-how-to-contribute.md",
+          "title": "RocketMQ 24 how to contribute"
+        }
+      ],
+      "revision": "0e374b627d3dd97343fe1074cfd7878c2d01b42d"
+    },
+    {
+      "repository": "pgvector/pgvector",
+      "version": "0.8.1",
+      "category": "Vector retrieval",
+      "license": "PostgreSQL",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "README.md",
+          "title": "pgvector Reference"
+        }
+      ],
+      "revision": "778dacf20c07caf904557a88705142631818d8cb"
+    },
+    {
+      "repository": "milvus-io/milvus-docs",
+      "version": "Legacy docs snapshot, release unspecified",
+      "category": "Vector retrieval",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "site/en/about/overview.md",
+          "title": "Milvus Overview"
+        },
+        {
+          "path": "site/en/develop/expression.md",
+          "title": "Milvus Boolean Expressions"
+        },
+        {
+          "path": "site/en/develop/index.md",
+          "title": "Milvus Vector Indexes"
+        },
+        {
+          "path": "site/en/develop/metric.md",
+          "title": "Milvus Similarity Metrics"
+        },
+        {
+          "path": "site/en/getstarted/architecture_overview.md",
+          "title": "Milvus Architecture"
+        },
+        {
+          "path": "site/en/getstarted/cluster/install_cluster-helm.md",
+          "title": "Milvus Helm Cluster Deployment"
+        },
+        {
+          "path": "site/en/getstarted/standalone/install_standalone-docker.md",
+          "title": "Milvus Standalone Docker"
+        },
+        {
+          "path": "site/en/faq/operational_faq.md",
+          "title": "Milvus Operational FAQ"
+        },
+        {
+          "path": "site/en/getstarted/cluster/configuration_cluster-advanced.md",
+          "title": "Milvus configuration cluster advanced"
+        },
+        {
+          "path": "site/en/getstarted/standalone/configuration_standalone-advanced.md",
+          "title": "Milvus configuration standalone advanced"
+        },
+        {
+          "path": "site/en/faq/product_faq.md",
+          "title": "Milvus product faq"
+        },
+        {
+          "path": "site/en/getstarted/explore_pymilvus.md",
+          "title": "Milvus explore pymilvus"
+        },
+        {
+          "path": "site/en/getstarted/cluster/install_cluster-docker.md",
+          "title": "Milvus install cluster docker"
+        },
+        {
+          "path": "site/en/getstarted/standalone/install_standalone-helm.md",
+          "title": "Milvus install standalone helm"
+        },
+        {
+          "path": "site/en/faq/performance_faq.md",
+          "title": "Milvus performance faq"
+        },
+        {
+          "path": "site/en/getstarted/example_code.md",
+          "title": "Milvus example code"
+        },
+        {
+          "path": "site/en/getstarted/standalone/configuration_standalone-basic.md",
+          "title": "Milvus configuration standalone basic"
+        },
+        {
+          "path": "site/en/getstarted/cluster/configuration_cluster-basic.md",
+          "title": "Milvus configuration cluster basic"
+        },
+        {
+          "path": "site/en/faq/troubleshooting.md",
+          "title": "Milvus troubleshooting"
+        }
+      ],
+      "revision": "33bfaad4e8061dd15b66c04a5dcfe7abc0c17930"
+    },
+    {
+      "repository": "langchain-ai/langgraph",
+      "version": "1.0.0 documentation snapshot",
+      "category": "Agent and RAG frameworks",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/docs/agents/multi-agent.md",
+          "title": "LangGraph Multi-Agent"
+        },
+        {
+          "path": "docs/docs/concepts/durable_execution.md",
+          "title": "LangGraph Durable Execution"
+        },
+        {
+          "path": "docs/docs/concepts/persistence.md",
+          "title": "LangGraph Persistence"
+        },
+        {
+          "path": "docs/docs/concepts/streaming.md",
+          "title": "LangGraph Streaming"
+        },
+        {
+          "path": "docs/docs/concepts/time-travel.md",
+          "title": "LangGraph Time Travel"
+        },
+        {
+          "path": "docs/docs/how-tos/graph-api.md",
+          "title": "LangGraph Graph API"
+        },
+        {
+          "path": "docs/docs/how-tos/streaming.md",
+          "title": "LangGraph Streaming Guide"
+        },
+        {
+          "path": "docs/docs/tutorials/get-started/5-customize-state.md",
+          "title": "LangGraph Customize State"
+        },
+        {
+          "path": "docs/docs/tutorials/get-started/6-time-travel.md",
+          "title": "LangGraph Time Travel Tutorial"
+        },
+        {
+          "path": "docs/docs/concepts/pregel.md",
+          "title": "LangGraph pregel"
+        },
+        {
+          "path": "docs/docs/concepts/multi_agent.md",
+          "title": "LangGraph multi agent"
+        },
+        {
+          "path": "docs/docs/concepts/memory.md",
+          "title": "LangGraph memory"
+        },
+        {
+          "path": "docs/docs/concepts/low_level.md",
+          "title": "LangGraph low level"
+        },
+        {
+          "path": "docs/docs/concepts/functional_api.md",
+          "title": "LangGraph functional api"
+        },
+        {
+          "path": "docs/docs/concepts/auth.md",
+          "title": "LangGraph auth"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_data_plane.md",
+          "title": "LangGraph langgraph data plane"
+        },
+        {
+          "path": "docs/docs/concepts/agentic_concepts.md",
+          "title": "LangGraph agentic concepts"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_control_plane.md",
+          "title": "LangGraph langgraph control plane"
+        },
+        {
+          "path": "docs/docs/concepts/server-mcp.md",
+          "title": "LangGraph server mcp"
+        },
+        {
+          "path": "docs/docs/concepts/faq.md",
+          "title": "LangGraph faq"
+        },
+        {
+          "path": "docs/docs/concepts/application_structure.md",
+          "title": "LangGraph application structure"
+        },
+        {
+          "path": "docs/docs/concepts/subgraphs.md",
+          "title": "LangGraph subgraphs"
+        },
+        {
+          "path": "docs/docs/concepts/deployment_options.md",
+          "title": "LangGraph deployment options"
+        },
+        {
+          "path": "docs/docs/concepts/plans.md",
+          "title": "LangGraph plans"
+        },
+        {
+          "path": "docs/docs/concepts/template_applications.md",
+          "title": "LangGraph template applications"
+        },
+        {
+          "path": "docs/docs/concepts/tools.md",
+          "title": "LangGraph tools"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_platform.md",
+          "title": "LangGraph langgraph platform"
+        },
+        {
+          "path": "docs/docs/concepts/scalability_and_resilience.md",
+          "title": "LangGraph scalability and resilience"
+        },
+        {
+          "path": "docs/docs/concepts/human_in_the_loop.md",
+          "title": "LangGraph human in the loop"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_self_hosted_data_plane.md",
+          "title": "LangGraph langgraph self hosted data plane"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_server.md",
+          "title": "LangGraph langgraph server"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_cli.md",
+          "title": "LangGraph langgraph cli"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_self_hosted_control_plane.md",
+          "title": "LangGraph langgraph self hosted control plane"
+        },
+        {
+          "path": "docs/docs/concepts/assistants.md",
+          "title": "LangGraph assistants"
+        },
+        {
+          "path": "docs/docs/concepts/double_texting.md",
+          "title": "LangGraph double texting"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_cloud.md",
+          "title": "LangGraph langgraph cloud"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_studio.md",
+          "title": "LangGraph langgraph studio"
+        },
+        {
+          "path": "docs/docs/concepts/why-langgraph.md",
+          "title": "LangGraph why langgraph"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_components.md",
+          "title": "LangGraph langgraph components"
+        },
+        {
+          "path": "docs/docs/concepts/sdk.md",
+          "title": "LangGraph sdk"
+        },
+        {
+          "path": "docs/docs/concepts/langgraph_standalone_container.md",
+          "title": "LangGraph langgraph standalone container"
+        },
+        {
+          "path": "docs/docs/tutorials/workflows.md",
+          "title": "LangGraph workflows"
+        },
+        {
+          "path": "docs/docs/how-tos/use-functional-api.md",
+          "title": "LangGraph use functional api"
+        },
+        {
+          "path": "docs/docs/how-tos/tool-calling.md",
+          "title": "LangGraph tool calling"
+        },
+        {
+          "path": "docs/docs/how-tos/subgraph.md",
+          "title": "LangGraph subgraph"
+        },
+        {
+          "path": "docs/docs/how-tos/multi_agent.md",
+          "title": "LangGraph multi agent (how-tos)"
+        },
+        {
+          "path": "docs/docs/agents/overview.md",
+          "title": "LangGraph overview"
+        }
+      ],
+      "revision": "c4144bb48f97e6afeaa002de318580cc41c19893"
+    },
+    {
+      "repository": "fastapi/fastapi",
+      "version": "0.115.12",
+      "category": "Python backend",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/en/docs/async.md",
+          "title": "FastAPI Concurrency and async"
+        },
+        {
+          "path": "docs/en/docs/advanced/async-tests.md",
+          "title": "FastAPI Async Tests"
+        },
+        {
+          "path": "docs/en/docs/advanced/events.md",
+          "title": "FastAPI Lifespan Events"
+        },
+        {
+          "path": "docs/en/docs/advanced/security/oauth2-scopes.md",
+          "title": "FastAPI OAuth2 Scopes"
+        },
+        {
+          "path": "docs/en/docs/tutorial/background-tasks.md",
+          "title": "FastAPI Background Tasks"
+        },
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "title": "FastAPI Handling Errors"
+        },
+        {
+          "path": "docs/en/docs/tutorial/response-model.md",
+          "title": "FastAPI Response Models"
+        },
+        {
+          "path": "docs/en/docs/tutorial/security/oauth2-jwt.md",
+          "title": "FastAPI OAuth2 with JWT"
+        },
+        {
+          "path": "docs/en/docs/tutorial/testing.md",
+          "title": "FastAPI Testing"
+        },
+        {
+          "path": "docs/zh/docs/async.md",
+          "title": "FastAPI ?????",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/background-tasks.md",
+          "title": "FastAPI ????",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/handling-errors.md",
+          "title": "FastAPI ????",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/settings.md",
+          "title": "FastAPI settings",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/security/oauth2-scopes.md",
+          "title": "FastAPI oauth2 scopes",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/behind-a-proxy.md",
+          "title": "FastAPI behind a proxy",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/generate-clients.md",
+          "title": "FastAPI generate clients",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/additional-responses.md",
+          "title": "FastAPI additional responses",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/custom-response.md",
+          "title": "FastAPI custom response",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/events.md",
+          "title": "FastAPI events",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/openapi-callbacks.md",
+          "title": "FastAPI openapi callbacks",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/websockets.md",
+          "title": "FastAPI websockets",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/security/http-basic-auth.md",
+          "title": "FastAPI http basic auth",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/async-tests.md",
+          "title": "FastAPI async tests",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/dataclasses.md",
+          "title": "FastAPI dataclasses",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/middleware.md",
+          "title": "FastAPI middleware",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/response-directly.md",
+          "title": "FastAPI response directly",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/openapi-webhooks.md",
+          "title": "FastAPI openapi webhooks",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/templates.md",
+          "title": "FastAPI templates",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/sub-applications.md",
+          "title": "FastAPI sub applications",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/response-cookies.md",
+          "title": "FastAPI response cookies",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/response-headers.md",
+          "title": "FastAPI response headers",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/using-request-directly.md",
+          "title": "FastAPI using request directly",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/advanced-dependencies.md",
+          "title": "FastAPI advanced dependencies",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/testing-dependencies.md",
+          "title": "FastAPI testing dependencies",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/path-operation-advanced-configuration.md",
+          "title": "FastAPI path operation advanced configuration",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/additional-status-codes.md",
+          "title": "FastAPI additional status codes",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/response-change-status-code.md",
+          "title": "FastAPI response change status code",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/advanced/wsgi.md",
+          "title": "FastAPI wsgi",
+          "language": "zh"
+        },
+        {
+          "path": "docs/en/docs/advanced/settings.md",
+          "title": "FastAPI settings (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/custom-response.md",
+          "title": "FastAPI custom response (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/behind-a-proxy.md",
+          "title": "FastAPI behind a proxy (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/generate-clients.md",
+          "title": "FastAPI generate clients (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/additional-responses.md",
+          "title": "FastAPI additional responses (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/openapi-callbacks.md",
+          "title": "FastAPI openapi callbacks (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/path-operation-advanced-configuration.md",
+          "title": "FastAPI path operation advanced configuration (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/websockets.md",
+          "title": "FastAPI websockets (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/security/http-basic-auth.md",
+          "title": "FastAPI http basic auth (security)"
+        },
+        {
+          "path": "docs/en/docs/advanced/middleware.md",
+          "title": "FastAPI middleware (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/dataclasses.md",
+          "title": "FastAPI dataclasses (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/templates.md",
+          "title": "FastAPI templates (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/response-directly.md",
+          "title": "FastAPI response directly (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/sub-applications.md",
+          "title": "FastAPI sub applications (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/openapi-webhooks.md",
+          "title": "FastAPI openapi webhooks (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/advanced-dependencies.md",
+          "title": "FastAPI advanced dependencies (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/using-request-directly.md",
+          "title": "FastAPI using request directly (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/testing-dependencies.md",
+          "title": "FastAPI testing dependencies (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/response-headers.md",
+          "title": "FastAPI response headers (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/response-cookies.md",
+          "title": "FastAPI response cookies (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/additional-status-codes.md",
+          "title": "FastAPI additional status codes (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/response-change-status-code.md",
+          "title": "FastAPI response change status code (advanced)"
+        },
+        {
+          "path": "docs/en/docs/advanced/wsgi.md",
+          "title": "FastAPI wsgi (advanced)"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/sql-databases.md",
+          "title": "FastAPI sql databases",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/bigger-applications.md",
+          "title": "FastAPI bigger applications",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/dependencies/dependencies-with-yield.md",
+          "title": "FastAPI dependencies with yield",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/first-steps.md",
+          "title": "FastAPI first steps",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/security/oauth2-jwt.md",
+          "title": "FastAPI oauth2 jwt",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/security/simple-oauth2.md",
+          "title": "FastAPI simple oauth2",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/query-params-str-validations.md",
+          "title": "FastAPI query params str validations",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/path-params.md",
+          "title": "FastAPI path params",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/security/first-steps.md",
+          "title": "FastAPI first steps (security)",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/response-model.md",
+          "title": "FastAPI response model",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/body-nested-models.md",
+          "title": "FastAPI body nested models",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/request-files.md",
+          "title": "FastAPI request files",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/testing.md",
+          "title": "FastAPI testing",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/extra-models.md",
+          "title": "FastAPI extra models",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/body.md",
+          "title": "FastAPI body",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/dependencies/classes-as-dependencies.md",
+          "title": "FastAPI classes as dependencies",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/body-multiple-params.md",
+          "title": "FastAPI body multiple params",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/path-params-numeric-validations.md",
+          "title": "FastAPI path params numeric validations",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/metadata.md",
+          "title": "FastAPI metadata",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/cors.md",
+          "title": "FastAPI cors",
+          "language": "zh"
+        },
+        {
+          "path": "docs/zh/docs/tutorial/query-params.md",
+          "title": "FastAPI query params",
+          "language": "zh"
+        }
+      ],
+      "revision": "628c34e0cae200564d191c95d7edea78c88c4b5e"
+    },
+    {
+      "repository": "vllm-project/vllm",
+      "version": "0.10.2",
+      "category": "LLM serving",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/configuration/conserving_memory.md",
+          "title": "vLLM Conserving Memory"
+        },
+        {
+          "path": "docs/configuration/optimization.md",
+          "title": "vLLM Optimization and Tuning"
+        },
+        {
+          "path": "docs/deployment/docker.md",
+          "title": "vLLM Docker Deployment"
+        },
+        {
+          "path": "docs/features/automatic_prefix_caching.md",
+          "title": "vLLM Automatic Prefix Caching"
+        },
+        {
+          "path": "docs/features/multimodal_inputs.md",
+          "title": "vLLM Multimodal Inputs"
+        },
+        {
+          "path": "docs/features/spec_decode.md",
+          "title": "vLLM Speculative Decoding"
+        },
+        {
+          "path": "docs/features/structured_outputs.md",
+          "title": "vLLM Structured Outputs"
+        },
+        {
+          "path": "docs/serving/openai_compatible_server.md",
+          "title": "vLLM OpenAI-Compatible Server"
+        },
+        {
+          "path": "docs/usage/metrics.md",
+          "title": "vLLM Metrics"
+        },
+        {
+          "path": "docs/usage/troubleshooting.md",
+          "title": "vLLM troubleshooting"
+        },
+        {
+          "path": "docs/features/tool_calling.md",
+          "title": "vLLM tool calling"
+        },
+        {
+          "path": "docs/features/lora.md",
+          "title": "vLLM lora"
+        },
+        {
+          "path": "docs/design/paged_attention.md",
+          "title": "vLLM paged attention"
+        },
+        {
+          "path": "docs/design/p2p_nccl_connector.md",
+          "title": "vLLM p2p nccl connector"
+        },
+        {
+          "path": "docs/design/metrics.md",
+          "title": "vLLM metrics"
+        },
+        {
+          "path": "docs/design/hybrid_kv_cache_manager.md",
+          "title": "vLLM hybrid kv cache manager"
+        },
+        {
+          "path": "docs/design/fused_moe_modular_kernel.md",
+          "title": "vLLM fused moe modular kernel"
+        },
+        {
+          "path": "docs/design/torch_compile.md",
+          "title": "vLLM torch compile"
+        },
+        {
+          "path": "docs/design/prefix_caching.md",
+          "title": "vLLM prefix caching"
+        },
+        {
+          "path": "docs/serving/expert_parallel_deployment.md",
+          "title": "vLLM expert parallel deployment"
+        },
+        {
+          "path": "docs/features/reasoning_outputs.md",
+          "title": "vLLM reasoning outputs"
+        },
+        {
+          "path": "docs/deployment/k8s.md",
+          "title": "vLLM k8s"
+        },
+        {
+          "path": "docs/getting_started/installation/cpu.md",
+          "title": "vLLM cpu"
+        },
+        {
+          "path": "docs/getting_started/quickstart.md",
+          "title": "vLLM quickstart"
+        },
+        {
+          "path": "docs/serving/parallelism_scaling.md",
+          "title": "vLLM parallelism scaling"
+        },
+        {
+          "path": "docs/design/arch_overview.md",
+          "title": "vLLM arch overview"
+        },
+        {
+          "path": "docs/usage/v1_guide.md",
+          "title": "vLLM v1 guide"
+        },
+        {
+          "path": "docs/features/quantization/quark.md",
+          "title": "vLLM quark"
+        },
+        {
+          "path": "docs/deployment/frameworks/skypilot.md",
+          "title": "vLLM skypilot"
+        },
+        {
+          "path": "docs/getting_started/installation/google_tpu.md",
+          "title": "vLLM google tpu"
+        },
+        {
+          "path": "docs/getting_started/installation/aws_neuron.md",
+          "title": "vLLM aws neuron"
+        },
+        {
+          "path": "docs/design/multiprocessing.md",
+          "title": "vLLM multiprocessing"
+        },
+        {
+          "path": "docs/serving/data_parallel_deployment.md",
+          "title": "vLLM data parallel deployment"
+        },
+        {
+          "path": "docs/design/huggingface_integration.md",
+          "title": "vLLM huggingface integration"
+        },
+        {
+          "path": "docs/configuration/tpu.md",
+          "title": "vLLM tpu"
+        },
+        {
+          "path": "docs/deployment/frameworks/helm.md",
+          "title": "vLLM helm"
+        },
+        {
+          "path": "docs/features/quantization/int4.md",
+          "title": "vLLM int4"
+        },
+        {
+          "path": "docs/features/disagg_prefill.md",
+          "title": "vLLM disagg prefill"
+        },
+        {
+          "path": "docs/features/quantization/fp8.md",
+          "title": "vLLM fp8"
+        },
+        {
+          "path": "docs/deployment/integrations/production-stack.md",
+          "title": "vLLM production stack"
+        },
+        {
+          "path": "docs/features/quantization/quantized_kvcache.md",
+          "title": "vLLM quantized kvcache"
+        },
+        {
+          "path": "docs/deployment/frameworks/lws.md",
+          "title": "vLLM lws"
+        },
+        {
+          "path": "docs/design/mm_processing.md",
+          "title": "vLLM mm processing"
+        },
+        {
+          "path": "docs/features/quantization/int8.md",
+          "title": "vLLM int8"
+        },
+        {
+          "path": "docs/design/plugin_system.md",
+          "title": "vLLM plugin system"
+        },
+        {
+          "path": "docs/design/io_processor_plugins.md",
+          "title": "vLLM io processor plugins"
+        },
+        {
+          "path": "docs/usage/security.md",
+          "title": "vLLM security"
+        },
+        {
+          "path": "docs/deployment/nginx.md",
+          "title": "vLLM nginx"
+        },
+        {
+          "path": "docs/features/quantization/gptqmodel.md",
+          "title": "vLLM gptqmodel"
+        },
+        {
+          "path": "docs/features/sleep_mode.md",
+          "title": "vLLM sleep mode"
+        },
+        {
+          "path": "docs/features/quantization/gguf.md",
+          "title": "vLLM gguf"
+        },
+        {
+          "path": "docs/features/quantization/inc.md",
+          "title": "vLLM inc"
+        },
+        {
+          "path": "docs/deployment/frameworks/cerebrium.md",
+          "title": "vLLM cerebrium"
+        }
+      ],
+      "revision": "01efc7ef781391e744ed08c3292817a773d654e6"
+    },
+    {
+      "repository": "ollama/ollama",
+      "version": "0.11.11",
+      "category": "LLM serving",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/api.md",
+          "title": "Ollama REST API"
+        },
+        {
+          "path": "docs/docker.md",
+          "title": "Ollama Docker Deployment"
+        },
+        {
+          "path": "docs/faq.md",
+          "title": "Ollama FAQ"
+        },
+        {
+          "path": "docs/gpu.md",
+          "title": "Ollama GPU Support"
+        },
+        {
+          "path": "docs/modelfile.md",
+          "title": "Ollama Modelfile"
+        },
+        {
+          "path": "docs/openai.md",
+          "title": "Ollama OpenAI Compatibility"
+        },
+        {
+          "path": "docs/troubleshooting.md",
+          "title": "Ollama troubleshooting"
+        },
+        {
+          "path": "docs/import.md",
+          "title": "Ollama import"
+        },
+        {
+          "path": "docs/template.md",
+          "title": "Ollama template"
+        },
+        {
+          "path": "docs/linux.md",
+          "title": "Ollama linux"
+        },
+        {
+          "path": "docs/development.md",
+          "title": "Ollama development"
+        },
+        {
+          "path": "docs/windows.md",
+          "title": "Ollama windows"
+        },
+        {
+          "path": "docs/turbo.md",
+          "title": "Ollama turbo"
+        }
+      ],
+      "revision": "92b96d54efd6b49322b7cf046f9a0dc16b00cd0a"
+    },
+    {
+      "repository": "sgl-project/sglang",
+      "version": "0.5.2",
+      "category": "LLM serving",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "docs/advanced_features/attention_backend.md",
+          "title": "SGLang Attention Backends"
+        },
+        {
+          "path": "docs/advanced_features/observability.md",
+          "title": "SGLang Observability"
+        },
+        {
+          "path": "docs/advanced_features/pd_disaggregation.md",
+          "title": "SGLang Prefill Decode Disaggregation"
+        },
+        {
+          "path": "docs/advanced_features/quantization.md",
+          "title": "SGLang Quantization"
+        },
+        {
+          "path": "docs/advanced_features/router.md",
+          "title": "SGLang Router"
+        },
+        {
+          "path": "docs/advanced_features/server_arguments.md",
+          "title": "SGLang Server Arguments"
+        },
+        {
+          "path": "docs/basic_usage/sampling_params.md",
+          "title": "SGLang Sampling Parameters"
+        },
+        {
+          "path": "docs/platforms/cpu_server.md",
+          "title": "SGLang CPU Serving"
+        },
+        {
+          "path": "docs/references/production_metrics.md",
+          "title": "SGLang production metrics"
+        },
+        {
+          "path": "docs/basic_usage/deepseek.md",
+          "title": "SGLang deepseek"
+        },
+        {
+          "path": "docs/references/multi_node_deployment/lws_pd/lws_pd_deploy.md",
+          "title": "SGLang lws pd deploy"
+        },
+        {
+          "path": "docs/references/multi_node_deployment/deploy_on_k8s.md",
+          "title": "SGLang deploy on k8s"
+        },
+        {
+          "path": "docs/platforms/ascend_npu.md",
+          "title": "SGLang ascend npu"
+        },
+        {
+          "path": "docs/get_started/install.md",
+          "title": "SGLang install"
+        },
+        {
+          "path": "docs/platforms/amd_gpu.md",
+          "title": "SGLang amd gpu"
+        },
+        {
+          "path": "docs/references/environment_variables.md",
+          "title": "SGLang environment variables"
+        },
+        {
+          "path": "docs/advanced_features/hyperparameter_tuning.md",
+          "title": "SGLang hyperparameter tuning"
+        },
+        {
+          "path": "docs/basic_usage/gpt_oss.md",
+          "title": "SGLang gpt oss"
+        },
+        {
+          "path": "docs/basic_usage/llama4.md",
+          "title": "SGLang llama4"
+        },
+        {
+          "path": "docs/references/faq.md",
+          "title": "SGLang faq"
+        },
+        {
+          "path": "docs/references/frontend/choices_methods.md",
+          "title": "SGLang choices methods"
+        },
+        {
+          "path": "docs/references/multi_node_deployment/multi_node.md",
+          "title": "SGLang multi node"
+        },
+        {
+          "path": "docs/platforms/nvidia_jetson.md",
+          "title": "SGLang nvidia jetson"
+        },
+        {
+          "path": "docs/references/custom_chat_template.md",
+          "title": "SGLang custom chat template"
+        },
+        {
+          "path": "docs/basic_usage/qwen3.md",
+          "title": "SGLang qwen3"
+        }
+      ],
+      "revision": "b0d25e72c401f37b55d689ddbf05b8c583afe854"
+    },
+    {
+      "repository": "docker/docs",
+      "version": "Documentation snapshot, multi-version",
+      "category": "Containers",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "content/manuals/build/building/best-practices.md",
+          "title": "Docker Build Best Practices"
+        },
+        {
+          "path": "content/manuals/build/building/multi-stage.md",
+          "title": "Docker Multi-stage Builds"
+        },
+        {
+          "path": "content/manuals/build/building/secrets.md",
+          "title": "Docker Build Secrets"
+        },
+        {
+          "path": "content/manuals/engine/storage/volumes.md",
+          "title": "Docker Volumes"
+        },
+        {
+          "path": "content/manuals/engine/containers/resource_constraints.md",
+          "title": "Docker Resource Constraints"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/startup-order.md",
+          "title": "Docker Compose Startup Order"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/environment-variables/set-environment-variables.md",
+          "title": "Docker Compose Environment Variables"
+        },
+        {
+          "path": "content/manuals/build/concepts/context.md",
+          "title": "Docker context"
+        },
+        {
+          "path": "content/manuals/build/concepts/dockerfile.md",
+          "title": "Docker dockerfile"
+        },
+        {
+          "path": "content/manuals/build/concepts/overview.md",
+          "title": "Docker overview"
+        },
+        {
+          "path": "content/manuals/compose/gettingstarted.md",
+          "title": "Docker gettingstarted"
+        },
+        {
+          "path": "content/manuals/engine/storage/bind-mounts.md",
+          "title": "Docker bind mounts"
+        },
+        {
+          "path": "content/manuals/engine/security/seccomp.md",
+          "title": "Docker seccomp"
+        },
+        {
+          "path": "content/manuals/engine/network/links.md",
+          "title": "Docker links"
+        },
+        {
+          "path": "content/manuals/engine/containers/runmetrics.md",
+          "title": "Docker runmetrics"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/networking.md",
+          "title": "Docker networking"
+        },
+        {
+          "path": "content/manuals/build/policies/usage.md",
+          "title": "Docker usage"
+        },
+        {
+          "path": "content/manuals/build/policies/examples.md",
+          "title": "Docker examples"
+        },
+        {
+          "path": "content/manuals/build/building/variables.md",
+          "title": "Docker variables"
+        },
+        {
+          "path": "content/manuals/build/building/multi-platform.md",
+          "title": "Docker multi platform"
+        },
+        {
+          "path": "content/manuals/build/building/cdi.md",
+          "title": "Docker cdi"
+        },
+        {
+          "path": "content/manuals/engine/storage/drivers/overlayfs-driver.md",
+          "title": "Docker overlayfs driver"
+        },
+        {
+          "path": "content/manuals/engine/storage/drivers/device-mapper-driver.md",
+          "title": "Docker device mapper driver"
+        },
+        {
+          "path": "content/manuals/engine/security/trust/trust_delegation.md",
+          "title": "Docker trust delegation"
+        },
+        {
+          "path": "content/manuals/engine/security/rootless/troubleshoot.md",
+          "title": "Docker troubleshoot"
+        },
+        {
+          "path": "content/manuals/engine/network/drivers/overlay.md",
+          "title": "Docker overlay"
+        },
+        {
+          "path": "content/manuals/engine/network/drivers/ipvlan.md",
+          "title": "Docker ipvlan"
+        },
+        {
+          "path": "content/manuals/engine/network/drivers/bridge.md",
+          "title": "Docker bridge"
+        },
+        {
+          "path": "content/manuals/build/builders/drivers/kubernetes.md",
+          "title": "Docker kubernetes"
+        },
+        {
+          "path": "content/manuals/build/policies/inputs.md",
+          "title": "Docker inputs"
+        },
+        {
+          "path": "content/manuals/build/cache/optimize.md",
+          "title": "Docker optimize"
+        },
+        {
+          "path": "content/manuals/engine/network/port-publishing.md",
+          "title": "Docker port publishing"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/jobs.md",
+          "title": "Docker jobs"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/cache.md",
+          "title": "Docker cache"
+        },
+        {
+          "path": "content/manuals/engine/storage/drivers/btrfs-driver.md",
+          "title": "Docker btrfs driver"
+        },
+        {
+          "path": "content/manuals/engine/network/firewall-nftables.md",
+          "title": "Docker firewall nftables"
+        },
+        {
+          "path": "content/manuals/engine/security/trust/trust_sandbox.md",
+          "title": "Docker trust sandbox"
+        },
+        {
+          "path": "content/manuals/build/bake/overrides.md",
+          "title": "Docker overrides"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/secrets.md",
+          "title": "Docker secrets"
+        },
+        {
+          "path": "content/manuals/build/cache/garbage-collection.md",
+          "title": "Docker garbage collection"
+        },
+        {
+          "path": "content/manuals/build/buildkit/configure.md",
+          "title": "Docker configure"
+        },
+        {
+          "path": "content/manuals/engine/security/userns-remap.md",
+          "title": "Docker userns remap"
+        },
+        {
+          "path": "content/manuals/build/policies/validate-images.md",
+          "title": "Docker validate images"
+        },
+        {
+          "path": "content/manuals/engine/storage/drivers/select-storage-driver.md",
+          "title": "Docker select storage driver"
+        },
+        {
+          "path": "content/manuals/build/metadata/attestations/sbom.md",
+          "title": "Docker sbom"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/configure-builder.md",
+          "title": "Docker configure builder"
+        },
+        {
+          "path": "content/manuals/engine/network/drivers/macvlan.md",
+          "title": "Docker macvlan"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/environment-variables/variable-interpolation.md",
+          "title": "Docker variable interpolation"
+        },
+        {
+          "path": "content/manuals/engine/security/apparmor.md",
+          "title": "Docker apparmor"
+        },
+        {
+          "path": "content/manuals/engine/security/protect-access.md",
+          "title": "Docker protect access"
+        },
+        {
+          "path": "content/manuals/compose/bridge/customize.md",
+          "title": "Docker customize"
+        },
+        {
+          "path": "content/manuals/build/policies/intro.md",
+          "title": "Docker intro"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/multiple-compose-files/merge.md",
+          "title": "Docker merge"
+        },
+        {
+          "path": "content/manuals/build/metadata/attestations/slsa-provenance.md",
+          "title": "Docker slsa provenance"
+        },
+        {
+          "path": "content/manuals/engine/storage/drivers/zfs-driver.md",
+          "title": "Docker zfs driver"
+        },
+        {
+          "path": "content/manuals/engine/storage/drivers/aufs-driver.md",
+          "title": "Docker aufs driver"
+        },
+        {
+          "path": "content/manuals/engine/storage/tmpfs.md",
+          "title": "Docker tmpfs"
+        },
+        {
+          "path": "content/manuals/build/policies/validate-git.md",
+          "title": "Docker validate git"
+        },
+        {
+          "path": "content/manuals/build/checks.md",
+          "title": "Docker checks"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/models-and-compose.md",
+          "title": "Docker models and compose"
+        },
+        {
+          "path": "content/manuals/compose/intro/compose-application-model.md",
+          "title": "Docker compose application model"
+        },
+        {
+          "path": "content/manuals/build/cache/backends/gha.md",
+          "title": "Docker gha"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/file-watch.md",
+          "title": "Docker file watch"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/environment-variables/envvars.md",
+          "title": "Docker envvars"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/environment-variables/envvars-precedence.md",
+          "title": "Docker envvars precedence"
+        },
+        {
+          "path": "content/manuals/build/builders/drivers/remote.md",
+          "title": "Docker remote"
+        },
+        {
+          "path": "content/manuals/build/metadata/annotations.md",
+          "title": "Docker annotations"
+        },
+        {
+          "path": "content/manuals/build/bake/variables.md",
+          "title": "Docker variables (bake)"
+        },
+        {
+          "path": "content/manuals/engine/storage/containerd.md",
+          "title": "Docker containerd"
+        },
+        {
+          "path": "content/manuals/compose/compose-sdk.md",
+          "title": "Docker compose sdk"
+        },
+        {
+          "path": "content/manuals/build/bake/compose-file.md",
+          "title": "Docker compose file"
+        },
+        {
+          "path": "content/manuals/engine/storage/image-mounts.md",
+          "title": "Docker image mounts"
+        },
+        {
+          "path": "content/manuals/build/builders/drivers/docker-container.md",
+          "title": "Docker docker container"
+        },
+        {
+          "path": "content/manuals/engine/containers/start-containers-automatically.md",
+          "title": "Docker start containers automatically"
+        },
+        {
+          "path": "content/manuals/engine/network/ca-certs.md",
+          "title": "Docker ca certs"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/init-containers.md",
+          "title": "Docker init containers"
+        },
+        {
+          "path": "content/manuals/build/exporters/image-registry.md",
+          "title": "Docker image registry"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/gpu-support.md",
+          "title": "Docker gpu support"
+        },
+        {
+          "path": "content/manuals/engine/network/firewall-iptables.md",
+          "title": "Docker firewall iptables"
+        },
+        {
+          "path": "content/manuals/build/cache/backends/s3.md",
+          "title": "Docker s3"
+        },
+        {
+          "path": "content/manuals/build/bake/targets.md",
+          "title": "Docker targets"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/oci-artifact.md",
+          "title": "Docker oci artifact"
+        },
+        {
+          "path": "content/manuals/build/bake/remote-definition.md",
+          "title": "Docker remote definition"
+        },
+        {
+          "path": "content/manuals/compose/trust-model.md",
+          "title": "Docker trust model"
+        },
+        {
+          "path": "content/manuals/build/cache/backends/local.md",
+          "title": "Docker local"
+        },
+        {
+          "path": "content/manuals/engine/security/rootless/tips.md",
+          "title": "Docker tips"
+        },
+        {
+          "path": "content/manuals/compose/bridge/usage.md",
+          "title": "Docker usage (bridge)"
+        },
+        {
+          "path": "content/manuals/engine/network/drivers/host.md",
+          "title": "Docker host"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/profiles.md",
+          "title": "Docker profiles"
+        },
+        {
+          "path": "content/manuals/engine/security/non-events.md",
+          "title": "Docker non events"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/attestations.md",
+          "title": "Docker attestations"
+        },
+        {
+          "path": "content/manuals/build/policies/debugging.md",
+          "title": "Docker debugging"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/annotations.md",
+          "title": "Docker annotations (github-actions)"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/multi-platform.md",
+          "title": "Docker multi platform (github-actions)"
+        },
+        {
+          "path": "content/manuals/compose/support-and-feedback/faq.md",
+          "title": "Docker faq"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/multiple-compose-files/extends.md",
+          "title": "Docker extends"
+        },
+        {
+          "path": "content/manuals/build/builders/manage.md",
+          "title": "Docker manage"
+        },
+        {
+          "path": "content/manuals/compose/how-tos/provider-services.md",
+          "title": "Docker provider services"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/build-workflow.md",
+          "title": "Docker build workflow"
+        },
+        {
+          "path": "content/manuals/engine/security/trust/trust_key_mng.md",
+          "title": "Docker trust key mng"
+        },
+        {
+          "path": "content/manuals/engine/security/certificates.md",
+          "title": "Docker certificates"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/bake-workflow.md",
+          "title": "Docker bake workflow"
+        },
+        {
+          "path": "content/manuals/build/buildkit/frontend.md",
+          "title": "Docker frontend"
+        },
+        {
+          "path": "content/manuals/build/ci/github-actions/reproducible-builds.md",
+          "title": "Docker reproducible builds"
+        },
+        {
+          "path": "content/manuals/engine/storage/drivers/vfs-driver.md",
+          "title": "Docker vfs driver"
+        },
+        {
+          "path": "content/manuals/build/exporters/local-tar.md",
+          "title": "Docker local tar"
+        },
+        {
+          "path": "content/manuals/build/policies/built-ins.md",
+          "title": "Docker built ins"
+        },
+        {
+          "path": "content/manuals/build/bake/inheritance.md",
+          "title": "Docker inheritance"
+        },
+        {
+          "path": "content/manuals/build/building/base-images.md",
+          "title": "Docker base images"
+        },
+        {
+          "path": "content/manuals/engine/containers/multi-service_container.md",
+          "title": "Docker multi service container"
+        },
+        {
+          "path": "content/manuals/build/cache/backends/registry.md",
+          "title": "Docker registry"
+        },
+        {
+          "path": "content/manuals/build/policies/testing.md",
+          "title": "Docker testing"
+        },
+        {
+          "path": "content/manuals/build/building/export.md",
+          "title": "Docker export"
+        },
+        {
+          "path": "content/manuals/build/cache/invalidation.md",
+          "title": "Docker invalidation"
+        }
+      ],
+      "revision": "183a94a67c3f632ac8c7ab28efbcd03cccd68c55"
+    },
+    {
+      "repository": "redis/docs",
+      "version": "Documentation snapshot, multi-version",
+      "category": "Data and messaging",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "content/develop/data-types/streams/_index.md",
+          "title": "Redis Streams"
+        },
+        {
+          "path": "content/commands/xreadgroup.md",
+          "title": "Redis XREADGROUP"
+        },
+        {
+          "path": "content/commands/xack.md",
+          "title": "Redis XACK"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/persistence.md",
+          "title": "Redis Persistence"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/replication.md",
+          "title": "Redis Replication"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/sentinel.md",
+          "title": "Redis Sentinel"
+        },
+        {
+          "path": "content/operate/oss_and_stack/management/security/acl.md",
+          "title": "Redis ACL"
+        },
+        {
+          "path": "content/develop/using-commands/transactions.md",
+          "title": "Redis Transactions"
+        }
+      ],
+      "revision": "3392098d490c87615f10ecc7ff08ad7368396b5a"
+    },
+    {
+      "repository": "langchain-ai/docs",
+      "version": "Documentation snapshot, release unspecified",
+      "category": "Agent and RAG frameworks",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "src/oss/langchain/agents.mdx",
+          "title": "LangChain Agents"
+        },
+        {
+          "path": "src/oss/langchain/tools.mdx",
+          "title": "LangChain Tools"
+        },
+        {
+          "path": "src/oss/langchain/middleware/overview.mdx",
+          "title": "LangChain Middleware"
+        },
+        {
+          "path": "src/oss/langchain/structured-output.mdx",
+          "title": "LangChain Structured Output"
+        },
+        {
+          "path": "src/oss/langchain/multi-agent/index.mdx",
+          "title": "LangChain Multi-Agent"
+        },
+        {
+          "path": "src/oss/langchain/overview.mdx",
+          "title": "LangChain Overview"
+        }
+      ],
+      "revision": "020f134e2c299cda7a57dcf0b65ccce2f5c91a8e"
+    },
+    {
+      "repository": "rabbitmq/rabbitmq-website",
+      "version": "4.1 documentation",
+      "category": "Messaging",
+      "license": "Apache-2.0",
+      "revision": "6f332c6726b702124b7449ead8347824b1cd58b4",
+      "documents": [
+        {
+          "path": "versioned_docs/version-4.1/confirms.md",
+          "title": "RabbitMQ Consumer Acknowledgements and Publisher Confirms",
+          "license_path": "versioned_docs/version-4.1/confirms.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/dlx.md",
+          "title": "RabbitMQ Dead Letter Exchanges",
+          "license_path": "versioned_docs/version-4.1/dlx.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/queues.md",
+          "title": "RabbitMQ Queues",
+          "license_path": "versioned_docs/version-4.1/queues.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/reliability.md",
+          "title": "RabbitMQ Reliability Guide",
+          "license_path": "versioned_docs/version-4.1/reliability.md"
+        },
+        {
+          "path": "versioned_docs/version-4.1/consumers.md",
+          "title": "RabbitMQ Consumers",
+          "license_path": "versioned_docs/version-4.1/consumers.md"
+        }
+      ]
+    },
+    {
+      "repository": "aws-samples/transactional-outbox-pattern",
+      "revision": "6c2a614c13e0e2a155294ef3756c947461530ec1",
+      "version": "Architecture sample snapshot",
+      "category": "Enterprise architecture",
+      "license": "MIT-0",
+      "license_path": "LICENSE",
+      "documents": [
+        {
+          "path": "README.md",
+          "title": "AWS Transactional Outbox Pattern sample"
+        }
+      ]
+    }
+  ]
+}

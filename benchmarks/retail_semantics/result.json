@@ -1,0 +1,1716 @@
+{
+  "source": {
+    "dataset": "uci-v1-full-572e36277c2390fb",
+    "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "raw_rows": 1067371,
+    "rows": 1033036,
+    "source": "https://doi.org/10.24432/C5CG6D",
+    "policy": "retail-v1"
+  },
+  "date_range": [
+    "2009-12-01 07:45:00",
+    "2011-12-09 12:50:00"
+  ],
+  "lines": 1033036,
+  "invoices": 53628,
+  "sku": 5304,
+  "net_gbp": "18855533.698000",
+  "cases": [
+    {
+      "question": "2010年1月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-01-01",
+        "end": "2010-02-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "622479.5020",
+        "units": "374510",
+        "orders": 1105,
+        "active": 720,
+        "aov_gbp": "589.2806"
+      },
+      "observed": {
+        "net_gbp": "622479.502",
+        "units": 374510,
+        "orders": 1105,
+        "active": 720,
+        "aov_gbp": "589.2806"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.14585
+    },
+    {
+      "question": "2010年2月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-02-01",
+        "end": "2010-03-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "531265.3660",
+        "units": "367501",
+        "orders": 1201,
+        "active": 772,
+        "aov_gbp": "459.2046"
+      },
+      "observed": {
+        "net_gbp": "531265.366",
+        "units": 367501,
+        "orders": 1201,
+        "active": 772,
+        "aov_gbp": "459.2046"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.12736
+    },
+    {
+      "question": "2010年3月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-03-01",
+        "end": "2010-04-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "763247.2410",
+        "units": "488012",
+        "orders": 1681,
+        "active": 1057,
+        "aov_gbp": "494.2982"
+      },
+      "observed": {
+        "net_gbp": "763247.241",
+        "units": 488012,
+        "orders": 1681,
+        "active": 1057,
+        "aov_gbp": "494.2982"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.15793
+    },
+    {
+      "question": "2010年4月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-04-01",
+        "end": "2010-05-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "587926.6920",
+        "units": "350478",
+        "orders": 1462,
+        "active": 942,
+        "aov_gbp": "464.3470"
+      },
+      "observed": {
+        "net_gbp": "587926.692",
+        "units": 350478,
+        "orders": 1462,
+        "active": 942,
+        "aov_gbp": "464.3470"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.13303
+    },
+    {
+      "question": "2010年5月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-05-01",
+        "end": "2010-06-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "613270.7200",
+        "units": "362771",
+        "orders": 1500,
+        "active": 966,
+        "aov_gbp": "438.4703"
+      },
+      "observed": {
+        "net_gbp": "613270.72",
+        "units": 362771,
+        "orders": 1500,
+        "active": 966,
+        "aov_gbp": "438.4703"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.14174
+    },
+    {
+      "question": "2010年6月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-06-01",
+        "end": "2010-07-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "677073.8700",
+        "units": "386447",
+        "orders": 1645,
+        "active": 1041,
+        "aov_gbp": "455.6458"
+      },
+      "observed": {
+        "net_gbp": "677073.87",
+        "units": 386447,
+        "orders": 1645,
+        "active": 1041,
+        "aov_gbp": "455.6458"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.15657
+    },
+    {
+      "question": "2010年7月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-07-01",
+        "end": "2010-08-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "573333.6900",
+        "units": "301176",
+        "orders": 1529,
+        "active": 928,
+        "aov_gbp": "424.3363"
+      },
+      "observed": {
+        "net_gbp": "573333.69",
+        "units": 301176,
+        "orders": 1529,
+        "active": 928,
+        "aov_gbp": "424.3363"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.15462
+    },
+    {
+      "question": "2010年8月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-08-01",
+        "end": "2010-09-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "654774.3900",
+        "units": "450775",
+        "orders": 1425,
+        "active": 911,
+        "aov_gbp": "487.8961"
+      },
+      "observed": {
+        "net_gbp": "654774.39",
+        "units": 450775,
+        "orders": 1425,
+        "active": 911,
+        "aov_gbp": "487.8961"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.14447
+    },
+    {
+      "question": "2010年9月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-09-01",
+        "end": "2010-10-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "851105.9610",
+        "units": "476808",
+        "orders": 1839,
+        "active": 1145,
+        "aov_gbp": "501.1947"
+      },
+      "observed": {
+        "net_gbp": "851105.961",
+        "units": 476808,
+        "orders": 1839,
+        "active": 1145,
+        "aov_gbp": "501.1947"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.21382
+    },
+    {
+      "question": "2010年10月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2010-10-01",
+        "end": "2010-11-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "1041685.6100",
+        "units": "599658",
+        "orders": 2301,
+        "active": 1497,
+        "aov_gbp": "504.9553"
+      },
+      "observed": {
+        "net_gbp": "1041685.61",
+        "units": 599658,
+        "orders": 2301,
+        "active": 1497,
+        "aov_gbp": "504.9553"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.33619
+    },
+    {
+      "question": "2011年1月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-01-01",
+        "end": "2011-02-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "558448.5600",
+        "units": "308281",
+        "orders": 1086,
+        "active": 741,
+        "aov_gbp": "635.1856"
+      },
+      "observed": {
+        "net_gbp": "558448.56",
+        "units": 308281,
+        "orders": 1086,
+        "active": 741,
+        "aov_gbp": "635.1856"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.17794
+    },
+    {
+      "question": "2011年2月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-02-01",
+        "end": "2011-03-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "497026.4100",
+        "units": "277374",
+        "orders": 1100,
+        "active": 758,
+        "aov_gbp": "475.0414"
+      },
+      "observed": {
+        "net_gbp": "497026.41",
+        "units": 277374,
+        "orders": 1100,
+        "active": 758,
+        "aov_gbp": "475.0414"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.14685
+    },
+    {
+      "question": "2011年3月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-03-01",
+        "end": "2011-04-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "682013.9800",
+        "units": "351165",
+        "orders": 1454,
+        "active": 974,
+        "aov_gbp": "492.5827"
+      },
+      "observed": {
+        "net_gbp": "682013.98",
+        "units": 351165,
+        "orders": 1454,
+        "active": 974,
+        "aov_gbp": "492.5827"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.2936
+    },
+    {
+      "question": "2011年4月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-04-01",
+        "end": "2011-05-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "492367.8410",
+        "units": "288237",
+        "orders": 1246,
+        "active": 856,
+        "aov_gbp": "430.9538"
+      },
+      "observed": {
+        "net_gbp": "492367.841",
+        "units": 288237,
+        "orders": 1246,
+        "active": 856,
+        "aov_gbp": "430.9538"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.19825
+    },
+    {
+      "question": "2011年5月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-05-01",
+        "end": "2011-06-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "722094.1000",
+        "units": "379652",
+        "orders": 1681,
+        "active": 1056,
+        "aov_gbp": "457.6422"
+      },
+      "observed": {
+        "net_gbp": "722094.1",
+        "units": 379652,
+        "orders": 1681,
+        "active": 1056,
+        "aov_gbp": "457.6422"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.26203
+    },
+    {
+      "question": "2011年6月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-06-01",
+        "end": "2011-07-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "689977.2300",
+        "units": "340945",
+        "orders": 1533,
+        "active": 991,
+        "aov_gbp": "496.1168"
+      },
+      "observed": {
+        "net_gbp": "689977.23",
+        "units": 340945,
+        "orders": 1533,
+        "active": 991,
+        "aov_gbp": "496.1168"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.21353
+    },
+    {
+      "question": "2011年7月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-07-01",
+        "end": "2011-08-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "680156.9910",
+        "units": "389051",
+        "orders": 1475,
+        "active": 949,
+        "aov_gbp": "486.8313"
+      },
+      "observed": {
+        "net_gbp": "680156.991",
+        "units": 389051,
+        "orders": 1475,
+        "active": 949,
+        "aov_gbp": "486.8313"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.32283
+    },
+    {
+      "question": "2011年8月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-08-01",
+        "end": "2011-09-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "681386.4600",
+        "units": "405450",
+        "orders": 1361,
+        "active": 935,
+        "aov_gbp": "556.8269"
+      },
+      "observed": {
+        "net_gbp": "681386.46",
+        "units": 405450,
+        "orders": 1361,
+        "active": 935,
+        "aov_gbp": "556.8269"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.1468
+    },
+    {
+      "question": "2011年9月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-09-01",
+        "end": "2011-10-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "1017596.6820",
+        "units": "548669",
+        "orders": 1837,
+        "active": 1266,
+        "aov_gbp": "575.0872"
+      },
+      "observed": {
+        "net_gbp": "1017596.682",
+        "units": 548669,
+        "orders": 1837,
+        "active": 1266,
+        "aov_gbp": "575.0872"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.42359
+    },
+    {
+      "question": "2011年10月全站的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-10-01",
+        "end": "2011-11-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": null,
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "1069368.2300",
+        "units": "569749",
+        "orders": 2040,
+        "active": 1364,
+        "aov_gbp": "564.3450"
+      },
+      "observed": {
+        "net_gbp": "1069368.23",
+        "units": 569749,
+        "orders": 2040,
+        "active": 1364,
+        "aov_gbp": "564.3450"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.26087
+    },
+    {
+      "question": "2011年2月Germany的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-02-01",
+        "end": "2011-03-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Germany",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "8969.2400",
+        "units": "4083",
+        "orders": 19,
+        "active": 17,
+        "aov_gbp": "504.2658"
+      },
+      "observed": {
+        "net_gbp": "8969.24",
+        "units": 4083,
+        "orders": 19,
+        "active": 17,
+        "aov_gbp": "504.2658"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01411
+    },
+    {
+      "question": "2011年4月Germany的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-04-01",
+        "end": "2011-05-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Germany",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "11963.3700",
+        "units": "5692",
+        "orders": 23,
+        "active": 19,
+        "aov_gbp": "535.4583"
+      },
+      "observed": {
+        "net_gbp": "11963.37",
+        "units": 5692,
+        "orders": 23,
+        "active": 19,
+        "aov_gbp": "535.4583"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01469
+    },
+    {
+      "question": "2011年6月Germany的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-06-01",
+        "end": "2011-07-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Germany",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "13053.2700",
+        "units": "7316",
+        "orders": 24,
+        "active": 21,
+        "aov_gbp": "551.9312"
+      },
+      "observed": {
+        "net_gbp": "13053.27",
+        "units": 7316,
+        "orders": 24,
+        "active": 21,
+        "aov_gbp": "551.9312"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01656
+    },
+    {
+      "question": "2011年8月Germany的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-08-01",
+        "end": "2011-09-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Germany",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "19023.6500",
+        "units": "9560",
+        "orders": 39,
+        "active": 29,
+        "aov_gbp": "492.8403"
+      },
+      "observed": {
+        "net_gbp": "19023.65",
+        "units": 9560,
+        "orders": 39,
+        "active": 29,
+        "aov_gbp": "492.8403"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01698
+    },
+    {
+      "question": "2011年10月Germany的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-10-01",
+        "end": "2011-11-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Germany",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "30604.2700",
+        "units": "17628",
+        "orders": 58,
+        "active": 38,
+        "aov_gbp": "545.3176"
+      },
+      "observed": {
+        "net_gbp": "30604.27",
+        "units": 17628,
+        "orders": 58,
+        "active": 38,
+        "aov_gbp": "545.3176"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.02797
+    },
+    {
+      "question": "2011年2月France的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-02-01",
+        "end": "2011-03-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "France",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "8438.9100",
+        "units": "5301",
+        "orders": 21,
+        "active": 17,
+        "aov_gbp": "405.5219"
+      },
+      "observed": {
+        "net_gbp": "8438.91",
+        "units": 5301,
+        "orders": 21,
+        "active": 17,
+        "aov_gbp": "405.5219"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01602
+    },
+    {
+      "question": "2011年4月France的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-04-01",
+        "end": "2011-05-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "France",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "4195.2100",
+        "units": "2216",
+        "orders": 14,
+        "active": 14,
+        "aov_gbp": "394.9721"
+      },
+      "observed": {
+        "net_gbp": "4195.21",
+        "units": 2216,
+        "orders": 14,
+        "active": 14,
+        "aov_gbp": "394.9721"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01308
+    },
+    {
+      "question": "2011年6月France的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-06-01",
+        "end": "2011-07-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "France",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "15991.8700",
+        "units": "9441",
+        "orders": 31,
+        "active": 25,
+        "aov_gbp": "527.3681"
+      },
+      "observed": {
+        "net_gbp": "15991.87",
+        "units": 9441,
+        "orders": 31,
+        "active": 25,
+        "aov_gbp": "527.3681"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01751
+    },
+    {
+      "question": "2011年8月France的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-08-01",
+        "end": "2011-09-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "France",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "13789.2600",
+        "units": "7948",
+        "orders": 28,
+        "active": 22,
+        "aov_gbp": "493.2486"
+      },
+      "observed": {
+        "net_gbp": "13789.26",
+        "units": 7948,
+        "orders": 28,
+        "active": 22,
+        "aov_gbp": "493.2486"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01779
+    },
+    {
+      "question": "2011年10月France的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-10-01",
+        "end": "2011-11-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "France",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "25017.6400",
+        "units": "13731",
+        "orders": 35,
+        "active": 27,
+        "aov_gbp": "956.3157"
+      },
+      "observed": {
+        "net_gbp": "25017.64",
+        "units": 13731,
+        "orders": 35,
+        "active": 27,
+        "aov_gbp": "956.3157"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.02607
+    },
+    {
+      "question": "2011年2月United Kingdom的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-02-01",
+        "end": "2011-03-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "United Kingdom",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "407256.6700",
+        "units": "225062",
+        "orders": 995,
+        "active": 679,
+        "aov_gbp": "431.1423"
+      },
+      "observed": {
+        "net_gbp": "407256.67",
+        "units": 225062,
+        "orders": 995,
+        "active": 679,
+        "aov_gbp": "431.1423"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.10864
+    },
+    {
+      "question": "2011年4月United Kingdom的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-04-01",
+        "end": "2011-05-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "United Kingdom",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "441414.7610",
+        "units": "256805",
+        "orders": 1153,
+        "active": 784,
+        "aov_gbp": "412.5565"
+      },
+      "observed": {
+        "net_gbp": "441414.761",
+        "units": 256805,
+        "orders": 1153,
+        "active": 784,
+        "aov_gbp": "412.5565"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.13739
+    },
+    {
+      "question": "2011年6月United Kingdom的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-06-01",
+        "end": "2011-07-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "United Kingdom",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "553330.2100",
+        "units": "257852",
+        "orders": 1383,
+        "active": 889,
+        "aov_gbp": "447.1045"
+      },
+      "observed": {
+        "net_gbp": "553330.21",
+        "units": 257852,
+        "orders": 1383,
+        "active": 889,
+        "aov_gbp": "447.1045"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.16232
+    },
+    {
+      "question": "2011年8月United Kingdom的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-08-01",
+        "end": "2011-09-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "United Kingdom",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "537870.9000",
+        "units": "319073",
+        "orders": 1210,
+        "active": 834,
+        "aov_gbp": "501.4751"
+      },
+      "observed": {
+        "net_gbp": "537870.9",
+        "units": 319073,
+        "orders": 1210,
+        "active": 834,
+        "aov_gbp": "501.4751"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.13099
+    },
+    {
+      "question": "2011年10月United Kingdom的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-10-01",
+        "end": "2011-11-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "United Kingdom",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "876246.4500",
+        "units": "454879",
+        "orders": 1811,
+        "active": 1230,
+        "aov_gbp": "516.5125"
+      },
+      "observed": {
+        "net_gbp": "876246.45",
+        "units": 454879,
+        "orders": 1811,
+        "active": 1230,
+        "aov_gbp": "516.5125"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.23147
+    },
+    {
+      "question": "2011年2月EIRE的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-02-01",
+        "end": "2011-03-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "EIRE",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "9629.1400",
+        "units": "5292",
+        "orders": 13,
+        "active": 2,
+        "aov_gbp": "938.7492"
+      },
+      "observed": {
+        "net_gbp": "9629.14",
+        "units": 5292,
+        "orders": 13,
+        "active": 2,
+        "aov_gbp": "938.7492"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01638
+    },
+    {
+      "question": "2011年4月EIRE的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-04-01",
+        "end": "2011-05-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "EIRE",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "7570.5000",
+        "units": "4135",
+        "orders": 11,
+        "active": 2,
+        "aov_gbp": "688.2273"
+      },
+      "observed": {
+        "net_gbp": "7570.5",
+        "units": 4135,
+        "orders": 11,
+        "active": 2,
+        "aov_gbp": "688.2273"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01439
+    },
+    {
+      "question": "2011年6月EIRE的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-06-01",
+        "end": "2011-07-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "EIRE",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "20090.2500",
+        "units": "12358",
+        "orders": 28,
+        "active": 2,
+        "aov_gbp": "887.9861"
+      },
+      "observed": {
+        "net_gbp": "20090.25",
+        "units": 12358,
+        "orders": 28,
+        "active": 2,
+        "aov_gbp": "887.9861"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01843
+    },
+    {
+      "question": "2011年8月EIRE的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-08-01",
+        "end": "2011-09-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "EIRE",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "12147.9200",
+        "units": "7892",
+        "orders": 19,
+        "active": 2,
+        "aov_gbp": "965.4842"
+      },
+      "observed": {
+        "net_gbp": "12147.92",
+        "units": 7892,
+        "orders": 19,
+        "active": 2,
+        "aov_gbp": "965.4842"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01696
+    },
+    {
+      "question": "2011年10月EIRE的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-10-01",
+        "end": "2011-11-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "EIRE",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "23292.6200",
+        "units": "15592",
+        "orders": 31,
+        "active": 2,
+        "aov_gbp": "783.9652"
+      },
+      "observed": {
+        "net_gbp": "23292.62",
+        "units": 15592,
+        "orders": 31,
+        "active": 2,
+        "aov_gbp": "783.9652"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.02442
+    },
+    {
+      "question": "2011年2月Netherlands的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-02-01",
+        "end": "2011-03-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Netherlands",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "22932.1100",
+        "units": "16360",
+        "orders": 5,
+        "active": 2,
+        "aov_gbp": "4602.3820"
+      },
+      "observed": {
+        "net_gbp": "22932.11",
+        "units": 16360,
+        "orders": 5,
+        "active": 2,
+        "aov_gbp": "4602.3820"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01388
+    },
+    {
+      "question": "2011年4月Netherlands的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-04-01",
+        "end": "2011-05-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Netherlands",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "2976.5600",
+        "units": "1768",
+        "orders": 3,
+        "active": 1,
+        "aov_gbp": "992.1867"
+      },
+      "observed": {
+        "net_gbp": "2976.56",
+        "units": 1768,
+        "orders": 3,
+        "active": 1,
+        "aov_gbp": "992.1867"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01346
+    },
+    {
+      "question": "2011年6月Netherlands的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-06-01",
+        "end": "2011-07-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Netherlands",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "26843.0900",
+        "units": "19732",
+        "orders": 11,
+        "active": 5,
+        "aov_gbp": "2441.6445"
+      },
+      "observed": {
+        "net_gbp": "26843.09",
+        "units": 19732,
+        "orders": 11,
+        "active": 5,
+        "aov_gbp": "2441.6445"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01616
+    },
+    {
+      "question": "2011年8月Netherlands的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-08-01",
+        "end": "2011-09-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Netherlands",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "39655.8100",
+        "units": "29107",
+        "orders": 7,
+        "active": 1,
+        "aov_gbp": "5761.1157"
+      },
+      "observed": {
+        "net_gbp": "39655.81",
+        "units": 29107,
+        "orders": 7,
+        "active": 1,
+        "aov_gbp": "5761.1157"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.01512
+    },
+    {
+      "question": "2011年10月Netherlands的销售、件数、订单、客单价及活跃客户",
+      "query": {
+        "kind": "sales",
+        "start": "2011-10-01",
+        "end": "2011-11-01",
+        "previous_start": null,
+        "previous_end": null,
+        "country": "Netherlands",
+        "sku": null,
+        "top": 10,
+        "grain": "month"
+      },
+      "expected": {
+        "net_gbp": "40708.6500",
+        "units": "27230",
+        "orders": 15,
+        "active": 4,
+        "aov_gbp": "2713.9100"
+      },
+      "observed": {
+        "net_gbp": "40708.65",
+        "units": 27230,
+        "orders": 15,
+        "active": 4,
+        "aov_gbp": "2713.9100"
+      },
+      "checks": {
+        "net_gbp": true,
+        "units": true,
+        "orders": true,
+        "active": true,
+        "aov_gbp": true
+      },
+      "seconds": 0.02231
+    }
+  ],
+  "contribution": {
+    "sku": {
+      "delta": "386777.570000",
+      "matches_total": true,
+      "entries_checked": 20,
+      "entries_equal": 20
+    },
+    "country": {
+      "delta": "386777.570000",
+      "matches_total": true,
+      "entries_checked": 20,
+      "entries_equal": 20
+    }
+  },
+  "november": {
+    "net_gbp": "1456145.8",
+    "units": 737182,
+    "orders": 2769,
+    "active": 1664,
+    "aov_gbp": "543.1083",
+    "line_count": 83343,
+    "trend": [
+      {
+        "period": "2011-11",
+        "net_gbp": "1456145.8"
+      }
+    ],
+    "previous": {
+      "net_gbp": "1069368.23",
+      "units": 569749,
+      "orders": 2040,
+      "active": 1364,
+      "aov_gbp": "564.3450",
+      "line_count": 59969,
+      "trend": [
+        {
+          "period": "2011-10",
+          "net_gbp": "1069368.23"
+        }
+      ]
+    },
+    "delta_gbp": "386777.57",
+    "growth": "0.3617"
+  },
+  "customers": {
+    "active": 1664,
+    "new": 191,
+    "returning": 1473,
+    "repeat": 540,
+    "repeat_rate": "0.3245",
+    "segments": {
+      "高价值": 350,
+      "潜力": 1238,
+      "待维护": 76
+    },
+    "observed": "2011-12-01",
+    "rfm_rule": "R ≤30/≤90/>90 天，F ≥5/≥2/其余单，M ≥500/≥100/其余 GBP；每项 3/2/1 分，总分 ≥8/≥6/其余。"
+  },
+  "customer_checks": {
+    "active": true,
+    "repeat": true
+  },
+  "rfm": {
+    "高价值": 350,
+    "潜力": 1238,
+    "待维护": 76
+  },
+  "rfm_matches": true,
+  "returns": {
+    "return_lines": 1210,
+    "cancelled_orders": 441,
+    "return_gbp": "-47720.98"
+  },
+  "returns_match": true,
+  "fields_correct": 225,
+  "fields_total": 225
+}

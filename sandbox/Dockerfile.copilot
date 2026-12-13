@@ -1,0 +1,2 @@
+FROM researchpilot-data-sandbox:local
+COPY analyze.py copilot.py /opt/

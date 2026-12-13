@@ -1,0 +1,54 @@
+relevant_title	english_query	chinese_query
+Spring Boot Externalized Configuration	How does an external application configuration override defaults?	Spring Boot 配置文件如何引用其他属性作为占位符？
+Spring Boot Profiles	How does Spring Boot activate profiles and include additional profiles?	Spring Boot 如何通过 profile group 组合多个环境配置？
+Spring Boot Task Execution and Scheduling	What executor does Spring Boot use for asynchronous tasks?	Spring Boot 开启虚拟线程后任务执行器如何选择？
+Spring Boot Graceful Shutdown	What happens to incoming requests during Spring Boot graceful shutdown?	Spring Boot 优雅关机每个关闭阶段的超时属性是什么？
+Spring Boot Actuator Endpoints	Which settings control exposure of Spring Boot Actuator over HTTP?	如何单独配置某个 Actuator 端点的可用性？
+Spring Boot Actuator Metrics	How does Spring Boot use Micrometer registries to export metrics?	Spring Boot metrics 的 common tags 有什么作用？
+Spring Boot Observability	What separates low-cardinality and high-cardinality observation tags?	Spring Boot 可观测中的 ObservationRegistry 如何参与指标和追踪？
+Spring Boot SQL Databases	How does Spring Boot auto-configure a DataSource and choose a connection pool?	Spring Boot 如何配置 HikariCP 数据源？
+Spring Boot Apache Kafka	How does Spring Boot configure KafkaTemplate and listener containers?	Spring Boot 集成 Kafka 事务怎样设置事务 ID 前缀？
+Spring Boot AMQP RabbitMQ	How is a RabbitTemplate configured by default in Spring Boot?	Spring Boot 如何通过配置属性指定 RabbitMQ 连接地址？
+Spring AI ChatClient	How does Spring AI stream a ChatClient response?	Spring AI ChatClient 如何通过 entity 取得结构化 Java 对象？
+Spring AI Chat Memory	How does MessageWindowChatMemory constrain conversation history?	Spring AI 如何用 conversation ID 区分模型会话历史？
+Spring AI Advisors	How does a Spring AI Advisor wrap prompt requests and model responses?	Spring AI Advisor 怎样控制处理链的调用顺序？
+Spring AI ETL Pipeline	What separates DocumentReader, DocumentTransformer and DocumentWriter?	Spring AI TokenTextSplitter 如何给长文档分片？
+Spring AI Retrieval Augmented Generation	How does QuestionAnswerAdvisor filter the documents retrieved for RAG?	Spring AI 遇到空上下文时如何配置 ContextualQueryAugmenter？
+Spring AI Structured Output Converter	How does BeanOutputConverter build structured format instructions?	Spring AI ListOutputConverter 和 MapOutputConverter 区别是什么？
+Spring AI Tool Calling	How do Spring AI ToolCallback definitions reach the chat model?	怎样用 Spring AI @Tool 注解声明工具方法？
+Spring AI PgVector	Which distance and index types does Spring AI PgVectorStore configure?	Spring AI 的 PgVectorStore 怎样初始化表和向量索引？
+Spring AI Milvus	Which connection properties does Spring AI MilvusVectorStore require?	Spring AI MilvusVectorStore 如何配置索引类型与相似度量？
+Spring AI Elasticsearch	What are dimensions and similarity in Spring AI ElasticsearchVectorStore?	Spring AI Elasticsearch 向量存储怎么初始化 schema？
+Apache Kafka Design	When can committing offsets after processing lead to duplicate delivery?	Kafka 的生产者幂等写入和事务分别解决什么问题？
+Apache Kafka Operations	How can operators reassign partitions between Kafka brokers?	Kafka 用哪些管理工具查询消费组偏移和积压？
+Apache Kafka Connect	How do Kafka Connect standalone and distributed workers differ?	Kafka Connect 怎样持久化 connector 的配置、偏移量和状态？
+Kafka ZooKeeper to KRaft Migration	How should operators prepare for a Kafka ZooKeeper-to-KRaft migration?	Kafka KRaft 迁移时如何按顺序操作 controller 与 broker？
+RocketMQ Core Concepts	What do the NameServer and brokers do in RocketMQ?	RocketMQ topic、tag 和消息 keys 分别覆盖什么职责？
+RocketMQ Ordered Messages	How does RocketMQ select the same message queue for one order ID?	RocketMQ 订单有序示例如何自定义队列选择器？
+RocketMQ Transactional Messages	How does a RocketMQ producer resolve half messages with state checks?	RocketMQ 半消息何时经二阶段提交成为可消费消息？
+RocketMQ Consumer Best Practices	What should a RocketMQ consumer consider when downstream code retries?	RocketMQ 消费最佳实践怎样应对启动后大量消息堆积？
+pgvector Reference	How do HNSW iterative scans interact with selective filters?	pgvector 的 IVFFlat probes 和 HNSW ef_search 分别影响什么？
+Milvus Boolean Expressions	How does the Milvus Boolean expression syntax filter scalar values?	Milvus 查询时如何给标量字段写 IN 和比较条件？
+Milvus Vector Indexes	How do IVF and FLAT index options differ in Milvus?	Milvus 文档怎样解释 nlist 和 nprobe？
+Milvus Similarity Metrics	Which Milvus metric compares binary vectors by differing bits?	Milvus 的 L2 距离和内积衡量向量相似度时有什么差异？
+LangGraph Persistence	How are a thread ID, state snapshots and checkpoints related in LangGraph?	LangGraph 的 checkpoint 对应图的什么执行边界？
+LangGraph Durable Execution	Why wrap nondeterministic side effects in tasks for durable execution?	LangGraph 崩溃重放时如何让写入或发送操作保持幂等？
+LangGraph Graph API	How does a LangGraph conditional edge use Send for parallel fan-out?	LangGraph StateGraph 的 reducer 如何合并并行更新？
+LangGraph Streaming Guide	How do LangGraph updates and values streaming modes differ?	LangGraph 子图的流式事件怎样识别命名空间？
+FastAPI Concurrency and async	When should a FastAPI path function use async def instead of def?	FastAPI 怎样运行普通 def 依赖以避免堵塞事件循环？
+FastAPI Lifespan Events	How does a lifespan context manager load and release FastAPI resources?	FastAPI lifespan 与旧 startup 和 shutdown 事件的关系是什么？
+FastAPI Background Tasks	When do FastAPI background tasks run relative to sending the response?	FastAPI 文档怎样建议处理跨进程的重型后台任务？
+FastAPI OAuth2 Scopes	How does SecurityScopes enforce permissions in FastAPI?	FastAPI OAuth2 scopes 如何写进 OpenAPI 并参与校验？
+FastAPI Response Models	How can response_model filter private data from a response?	FastAPI 怎样用 response_model_exclude_unset 排除默认字段？
+vLLM Automatic Prefix Caching	How does vLLM reuse the KV cache of a shared prompt prefix?	vLLM APC 提升 prefill 还是逐 token decode？
+vLLM Structured Outputs	How can vLLM constrain generated JSON to a schema?	vLLM 结构化输出怎样用 choice 或 regex 限定结果？
+vLLM Conserving Memory	Which vLLM settings constrain sequences or model length to save memory?	vLLM 如何降低图捕获或多模态输入的显存开销？
+Ollama REST API	What do prompt_eval_count and eval_count measure?	Ollama 原生 API 如何设置 keep_alive 及获取推理耗时？
+Ollama Modelfile	Which Ollama Modelfile setting controls context length?	Ollama Modelfile 的 TEMPLATE、SYSTEM 和 FROM 分别配置什么？
+SGLang Prefill Decode Disaggregation	Why deploy SGLang prefill and decode in separate worker groups?	SGLang PD 分离部署时如何启动 prefill 和 decode 实例？
+Docker Compose Startup Order	How does service_healthy affect Compose startup order?	Docker Compose 怎样等待数据库 healthcheck 就绪再启动应用？
+Redis Streams	How can a Redis Streams consumer group inspect and reclaim pending entries?	Redis Streams 怎样创建消费组并读取组内新消息？
+Redis ACL	How do Redis ACLs restrict commands and key patterns?	Redis ACL 的 ACL SETUSER 怎样限定命令类别和键名？
+RabbitMQ Consumer Acknowledgements and Publisher Confirms	How do consumer delivery acknowledgements differ from publisher confirms?	RabbitMQ 怎样用 basic.nack 把未确认投递重新入队？
+	Tardigrade cryptobiosis trehalose metabolism in polar lichens	龟兹国壁画赭石颜料矿物谱系
+	Renaissance lute tablature scoring conventions	海王星海卫二逆行轨道潮汐起源

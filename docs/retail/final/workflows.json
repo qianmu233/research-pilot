@@ -1,0 +1,206 @@
+[
+  {
+    "question": "生成2010年4月经营复盘报告，覆盖销售、商品、地区、客户、退货及变化来源",
+    "query": {
+      "kind": "review",
+      "start": "2010-04-01",
+      "end": "2010-05-01",
+      "previous_start": "2010-03-01",
+      "previous_end": "2010-04-01",
+      "country": null,
+      "sku": null,
+      "top": 10,
+      "grain": "month"
+    },
+    "single": {
+      "executor": "one sequential dispatcher",
+      "report_bytes": 8881,
+      "coverage": 6,
+      "seconds": 0.5119,
+      "tokens": 0,
+      "tool_count": 6
+    },
+    "rules_parallel": {
+      "status": "completed",
+      "same_sections": true,
+      "coverage": 6,
+      "quality": "full",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:rules",
+        "retail_dispatch:6",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "usage": {
+        "known_calls": 0,
+        "unknown_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd_upper": null
+      },
+      "calls": 0,
+      "seconds": 0.4605,
+      "error": null
+    },
+    "qwen_parallel": {
+      "status": "completed",
+      "same_sections": true,
+      "coverage": 6,
+      "quality": "full",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:local_model",
+        "retail_dispatch:6",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "usage": {
+        "known_calls": 1,
+        "unknown_calls": 0,
+        "input_tokens": 211,
+        "output_tokens": 14,
+        "estimated_usd_upper": null
+      },
+      "calls": 1,
+      "seconds": 30.2714,
+      "error": null
+    }
+  },
+  {
+    "question": "生成2010年9月经营复盘报告，覆盖销售、商品、地区、客户、退货及变化来源",
+    "query": {
+      "kind": "review",
+      "start": "2010-09-01",
+      "end": "2010-10-01",
+      "previous_start": "2010-08-01",
+      "previous_end": "2010-09-01",
+      "country": null,
+      "sku": null,
+      "top": 10,
+      "grain": "month"
+    },
+    "single": {
+      "executor": "one sequential dispatcher",
+      "report_bytes": 8872,
+      "coverage": 6,
+      "seconds": 0.5884,
+      "tokens": 0,
+      "tool_count": 6
+    },
+    "rules_parallel": {
+      "status": "completed",
+      "same_sections": true,
+      "coverage": 6,
+      "quality": "full",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:rules",
+        "retail_dispatch:6",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "usage": {
+        "known_calls": 0,
+        "unknown_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd_upper": null
+      },
+      "calls": 0,
+      "seconds": 0.4705,
+      "error": null
+    },
+    "qwen_parallel": {
+      "status": "completed",
+      "same_sections": true,
+      "coverage": 6,
+      "quality": "full",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:local_model",
+        "retail_dispatch:6",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "usage": {
+        "known_calls": 1,
+        "unknown_calls": 0,
+        "input_tokens": 211,
+        "output_tokens": 14,
+        "estimated_usd_upper": null
+      },
+      "calls": 1,
+      "seconds": 1.832,
+      "error": null
+    }
+  },
+  {
+    "question": "生成2011年11月经营复盘报告，覆盖销售、商品、地区、客户、退货及变化来源",
+    "query": {
+      "kind": "review",
+      "start": "2011-11-01",
+      "end": "2011-12-01",
+      "previous_start": "2011-10-01",
+      "previous_end": "2011-11-01",
+      "country": null,
+      "sku": null,
+      "top": 10,
+      "grain": "month"
+    },
+    "single": {
+      "executor": "one sequential dispatcher",
+      "report_bytes": 8995,
+      "coverage": 6,
+      "seconds": 1.4958,
+      "tokens": 0,
+      "tool_count": 6
+    },
+    "rules_parallel": {
+      "status": "completed",
+      "same_sections": true,
+      "coverage": 6,
+      "quality": "full",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:rules",
+        "retail_dispatch:6",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "usage": {
+        "known_calls": 0,
+        "unknown_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd_upper": null
+      },
+      "calls": 0,
+      "seconds": 0.6422,
+      "error": null
+    },
+    "qwen_parallel": {
+      "status": "completed",
+      "same_sections": true,
+      "coverage": 6,
+      "quality": "full",
+      "trace": [
+        "retail_supervisor",
+        "retail_plan:local_model",
+        "retail_dispatch:6",
+        "retail_reconcile",
+        "retail_report"
+      ],
+      "usage": {
+        "known_calls": 1,
+        "unknown_calls": 0,
+        "input_tokens": 212,
+        "output_tokens": 14,
+        "estimated_usd_upper": null
+      },
+      "calls": 1,
+      "seconds": 1.5061,
+      "error": null
+    }
+  }
+]

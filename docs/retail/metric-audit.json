@@ -1,0 +1,14 @@
+{
+  "lines": 83343,
+  "invoices": 3462,
+  "net_gbp": "1456145.800000",
+  "valid_orders": 2769,
+  "positive_valid_amount_gbp": "1503866.780000",
+  "net_units": "737182",
+  "active_customers": 1664,
+  "cancelled_invoices": 441,
+  "return_and_cancel_gbp": "-47720.980000",
+  "positive_aov": "543.1082629107981220657276995",
+  "net_per_valid_order": "525.8742506319971108703503070",
+  "net_minus_positive_valid_amount": "-47720.980000"
+}

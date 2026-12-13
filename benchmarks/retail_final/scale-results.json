@@ -1,0 +1,1245 @@
+{
+  "dataset": "uci-v1-full-572e36277c2390fb",
+  "single_file_row_cap": 20000,
+  "single_file_byte_cap": 6291456,
+  "shard_max_rows": 20000,
+  "parallel_containers": 2,
+  "memory_cap_mib_per_container": 256,
+  "cpus_per_container": 0.75,
+  "rows": [
+    {
+      "size": 1000,
+      "expected": {
+        "rows": 1000,
+        "net_micro_gbp": 21970860000,
+        "units": 10659
+      },
+      "single": {
+        "status": "completed",
+        "elapsed_ms": 2156.0,
+        "code": null,
+        "container_removed": true,
+        "oom_killed": false,
+        "exit_code": 0,
+        "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+        "bytes": 18929,
+        "elapsed_s": 2.188,
+        "input_sha256": "bb092d32c9d3681760c63e16ef51f04a3008c6bc0437fd5e10734cdb789331b0",
+        "rows": 1000,
+        "net_micro_gbp": 21970860000,
+        "units": 10659,
+        "resources": {
+          "cpu_seconds": 0.059029,
+          "cgroup_peak_bytes": 74383360
+        }
+      },
+      "single_sql_exact": true
+    },
+    {
+      "size": 10000,
+      "expected": {
+        "rows": 10000,
+        "net_micro_gbp": 193742070000,
+        "units": 102631
+      },
+      "single": {
+        "status": "completed",
+        "elapsed_ms": 2094.0,
+        "code": null,
+        "container_removed": true,
+        "oom_killed": false,
+        "exit_code": 0,
+        "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+        "bytes": 196675,
+        "elapsed_s": 2.109,
+        "input_sha256": "aecfd3156929afc396ef1bad002ef0b7d7cea8991743b4407216b29abd79ad09",
+        "rows": 10000,
+        "net_micro_gbp": 193742070000,
+        "units": 102631,
+        "resources": {
+          "cpu_seconds": 0.080891,
+          "cgroup_peak_bytes": 73588736
+        }
+      },
+      "single_sql_exact": true
+    },
+    {
+      "size": 20000,
+      "expected": {
+        "rows": 20000,
+        "net_micro_gbp": 350756300000,
+        "units": 176337
+      },
+      "single": {
+        "status": "completed",
+        "elapsed_ms": 2078.0,
+        "code": null,
+        "container_removed": true,
+        "oom_killed": false,
+        "exit_code": 0,
+        "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+        "bytes": 404747,
+        "elapsed_s": 2.093,
+        "input_sha256": "57ec35df127749eb35184fe48a6b8875846cb10b76237531510b1e2e691a0648",
+        "rows": 20000,
+        "net_micro_gbp": 350756300000,
+        "units": 176337,
+        "resources": {
+          "cpu_seconds": 0.077842,
+          "cgroup_peak_bytes": 73846784
+        }
+      },
+      "single_sql_exact": true
+    },
+    {
+      "size": 100000,
+      "expected": {
+        "rows": 100000,
+        "net_micro_gbp": 1852048026000,
+        "units": 1105262
+      },
+      "single": {
+        "status": "failed",
+        "elapsed_ms": 2047.0,
+        "code": "SANDBOX_RUN_FAILED",
+        "container_removed": true,
+        "oom_killed": false,
+        "exit_code": 2,
+        "stdout": "TABLE_ANALYSIS_INVALID_INPUT\n",
+        "bytes": 2065321,
+        "elapsed_s": 2.093,
+        "input_sha256": "f1e5c1e17d84f3bcca60a944264858793d868654b43caee703cd88edc4499f2f"
+      },
+      "batch": {
+        "shards": [
+          {
+            "status": "completed",
+            "elapsed_ms": 2219.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 404747,
+            "elapsed_s": 2.266,
+            "input_sha256": "57ec35df127749eb35184fe48a6b8875846cb10b76237531510b1e2e691a0648",
+            "rows": 20000,
+            "net_micro_gbp": 350756300000,
+            "units": 176337,
+            "resources": {
+              "cpu_seconds": 0.080355,
+              "cgroup_peak_bytes": 74055680
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2250.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 415165,
+            "elapsed_s": 2.297,
+            "input_sha256": "224ff03d8108fde7f8f187c80a9d5e0f65e38a9c6e5679d21b2f82d4884fcfe8",
+            "rows": 20000,
+            "net_micro_gbp": 371758260000,
+            "units": 196000,
+            "resources": {
+              "cpu_seconds": 0.079236,
+              "cgroup_peak_bytes": 74637312
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2344.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 413608,
+            "elapsed_s": 2.375,
+            "input_sha256": "725efdd74b3d7de5b20ebe6d9e33828dc0721826a7cabd56996c6e225ad21e09",
+            "rows": 20000,
+            "net_micro_gbp": 415449820000,
+            "units": 221084,
+            "resources": {
+              "cpu_seconds": 0.086088,
+              "cgroup_peak_bytes": 75747328
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2281.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 414904,
+            "elapsed_s": 2.312,
+            "input_sha256": "669a0240dd96d13be680ff6ddda87556e87c10295192f3c67589111d8d65d90c",
+            "rows": 20000,
+            "net_micro_gbp": 342268844000,
+            "units": 229266,
+            "resources": {
+              "cpu_seconds": 0.083634,
+              "cgroup_peak_bytes": 75259904
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2188.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 417029,
+            "elapsed_s": 2.219,
+            "input_sha256": "54a1eb075a1068cfbad8b2cabd30414119e1b310d2c3ae06afe59d323f9d136d",
+            "rows": 20000,
+            "net_micro_gbp": 371814802000,
+            "units": 282575,
+            "resources": {
+              "cpu_seconds": 0.081446,
+              "cgroup_peak_bytes": 73744384
+            }
+          }
+        ],
+        "shard_count": 5,
+        "totals": {
+          "rows": 100000,
+          "net_micro_gbp": 1852048026000,
+          "units": 1105262
+        },
+        "peak_container_bytes": 75747328,
+        "cpu_seconds_sum": 0.410759,
+        "split_seconds": 0.016,
+        "wall_s": 6.844,
+        "sql_exact": true
+      }
+    },
+    {
+      "size": 1033036,
+      "expected": {
+        "rows": 1033036,
+        "net_micro_gbp": 18855533698000,
+        "units": 10409779
+      },
+      "single": {
+        "status": "rejected",
+        "code": "FILE_SIZE_LIMIT",
+        "bytes": 22484919,
+        "elapsed_s": 0.156
+      },
+      "batch": {
+        "shards": [
+          {
+            "status": "completed",
+            "elapsed_ms": 2421.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 404747,
+            "elapsed_s": 2.469,
+            "input_sha256": "57ec35df127749eb35184fe48a6b8875846cb10b76237531510b1e2e691a0648",
+            "rows": 20000,
+            "net_micro_gbp": 350756300000,
+            "units": 176337,
+            "resources": {
+              "cpu_seconds": 0.086966,
+              "cgroup_peak_bytes": 74289152
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2406.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 415165,
+            "elapsed_s": 2.453,
+            "input_sha256": "224ff03d8108fde7f8f187c80a9d5e0f65e38a9c6e5679d21b2f82d4884fcfe8",
+            "rows": 20000,
+            "net_micro_gbp": 371758260000,
+            "units": 196000,
+            "resources": {
+              "cpu_seconds": 0.083171,
+              "cgroup_peak_bytes": 74588160
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2250.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 413608,
+            "elapsed_s": 2.297,
+            "input_sha256": "725efdd74b3d7de5b20ebe6d9e33828dc0721826a7cabd56996c6e225ad21e09",
+            "rows": 20000,
+            "net_micro_gbp": 415449820000,
+            "units": 221084,
+            "resources": {
+              "cpu_seconds": 0.076244,
+              "cgroup_peak_bytes": 75190272
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2234.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 414904,
+            "elapsed_s": 2.25,
+            "input_sha256": "669a0240dd96d13be680ff6ddda87556e87c10295192f3c67589111d8d65d90c",
+            "rows": 20000,
+            "net_micro_gbp": 342268844000,
+            "units": 229266,
+            "resources": {
+              "cpu_seconds": 0.076181,
+              "cgroup_peak_bytes": 75403264
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2282.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 417029,
+            "elapsed_s": 2.328,
+            "input_sha256": "54a1eb075a1068cfbad8b2cabd30414119e1b310d2c3ae06afe59d323f9d136d",
+            "rows": 20000,
+            "net_micro_gbp": 371814802000,
+            "units": 282575,
+            "resources": {
+              "cpu_seconds": 0.076914,
+              "cgroup_peak_bytes": 74084352
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2344.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435787,
+            "elapsed_s": 2.375,
+            "input_sha256": "1f30e9d86f1dc96b9c4489f6ff5ba5b625006c36f0b5ece186c8abd1b755d0bf",
+            "rows": 20000,
+            "net_micro_gbp": 359105612000,
+            "units": 193253,
+            "resources": {
+              "cpu_seconds": 0.0774,
+              "cgroup_peak_bytes": 74895360
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2469.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436758,
+            "elapsed_s": 2.5,
+            "input_sha256": "54cdf5a62aafd2ed412c948d770a2698a9dbd55da00d3f01df9e56204cf54803",
+            "rows": 20000,
+            "net_micro_gbp": 372868111000,
+            "units": 293850,
+            "resources": {
+              "cpu_seconds": 0.091454,
+              "cgroup_peak_bytes": 74776576
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2344.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 438531,
+            "elapsed_s": 2.36,
+            "input_sha256": "bc8cb5780bbe06aef21f539f59eb08b8b7b91e8c354e1e16be45bf44537b97aa",
+            "rows": 20000,
+            "net_micro_gbp": 418090441000,
+            "units": 213466,
+            "resources": {
+              "cpu_seconds": 0.09989,
+              "cgroup_peak_bytes": 75436032
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2531.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437259,
+            "elapsed_s": 2.578,
+            "input_sha256": "9649c3df22eeb995ff209eed2d99e964d4620e0c2c4d8a65c55cf72902c66e7f",
+            "rows": 20000,
+            "net_micro_gbp": 305968211000,
+            "units": 196764,
+            "resources": {
+              "cpu_seconds": 0.080205,
+              "cgroup_peak_bytes": 75137024
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2437.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436916,
+            "elapsed_s": 2.469,
+            "input_sha256": "9394a5b3565b8694b2ca4711f481bf778541eb32cd77df07c5061f54df634c74",
+            "rows": 20000,
+            "net_micro_gbp": 360313910000,
+            "units": 209826,
+            "resources": {
+              "cpu_seconds": 0.080897,
+              "cgroup_peak_bytes": 74461184
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2328.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435893,
+            "elapsed_s": 2.344,
+            "input_sha256": "753184bf5bc541ea9db16a6c2c610c0f5e7b278ebb2e1b54ef0022f49968b2d9",
+            "rows": 20000,
+            "net_micro_gbp": 327670860000,
+            "units": 192513,
+            "resources": {
+              "cpu_seconds": 0.079294,
+              "cgroup_peak_bytes": 74575872
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2219.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436241,
+            "elapsed_s": 2.265,
+            "input_sha256": "36b829a1b6a9c21b18eff8070bb5f55708f5a59c9ade7c7200d0b8c9d100db2d",
+            "rows": 20000,
+            "net_micro_gbp": 350064340000,
+            "units": 204107,
+            "resources": {
+              "cpu_seconds": 0.075042,
+              "cgroup_peak_bytes": 75751424
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2297.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437230,
+            "elapsed_s": 2.329,
+            "input_sha256": "98ca2e7b6b3ce28bb7fc8cc04e05fa22445a3d1c4b0b12ba2c0a37329b6f5e2a",
+            "rows": 20000,
+            "net_micro_gbp": 347098410000,
+            "units": 184526,
+            "resources": {
+              "cpu_seconds": 0.077251,
+              "cgroup_peak_bytes": 76390400
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2297.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437638,
+            "elapsed_s": 2.343,
+            "input_sha256": "fb2bc54ec21fa433874d1c8c48df4450812476dc37a5468a5e0a08947e2db96b",
+            "rows": 20000,
+            "net_micro_gbp": 345208470000,
+            "units": 191017,
+            "resources": {
+              "cpu_seconds": 0.081073,
+              "cgroup_peak_bytes": 75481088
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2359.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437603,
+            "elapsed_s": 2.406,
+            "input_sha256": "8ebccc5dcb8c47fbdc5c2e24f0a48223a1f475c98f4438afed83b5164faa19d9",
+            "rows": 20000,
+            "net_micro_gbp": 395820000000,
+            "units": 331240,
+            "resources": {
+              "cpu_seconds": 0.077337,
+              "cgroup_peak_bytes": 74919936
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2312.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 438624,
+            "elapsed_s": 2.36,
+            "input_sha256": "e9acd2b307e73d941d0b93b9ffba812802a73d1b4b05276b1a1eb08da43da333",
+            "rows": 20000,
+            "net_micro_gbp": 386643930000,
+            "units": 184809,
+            "resources": {
+              "cpu_seconds": 0.078125,
+              "cgroup_peak_bytes": 75628544
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2360.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 438099,
+            "elapsed_s": 2.39,
+            "input_sha256": "e4a7fa5c1419f49ebf0bae290c0d3802172c8e20f87d1648620bb6a14706be3f",
+            "rows": 20000,
+            "net_micro_gbp": 379812201000,
+            "units": 224256,
+            "resources": {
+              "cpu_seconds": 0.077886,
+              "cgroup_peak_bytes": 74645504
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2406.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 440358,
+            "elapsed_s": 2.437,
+            "input_sha256": "23cbfe67e4d7354d605e612fa71df4db448b0066b6e213efcb244b65ec804673",
+            "rows": 20000,
+            "net_micro_gbp": 436785230000,
+            "units": 233373,
+            "resources": {
+              "cpu_seconds": 0.072694,
+              "cgroup_peak_bytes": 74301440
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2265.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 439352,
+            "elapsed_s": 2.313,
+            "input_sha256": "27c3f80e50cab83ebaf58d101f823dfd6d8f5b0da2c19db8b769ef8236ce6c62",
+            "rows": 20000,
+            "net_micro_gbp": 389517540000,
+            "units": 235001,
+            "resources": {
+              "cpu_seconds": 0.076525,
+              "cgroup_peak_bytes": 75161600
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2234.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437389,
+            "elapsed_s": 2.282,
+            "input_sha256": "b352f8b4b9ab2a0221508719d0173703640caaba3cd81fc15910f4ede80c1399",
+            "rows": 20000,
+            "net_micro_gbp": 360693160000,
+            "units": 216234,
+            "resources": {
+              "cpu_seconds": 0.080005,
+              "cgroup_peak_bytes": 75390976
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2218.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435739,
+            "elapsed_s": 2.234,
+            "input_sha256": "7e4393d93a24913e92fcb2d95a85bbd94155af58ebaa1c707892c831efb62277",
+            "rows": 20000,
+            "net_micro_gbp": 327971690000,
+            "units": 168060,
+            "resources": {
+              "cpu_seconds": 0.073648,
+              "cgroup_peak_bytes": 74174464
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2219.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435358,
+            "elapsed_s": 2.25,
+            "input_sha256": "af14296f8809825f8ad99be84ccbd727a8e51e524ec41e492d9990221e892a34",
+            "rows": 20000,
+            "net_micro_gbp": 412147461000,
+            "units": 185283,
+            "resources": {
+              "cpu_seconds": 0.076521,
+              "cgroup_peak_bytes": 74629120
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2375.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 434212,
+            "elapsed_s": 2.422,
+            "input_sha256": "816970cf2f653326a0d03a123f529a81e36fb6cd16a66e7911a2ba2589991a2f",
+            "rows": 20000,
+            "net_micro_gbp": 400921230000,
+            "units": 188489,
+            "resources": {
+              "cpu_seconds": 0.084888,
+              "cgroup_peak_bytes": 74838016
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2484.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 433922,
+            "elapsed_s": 2.531,
+            "input_sha256": "1f4af7aa3c5a3386002448c4fb17a675b3e5606c6526f75ba2d34364849e69b5",
+            "rows": 20000,
+            "net_micro_gbp": 307504161000,
+            "units": 151498,
+            "resources": {
+              "cpu_seconds": 0.078356,
+              "cgroup_peak_bytes": 75350016
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 3094.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435137,
+            "elapsed_s": 3.156,
+            "input_sha256": "97498efd3601da7f42a497a0ebc7e4d1abe7a964799c95d36ff375fc5be86e4c",
+            "rows": 20000,
+            "net_micro_gbp": 362447090000,
+            "units": 177428,
+            "resources": {
+              "cpu_seconds": 0.091375,
+              "cgroup_peak_bytes": 75993088
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2984.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 432661,
+            "elapsed_s": 3.031,
+            "input_sha256": "2f48f7f07ecf438109071a172c3b882f3833156c25abe659db08631f9bb4d9c7",
+            "rows": 20000,
+            "net_micro_gbp": 333448790000,
+            "units": 142951,
+            "resources": {
+              "cpu_seconds": 0.087036,
+              "cgroup_peak_bytes": 75718656
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2531.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 434576,
+            "elapsed_s": 2.579,
+            "input_sha256": "ce4e49c4726a5910587c39e797004d7757002c496282526bc3a5b2b7dd911bd3",
+            "rows": 20000,
+            "net_micro_gbp": 333472100000,
+            "units": 178765,
+            "resources": {
+              "cpu_seconds": 0.079984,
+              "cgroup_peak_bytes": 74567680
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2532.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 433797,
+            "elapsed_s": 2.578,
+            "input_sha256": "c86f06951a4a677080030c7bbe2f96b0000415bbd378be84b73dbbfa967f43f2",
+            "rows": 20000,
+            "net_micro_gbp": 366511780000,
+            "units": 183108,
+            "resources": {
+              "cpu_seconds": 0.083935,
+              "cgroup_peak_bytes": 75010048
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2391.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435407,
+            "elapsed_s": 2.421,
+            "input_sha256": "dfe50f83663cc6c98f716718aa36473cec6ce10767baa48eb259a2bca1ebaed7",
+            "rows": 20000,
+            "net_micro_gbp": 330599510000,
+            "units": 176337,
+            "resources": {
+              "cpu_seconds": 0.07435,
+              "cgroup_peak_bytes": 75149312
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2390.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437330,
+            "elapsed_s": 2.422,
+            "input_sha256": "c0e3c34fd4ec581bd66acc1b08d933c0f068d7e8ff24c80aa105cfac459efb7f",
+            "rows": 20000,
+            "net_micro_gbp": 362170230000,
+            "units": 210371,
+            "resources": {
+              "cpu_seconds": 0.074845,
+              "cgroup_peak_bytes": 75091968
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2625.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436034,
+            "elapsed_s": 2.657,
+            "input_sha256": "59d61213bd268fc660298874bef22a6c58ad25fcd4891176e781dd72d4fc2a76",
+            "rows": 20000,
+            "net_micro_gbp": 366266330000,
+            "units": 177902,
+            "resources": {
+              "cpu_seconds": 0.082272,
+              "cgroup_peak_bytes": 74379264
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2422.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436354,
+            "elapsed_s": 2.453,
+            "input_sha256": "35e0f23119c49f81f78fc26e686d3a4bc042bd211e24443f70d58f38e60e6220",
+            "rows": 20000,
+            "net_micro_gbp": 368145850000,
+            "units": 207160,
+            "resources": {
+              "cpu_seconds": 0.074655,
+              "cgroup_peak_bytes": 75071488
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 3234.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435632,
+            "elapsed_s": 3.266,
+            "input_sha256": "44f1246f8edff4ff03526b426943f4eb8029a34e78fd787ed364d819104c9693",
+            "rows": 20000,
+            "net_micro_gbp": 327504421000,
+            "units": 185433,
+            "resources": {
+              "cpu_seconds": 0.12863,
+              "cgroup_peak_bytes": 75386880
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 3328.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436781,
+            "elapsed_s": 3.359,
+            "input_sha256": "541a966af8d61d2d4bfe381ee770eb9dc9bf8dafd5f297b3a7491f13cf7019cf",
+            "rows": 20000,
+            "net_micro_gbp": 338047930000,
+            "units": 183564,
+            "resources": {
+              "cpu_seconds": 0.096922,
+              "cgroup_peak_bytes": 74592256
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2625.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 438685,
+            "elapsed_s": 2.672,
+            "input_sha256": "127b2f2a15c2aea0e00119e715d6fb69dfbd64edf13b6ada50d35ddf3051ac9e",
+            "rows": 20000,
+            "net_micro_gbp": 421709910000,
+            "units": 223009,
+            "resources": {
+              "cpu_seconds": 0.086628,
+              "cgroup_peak_bytes": 74928128
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2656.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436730,
+            "elapsed_s": 2.688,
+            "input_sha256": "bb5f48cd0479e225230ee4e51dcf6ba976422ff243c2e2612236d8015066fb82",
+            "rows": 20000,
+            "net_micro_gbp": 375056600000,
+            "units": 195792,
+            "resources": {
+              "cpu_seconds": 0.096982,
+              "cgroup_peak_bytes": 74493952
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2594.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436346,
+            "elapsed_s": 2.625,
+            "input_sha256": "d3215d7a9358ad4f70eaa54721ea02e3a848cc5a1d6a021624f68777a4d8277a",
+            "rows": 20000,
+            "net_micro_gbp": 392219830000,
+            "units": 186397,
+            "resources": {
+              "cpu_seconds": 0.077744,
+              "cgroup_peak_bytes": 74022912
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2484.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 433392,
+            "elapsed_s": 2.515,
+            "input_sha256": "27cd88bef5399d1da3f8344bb02e06e160ebfbdf8cc14bcc0e567c2cfeaec6a5",
+            "rows": 20000,
+            "net_micro_gbp": 304148880000,
+            "units": 172499,
+            "resources": {
+              "cpu_seconds": 0.075894,
+              "cgroup_peak_bytes": 75014144
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2438.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436956,
+            "elapsed_s": 2.468,
+            "input_sha256": "8a6acd9e3f1ad779b510e070bb7693a1a8284f4d0f1572951aac300b75ba70b0",
+            "rows": 20000,
+            "net_micro_gbp": 388110031000,
+            "units": 223487,
+            "resources": {
+              "cpu_seconds": 0.080989,
+              "cgroup_peak_bytes": 75153408
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2422.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 439979,
+            "elapsed_s": 2.469,
+            "input_sha256": "00c803dc475bbdc49f1160982cfba5007726a38218e340a04377152cb327fff1",
+            "rows": 20000,
+            "net_micro_gbp": 440499000000,
+            "units": 265545,
+            "resources": {
+              "cpu_seconds": 0.075136,
+              "cgroup_peak_bytes": 74084352
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 3125.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 436393,
+            "elapsed_s": 3.141,
+            "input_sha256": "88639a75c7ea45260fb1fafdfffadcf847deffac538f30d0579db27b8a53e214",
+            "rows": 20000,
+            "net_micro_gbp": 337553300000,
+            "units": 191772,
+            "resources": {
+              "cpu_seconds": 0.082748,
+              "cgroup_peak_bytes": 75440128
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2968.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 438143,
+            "elapsed_s": 3.0,
+            "input_sha256": "11ed086a371744cdcd04bc0ca58ce45b69db7b8faf298e6394af54cefda84b37",
+            "rows": 20000,
+            "net_micro_gbp": 390433180000,
+            "units": 217545,
+            "resources": {
+              "cpu_seconds": 0.087098,
+              "cgroup_peak_bytes": 73781248
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2547.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 438199,
+            "elapsed_s": 2.594,
+            "input_sha256": "dec8b2a1126f2dc66af03088e3f15c324c6946b5a1c92829ad3d467cd9b54882",
+            "rows": 20000,
+            "net_micro_gbp": 433523942000,
+            "units": 226187,
+            "resources": {
+              "cpu_seconds": 0.103011,
+              "cgroup_peak_bytes": 75309056
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2484.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437900,
+            "elapsed_s": 2.516,
+            "input_sha256": "a5f91213c4773086364cd66885369a76ebcd6c3125535a02ed48d35c3136e328",
+            "rows": 20000,
+            "net_micro_gbp": 400930380000,
+            "units": 214487,
+            "resources": {
+              "cpu_seconds": 0.108828,
+              "cgroup_peak_bytes": 75313152
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2703.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 437207,
+            "elapsed_s": 2.734,
+            "input_sha256": "c7a32dcee42dec21aa5b34ff45e24187d49c4ff6ed9e496712c8761efbabd32d",
+            "rows": 20000,
+            "net_micro_gbp": 317624250000,
+            "units": 174760,
+            "resources": {
+              "cpu_seconds": 0.084049,
+              "cgroup_peak_bytes": 75251712
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2688.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 435857,
+            "elapsed_s": 2.734,
+            "input_sha256": "c551eccbfc6c764237d20058b32643eb3b9403810181d1962ca0a2ea6ac669de",
+            "rows": 20000,
+            "net_micro_gbp": 378431080000,
+            "units": 216663,
+            "resources": {
+              "cpu_seconds": 0.082075,
+              "cgroup_peak_bytes": 74911744
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2703.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 434990,
+            "elapsed_s": 2.734,
+            "input_sha256": "2e0887e58d521c384e0c2cdd33364dc27c4ff8849f3cbc39a9b0d702fcb9402b",
+            "rows": 20000,
+            "net_micro_gbp": 374388510000,
+            "units": 177991,
+            "resources": {
+              "cpu_seconds": 0.078769,
+              "cgroup_peak_bytes": 74743808
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2781.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 434889,
+            "elapsed_s": 2.813,
+            "input_sha256": "62a7f5d588e25740f7a9b19fb563f6adbf4be7ea06e4139c7ab711947d784838",
+            "rows": 20000,
+            "net_micro_gbp": 352691010000,
+            "units": 185129,
+            "resources": {
+              "cpu_seconds": 0.09056,
+              "cgroup_peak_bytes": 74571776
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2609.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 446873,
+            "elapsed_s": 2.625,
+            "input_sha256": "8f910cd003db33456ce6af72f62d93c92b4d981d0b78581af795accf06b66577",
+            "rows": 20000,
+            "net_micro_gbp": 343683320000,
+            "units": 162232,
+            "resources": {
+              "cpu_seconds": 0.084453,
+              "cgroup_peak_bytes": 75186176
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2516.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 452397,
+            "elapsed_s": 2.547,
+            "input_sha256": "371737c0c6f8775d122c046ea4ac6e6a3172d1c323ae49a25908d9f72e0c7693",
+            "rows": 20000,
+            "net_micro_gbp": 309100090000,
+            "units": 164731,
+            "resources": {
+              "cpu_seconds": 0.084103,
+              "cgroup_peak_bytes": 74375168
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2296.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 453815,
+            "elapsed_s": 2.328,
+            "input_sha256": "e0974a2746c811f3b4e71d5eb68e15e4eff68f4399f68b5ca510013dd901e383",
+            "rows": 20000,
+            "net_micro_gbp": 319426040000,
+            "units": 167791,
+            "resources": {
+              "cpu_seconds": 0.078379,
+              "cgroup_peak_bytes": 74289152
+            }
+          },
+          {
+            "status": "completed",
+            "elapsed_ms": 2297.0,
+            "code": null,
+            "container_removed": true,
+            "oom_killed": false,
+            "exit_code": 0,
+            "stdout": "TABLE_ANALYSIS_COMPLETE\n",
+            "bytes": 295780,
+            "elapsed_s": 2.312,
+            "input_sha256": "4db9be571681650cac54d76ca35e642009dc40a47aa57d4dd4fb6100799b2395",
+            "rows": 13036,
+            "net_micro_gbp": 251137320000,
+            "units": 117916,
+            "resources": {
+              "cpu_seconds": 0.066357,
+              "cgroup_peak_bytes": 75616256
+            }
+          }
+        ],
+        "shard_count": 52,
+        "totals": {
+          "rows": 1033036,
+          "net_micro_gbp": 18855533698000,
+          "units": 10409779
+        },
+        "peak_container_bytes": 76390400,
+        "cpu_seconds_sum": 4.315774,
+        "split_seconds": 0.281,
+        "wall_s": 66.5,
+        "sql_exact": true
+      }
+    }
+  ],
+  "source_export_seconds": 6.11,
+  "source_export_bytes": 22484919,
+  "source_export_sha256": "58c9bbb8f30ca219f778b743a84a60cea19a06a222a0e5faa6ed3eef1b9f677c"
+}

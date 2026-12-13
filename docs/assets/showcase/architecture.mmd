@@ -1,0 +1,28 @@
+graph TD
+  Web["React · AI 聊天工作台"] --> Api["FastAPI · 会话与 RBAC"]
+  Bot["飞书机器人 · SDK 长连接"] --> Bind["身份绑定与群授权"]
+  Bind --> Queue["SQLite 事件去重与异步任务"]
+  Queue --> Cards["受理与结果卡片"]
+  Cards --> SSO["飞书 SSO · 一次性兑换"]
+  SSO --> Api
+  Api --> Route["请求分流"]
+  Route --> Chat["普通多轮对话"]
+  Route --> Direct["标准经营问数"]
+  Route --> Graph["LangGraph · Supervisor 与 Worker"]
+  Queue --> Graph
+  Skills["Agent Skills · 按需加载"] --> Graph
+  Chat --> Model["Ollama 或管理员云端模型"]
+  Graph --> Model
+  Graph --> Retail["经营复盘 · 分章并行"]
+  Retail --> SQL["统一指标 · 只读 SQL"]
+  Direct --> SQL
+  SQL --> Data["Online Retail II 快照"]
+  Graph --> Research["知识调研 · RAG 与引用校验"]
+  Graph --> ERP["ERP 分支 · Java MCP 只读工具"]
+  Graph --> Files["文件分析 · Docker Sandbox"]
+  Graph --> Check["SQLite Checkpoint · 任务恢复"]
+  Graph --> Report["经营与调研报告"]
+  Chat --> Store["SQLite · 分账号会话与任务"]
+  Report --> Store
+  Report --> Review["工作台人工审批"]
+  Review --> Doc["飞书 CLI · 云文档与 Base 登记"]

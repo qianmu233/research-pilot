@@ -1,0 +1,854 @@
+{
+  "version": 2,
+  "kind": "held_out_final",
+  "label_provenance": "Assistant authored from pinned official documentation and checked against original sources before model output. Independent human review pending.",
+  "completion_rule": "Status completed, grounded claims across all requested dimensions, and report quality full. Benchmark reports path+anchor fact coverage separately and keeps every planned trial in the denominator.",
+  "citation_rubric": "Verify source ID, original revision and exact excerpt. Record relatedness, support and conflicts separately. Model-assisted labels require independent review for factual accuracy.",
+  "tasks": [
+    {
+      "id": "inventory-events",
+      "title": "Inventory consumer recovery",
+      "question": "仓储系统需要在消费者重启后恢复库存事件，并约束同一 SKU 的处理顺序。比较 Kafka、RabbitMQ 与 Redis 的确认和接管机制。决策需说明哪些保证仍依赖业务幂等。",
+      "subjects": [
+        "Kafka",
+        "RabbitMQ",
+        "Redis"
+      ],
+      "dimensions": [
+        "Kafka 重放与顺序",
+        "RabbitMQ 确认边界",
+        "Redis 待处理接管"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "Kafka Kafka 重放与顺序",
+          "scope": "Inventory consumer recovery",
+          "dimensions": [
+            "Kafka 重放与顺序"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Kafka design consumer offset at least once delivery partition ordering"
+          ]
+        },
+        {
+          "objective": "RabbitMQ RabbitMQ 确认边界",
+          "scope": "Inventory consumer recovery",
+          "dimensions": [
+            "RabbitMQ 确认边界"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "RabbitMQ consumer acknowledgements publisher confirms orthogonal delivery requeue"
+          ]
+        },
+        {
+          "objective": "Redis Redis 待处理接管",
+          "scope": "Inventory consumer recovery",
+          "dimensions": [
+            "Redis 待处理接管"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Redis Streams consumer groups PEL XAUTOCLAIM pending stale message recovery"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "Kafka 重放与顺序",
+          "fact": "Kafka 在处理后保存偏移量时，消费者失败后可能重复处理，形成至少一次语义。",
+          "source": "apache/kafka:docs/design.html",
+          "anchors": [
+            "offset|position|偏移",
+            "at.least.once|至少一次"
+          ]
+        },
+        {
+          "dimension": "RabbitMQ 确认边界",
+          "fact": "RabbitMQ 的发布确认和消费者确认属于不同链路，两者彼此独立。",
+          "source": "versioned_docs/version-4.1/confirms.md",
+          "anchors": [
+            "publisher confirm|发布确认|发布者确认",
+            "orthogonal|independent|独立|互不"
+          ]
+        },
+        {
+          "dimension": "Redis 待处理接管",
+          "fact": "Redis Streams 可通过 XAUTOCLAIM 或 XCLAIM 转移待处理消息的归属。",
+          "source": "content/develop/data-types/streams/_index.md",
+          "anchors": [
+            "XAUTOCLAIM|XCLAIM",
+            "pending|claim|待处理|转移"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order-audit",
+      "title": "Recoverable order audit trail",
+      "question": "支付后必须异步发送订单审计事件。结合 AWS 的事务发件箱示例和 Redis 官方文档，评估数据库双写、缓存恢复及副本确认边界，给出故障演练条件。",
+      "subjects": [
+        "AWS 事务发件箱",
+        "Redis"
+      ],
+      "dimensions": [
+        "事务发件箱",
+        "缓存持久化",
+        "副本确认边界"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "AWS 事务发件箱 事务发件箱",
+          "scope": "Recoverable order audit trail",
+          "dimensions": [
+            "事务发件箱"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "AWS transactional outbox pattern atomic database dual write message same transaction"
+          ]
+        },
+        {
+          "objective": "Redis 缓存持久化",
+          "scope": "Recoverable order audit trail",
+          "dimensions": [
+            "缓存持久化"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Redis persistence RDB snapshots AOF log append every write durability"
+          ]
+        },
+        {
+          "objective": "Redis 副本确认边界",
+          "scope": "Recoverable order audit trail",
+          "dimensions": [
+            "副本确认边界"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Redis replication asynchronous WAIT CP system acknowledged writes lost failover"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "事务发件箱",
+          "fact": "事务发件箱用一个事务持久化业务变更和待发送事件，处理数据库及消息双写不一致。",
+          "source": "aws-samples/transactional-outbox-pattern:README.md",
+          "anchors": [
+            "dual write|双写",
+            "transaction|事务"
+          ]
+        },
+        {
+          "dimension": "缓存持久化",
+          "fact": "Redis RDB 保存时间点快照，AOF 记录写操作以便重放。",
+          "source": "content/operate/oss_and_stack/management/persistence.md",
+          "anchors": [
+            "RDB",
+            "AOF",
+            "snapshot|快照|operation|操作"
+          ]
+        },
+        {
+          "dimension": "副本确认边界",
+          "fact": "Redis 复制默认异步，WAIT 可以等待副本确认但不能把 Redis 拓扑变成强一致 CP 系统。",
+          "source": "content/operate/oss_and_stack/management/replication.md",
+          "anchors": [
+            "WAIT",
+            "CP|strong.consisten|强一致"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenant-filter",
+      "title": "Tenant-filtered vector retrieval",
+      "question": "企业知识库基于 PostgreSQL，每次检索都要求按租户元数据过滤。用 pgvector 和 Spring AI 技术文档区分精确索引与近似召回、迭代扫描及应用侧过滤传递。",
+      "subjects": [
+        "pgvector",
+        "Spring AI"
+      ],
+      "dimensions": [
+        "精确与近似",
+        "过滤与迭代扫描",
+        "应用过滤表达式"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "pgvector 精确与近似",
+          "scope": "Tenant-filtered vector retrieval",
+          "dimensions": [
+            "精确与近似"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "pgvector exact nearest neighbor search perfect recall approximate indexes HNSW IVFFlat"
+          ]
+        },
+        {
+          "objective": "pgvector 过滤与迭代扫描",
+          "scope": "Tenant-filtered vector retrieval",
+          "dimensions": [
+            "过滤与迭代扫描"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "pgvector filtering HNSW iterative index scans after filter recall 0.8.0"
+          ]
+        },
+        {
+          "objective": "Spring AI 应用过滤表达式",
+          "scope": "Tenant-filtered vector retrieval",
+          "dimensions": [
+            "应用过滤表达式"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Spring AI PgVectorStore metadata filter expression SQL JSON path search"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "精确与近似",
+          "fact": "pgvector 默认精确近邻检索，近似索引在速度与召回之间取舍。",
+          "source": "pgvector/pgvector:README.md",
+          "anchors": [
+            "exact nearest neighbor|精确",
+            "approximate|近似|recall|召回"
+          ]
+        },
+        {
+          "dimension": "过滤与迭代扫描",
+          "fact": "近似索引检索时过滤可能导致结果不足，pgvector 从 0.8.0 支持迭代索引扫描。",
+          "source": "pgvector/pgvector:README.md",
+          "anchors": [
+            "iterative|迭代",
+            "filter|过滤"
+          ]
+        },
+        {
+          "dimension": "应用过滤表达式",
+          "fact": "Spring AI PgVectorStore 支持可移植元数据过滤表达式，底层转换到 PostgreSQL JSON path 表达式。",
+          "source": "/pages/api/vectordbs/pgvector.adoc",
+          "anchors": [
+            "filter|过滤",
+            "JSON.?path|JSON 路径"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-inference",
+      "title": "Resource planning for mixed-length inference",
+      "question": "客服推理集群既有长上下文又有短请求，目标是在预算内控制内存与延迟。结合 vLLM、Ollama 和 SGLang 的文档给出可测参数，注明哪些收益需测量。",
+      "subjects": [
+        "vLLM",
+        "Ollama",
+        "SGLang"
+      ],
+      "dimensions": [
+        "推理内存配额",
+        "本地上下文",
+        "分离部署"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "vLLM 推理内存配额",
+          "scope": "Resource planning for mixed-length inference",
+          "dimensions": [
+            "推理内存配额"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "vLLM conserving memory max_model_len max_num_seqs memory maximum sequences"
+          ]
+        },
+        {
+          "objective": "Ollama 本地上下文",
+          "scope": "Resource planning for mixed-length inference",
+          "dimensions": [
+            "本地上下文"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Ollama Modelfile num_ctx context window parameter tokens"
+          ]
+        },
+        {
+          "objective": "SGLang 分离部署",
+          "scope": "Resource planning for mixed-length inference",
+          "dimensions": [
+            "分离部署"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "SGLang prefill decode disaggregation separate workers KV cache transfer latency"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "推理内存配额",
+          "fact": "vLLM 可通过限制模型长度和单批序列数量约束内存用量。",
+          "source": "docs/configuration/conserving_memory.md",
+          "anchors": [
+            "max.model.len",
+            "max.num.seqs"
+          ]
+        },
+        {
+          "dimension": "本地上下文",
+          "fact": "Ollama Modelfile 的 num_ctx 参数设置上下文窗口大小。",
+          "source": "ollama/ollama:docs/modelfile.md",
+          "anchors": [
+            "num_ctx",
+            "context|上下文"
+          ]
+        },
+        {
+          "dimension": "分离部署",
+          "fact": "SGLang 支持 Prefill 和 Decode 分池部署，推理阶段由不同 worker 执行。",
+          "source": "docs/advanced_features/pd_disaggregation.md",
+          "anchors": [
+            "prefill",
+            "decode",
+            "disaggregat|separat|分离|分别"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rollout-drain",
+      "title": "Safe rolling upgrade of asynchronous API",
+      "question": "新版本 API 依赖数据库就绪，滚动更新中要结束旧连接和释放模型资源。用 FastAPI、Spring Boot 和 Docker Compose 的公开资料界定应用和容器职责。",
+      "subjects": [
+        "FastAPI",
+        "Spring Boot",
+        "Docker"
+      ],
+      "dimensions": [
+        "应用资源生命周期",
+        "在途请求",
+        "依赖就绪"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "FastAPI 应用资源生命周期",
+          "scope": "Safe rolling upgrade of asynchronous API",
+          "dimensions": [
+            "应用资源生命周期"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "FastAPI lifespan startup shutdown before yield release model resources"
+          ]
+        },
+        {
+          "objective": "Spring Boot 在途请求",
+          "scope": "Safe rolling upgrade of asynchronous API",
+          "dimensions": [
+            "在途请求"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Spring Boot graceful shutdown existing requests accepting new requests phase timeout"
+          ]
+        },
+        {
+          "objective": "Docker 依赖就绪",
+          "scope": "Safe rolling upgrade of asynchronous API",
+          "dimensions": [
+            "依赖就绪"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Docker Compose startup order depends_on service_healthy healthcheck"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "应用资源生命周期",
+          "fact": "FastAPI lifespan 上下文在 yield 前初始化资源，在 yield 后执行清理。",
+          "source": "docs/en/docs/advanced/events.md",
+          "anchors": [
+            "lifespan",
+            "yield"
+          ]
+        },
+        {
+          "dimension": "在途请求",
+          "fact": "Spring Boot 优雅关闭允许已在处理的请求完成，并停止接受新请求。",
+          "source": "/pages/web/graceful-shutdown.adoc",
+          "anchors": [
+            "existing|in.flight|在途|现有|正在处理",
+            "new requests|新请求"
+          ]
+        },
+        {
+          "dimension": "依赖就绪",
+          "fact": "Docker Compose 的 service_healthy 条件等待依赖项的健康检查成功。",
+          "source": "content/manuals/compose/how-tos/startup-order.md",
+          "anchors": [
+            "service_healthy",
+            "healthcheck|health check|健康检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-stream",
+      "title": "Streaming research trace for support teams",
+      "question": "企业运维需要在任务执行中看到节点增量、模型消息和子图来源。用 LangGraph 与 FastAPI 文档设计状态流，解释何时使用异步请求函数。",
+      "subjects": [
+        "LangGraph",
+        "FastAPI"
+      ],
+      "dimensions": [
+        "图状态流",
+        "子图来源",
+        "接口并发"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "LangGraph 图状态流",
+          "scope": "Streaming research trace for support teams",
+          "dimensions": [
+            "图状态流"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "LangGraph streaming updates vs values full graph state after step"
+          ]
+        },
+        {
+          "objective": "LangGraph 子图来源",
+          "scope": "Streaming research trace for support teams",
+          "dimensions": [
+            "子图来源"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "LangGraph streaming subgraphs true namespace identify event subgraph"
+          ]
+        },
+        {
+          "objective": "FastAPI 接口并发",
+          "scope": "Streaming research trace for support teams",
+          "dimensions": [
+            "接口并发"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "FastAPI async def await normal def external threadpool path operation"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "图状态流",
+          "fact": "LangGraph 的 updates 模式发出各步骤的状态更新，values 模式发出完整状态。",
+          "source": "docs/docs/how-tos/streaming.md",
+          "anchors": [
+            "updates",
+            "values"
+          ]
+        },
+        {
+          "dimension": "子图来源",
+          "fact": "LangGraph 的 subgraphs 选项可包含子图事件，命名空间标识事件来源。",
+          "source": "docs/docs/how-tos/streaming.md",
+          "anchors": [
+            "subgraphs?",
+            "namespace|命名空间"
+          ]
+        },
+        {
+          "dimension": "接口并发",
+          "fact": "FastAPI 在外部线程池调用普通 def 的路径函数，异步函数可使用 await。",
+          "source": "docs/en/docs/async.md",
+          "anchors": [
+            "threadpool|thread pool|线程池",
+            "def"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conversation-contract",
+      "title": "Structured customer support assistant",
+      "question": "客服助手需要隔离会话历史并输出可校验的售后工单字段。比较 Spring AI 和 LangChain 的会话记忆、结构化输出及工具调用超出职责的边界。",
+      "subjects": [
+        "Spring AI",
+        "LangChain"
+      ],
+      "dimensions": [
+        "会话隔离",
+        "Java 输出约束",
+        "Python 输出策略"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "Spring AI 会话隔离",
+          "scope": "Structured customer support assistant",
+          "dimensions": [
+            "会话隔离"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Spring AI Chat Memory MessageWindowChatMemory conversation id window messages"
+          ]
+        },
+        {
+          "objective": "Spring AI Java 输出约束",
+          "scope": "Structured customer support assistant",
+          "dimensions": [
+            "Java 输出约束"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Spring AI BeanOutputConverter JSON Schema format instructions structured output"
+          ]
+        },
+        {
+          "objective": "LangChain Python 输出策略",
+          "scope": "Structured customer support assistant",
+          "dimensions": [
+            "Python 输出策略"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "LangChain structured output ProviderStrategy ToolStrategy native capability"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "会话隔离",
+          "fact": "Spring AI Chat Memory 可按 conversation ID 区分对话，消息窗口限制保留历史。",
+          "source": "/pages/api/chat-memory.adoc",
+          "anchors": [
+            "conversation.?id",
+            "MessageWindowChatMemory|window|窗口"
+          ]
+        },
+        {
+          "dimension": "Java 输出约束",
+          "fact": "Spring AI BeanOutputConverter 可由 Java 类型生成结构化格式说明并转换输出。",
+          "source": "/pages/api/structured-output-converter.adoc",
+          "anchors": [
+            "BeanOutputConverter",
+            "schema|format|格式"
+          ]
+        },
+        {
+          "dimension": "Python 输出策略",
+          "fact": "LangChain 区分提供商原生结构化输出 ProviderStrategy 和通过工具调用的 ToolStrategy。",
+          "source": "src/oss/langchain/structured-output.mdx",
+          "anchors": [
+            "ProviderStrategy",
+            "ToolStrategy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-boundary",
+      "title": "RAG response and credential boundaries",
+      "question": "内部 RAG API 同时面向支持专员和值班工程师。用 FastAPI 与 Redis 的公开资料说明 HTTP 权限声明、响应字段约束和缓存账号最小权限。",
+      "subjects": [
+        "FastAPI",
+        "Redis"
+      ],
+      "dimensions": [
+        "接口权限声明",
+        "响应字段约束",
+        "缓存账号权限"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "FastAPI 接口权限声明",
+          "scope": "RAG response and credential boundaries",
+          "dimensions": [
+            "接口权限声明"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "FastAPI OAuth2 scopes SecurityScopes OpenAPI required permission dependency"
+          ]
+        },
+        {
+          "objective": "FastAPI 响应字段约束",
+          "scope": "RAG response and credential boundaries",
+          "dimensions": [
+            "响应字段约束"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "FastAPI response_model output filter validated returned data field password"
+          ]
+        },
+        {
+          "objective": "Redis 缓存账号权限",
+          "scope": "RAG response and credential boundaries",
+          "dimensions": [
+            "缓存账号权限"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Redis ACL command rules key patterns ACL SETUSER permissions least privilege"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "接口权限声明",
+          "fact": "FastAPI OAuth2 scopes 可以在依赖中声明并通过 SecurityScopes 获取需要的权限。",
+          "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+          "anchors": [
+            "SecurityScopes",
+            "scope|权限"
+          ]
+        },
+        {
+          "dimension": "响应字段约束",
+          "fact": "FastAPI 可以利用 response_model 验证并过滤响应字段。",
+          "source": "docs/en/docs/tutorial/response-model.md",
+          "anchors": [
+            "response_model",
+            "filter|过滤"
+          ]
+        },
+        {
+          "dimension": "缓存账号权限",
+          "fact": "Redis ACL 可限定账号能够执行的命令，以及有权访问的键。",
+          "source": "content/operate/oss_and_stack/management/security/acl.md",
+          "anchors": [
+            "command|命令",
+            "key|键"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-handoff",
+      "title": "Secure Docker build and config handoff",
+      "question": "研发需要构建包含依赖的容器、把运行镜像交给运维并保护构建凭据。用 Docker 与 Spring Boot 文档界定构建期、产物和运行期配置。",
+      "subjects": [
+        "Docker",
+        "Spring Boot"
+      ],
+      "dimensions": [
+        "构建产物交付",
+        "构建凭据",
+        "运行配置"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "Docker 构建产物交付",
+          "scope": "Secure Docker build and config handoff",
+          "dimensions": [
+            "构建产物交付"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Docker multi stage build multiple FROM copy from builder artifacts final image"
+          ]
+        },
+        {
+          "objective": "Docker 构建凭据",
+          "scope": "Secure Docker build and config handoff",
+          "dimensions": [
+            "构建凭据"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Docker build secrets secret mount not persist ARG ENV image"
+          ]
+        },
+        {
+          "objective": "Spring Boot 运行配置",
+          "scope": "Secure Docker build and config handoff",
+          "dimensions": [
+            "运行配置"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "Spring Boot externalized configuration properties environment variables command line precedence"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "构建产物交付",
+          "fact": "Docker 多阶段构建使用多个 FROM，通过 COPY --from 只把所需产物带入后续阶段。",
+          "source": "content/manuals/build/building/multi-stage.md",
+          "anchors": [
+            "FROM",
+            "COPY\\s+--from"
+          ]
+        },
+        {
+          "dimension": "构建凭据",
+          "fact": "Docker 建议使用构建 secret mount 传递凭据，常规 build argument 或 ENV 可能留在镜像。",
+          "source": "content/manuals/build/building/secrets.md",
+          "anchors": [
+            "secret mount|--mount=type=secret|密钥挂载",
+            "environment variable|build argument|persist|持久"
+          ]
+        },
+        {
+          "dimension": "运行配置",
+          "fact": "Spring Boot 可从配置文件、环境变量或命令行读取外部配置并按规定优先顺序覆盖。",
+          "source": "/pages/features/external-config.adoc",
+          "anchors": [
+            "environment variable|环境变量",
+            "propertysource|order|override|优先|覆盖"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fanout-result",
+      "title": "Recoverable parallel agent state",
+      "question": "技术调研平台需要按问题动态派发多个 Worker，合并它们的状态并在进程重启后核对外部写入。依据 LangGraph 官方文档描述路由、归并和副作用的更改边界。",
+      "subjects": [
+        "LangGraph"
+      ],
+      "dimensions": [
+        "动态分派",
+        "状态归并",
+        "副作用恢复"
+      ],
+      "fixed_plan": [
+        {
+          "objective": "LangGraph 动态分派",
+          "scope": "Recoverable parallel agent state",
+          "dimensions": [
+            "动态分派"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "LangGraph Graph API Send dynamic map reduce conditional edge node state"
+          ]
+        },
+        {
+          "objective": "LangGraph 状态归并",
+          "scope": "Recoverable parallel agent state",
+          "dimensions": [
+            "状态归并"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "LangGraph Graph API reducer Annotated merge accumulated messages update parallel state"
+          ]
+        },
+        {
+          "objective": "LangGraph 副作用恢复",
+          "scope": "Recoverable parallel agent state",
+          "dimensions": [
+            "副作用恢复"
+          ],
+          "constraints": [
+            "保留适用版本和证据中的条件。"
+          ],
+          "queries": [
+            "LangGraph durable execution side effects deterministic idempotent tasks replay checkpoint"
+          ]
+        }
+      ],
+      "reference_facts": [
+        {
+          "dimension": "动态分派",
+          "fact": "LangGraph 的 Send 支持动态向图节点发送特定状态，用于并行分派。",
+          "source": "docs/docs/how-tos/graph-api.md",
+          "anchors": [
+            "\\bSend\\b",
+            "state|node|map.reduce|节点|状态"
+          ]
+        },
+        {
+          "dimension": "状态归并",
+          "fact": "LangGraph reducer 定义状态键的新更新如何与已有值合并。",
+          "source": "docs/docs/how-tos/graph-api.md",
+          "anchors": [
+            "reducer|归并",
+            "update|state|更新|状态"
+          ]
+        },
+        {
+          "dimension": "副作用恢复",
+          "fact": "LangGraph 持久执行建议把副作用与非确定性操作放在 task 内，并保持幂等。",
+          "source": "docs/docs/concepts/durable_execution.md",
+          "anchors": [
+            "idempotent|幂等",
+            "side effect|副作用",
+            "task|任务"
+          ]
+        }
+      ]
+    }
+  ]
+}

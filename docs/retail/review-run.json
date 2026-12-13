@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "trace": [
+    "retail_supervisor",
+    "retail_plan:local_model",
+    "retail_dispatch:6",
+    "retail_reconcile",
+    "retail_report"
+  ],
+  "usage": {
+    "known_calls": 1,
+    "unknown_calls": 0,
+    "input_tokens": 207,
+    "output_tokens": 14,
+    "estimated_usd_upper": null
+  },
+  "model_calls": 1,
+  "created_at": "2026-12-13T02:53:22.589713+00:00",
+  "updated_at": "2026-12-13T02:53:52.369458+00:00",
+  "profile": "qwen3:4b-instruct-2507-q4_K_M",
+  "quality": "full",
+  "skill": "retail-review",
+  "sections": [
+    "sales",
+    "products",
+    "regions",
+    "customers",
+    "returns",
+    "diagnosis"
+  ]
+}

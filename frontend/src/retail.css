@@ -1,0 +1,39 @@
+.retail-area{max-width:1120px;margin:32px auto;padding:0 16px;color:#172727}
+.retail-heading{display:flex;gap:16px;align-items:center;margin:0 0 26px}
+.retail-heading h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.retail-heading p,.retail-result>p,.retail-chart p,.retail-contributions p{font-size:13px;color:#526864;margin:6px 0 12px}
+.retail-form,.retail-chart,.retail-kpis>div{border:1px solid #dce7e2;border-radius:14px;background:#fff;padding:18px}
+.retail-form{display:grid;gap:14px;margin-bottom:18px}
+.retail-fields,.retail-examples{display:flex;gap:12px;flex-wrap:wrap}
+.retail-fields label{font-size:12px;color:#526864;display:grid;gap:5px}
+.retail-form input:not([type=checkbox]),.retail-form select{border:1px solid #d5e1da;border-radius:8px;padding:8px;max-width:180px}
+.retail-form .retail-ask{display:flex;align-items:center;gap:8px}
+.retail-form .retail-ask input{flex:1;max-width:none}
+.retail-examples button{padding:6px 10px;border:1px solid #dae4e0;border-radius:8px;text-align:left}
+.retail-examples button[aria-pressed=true]{background:#dfefe5;color:#135330}
+.retail-primary{justify-self:start;border-radius:8px;background:#214d3c;color:#fff;padding:9px 18px;font-weight:650}
+.retail-kpis,.retail-panels{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));margin:12px 0}
+.retail-kpis dt{color:#526864;font-size:13px}
+.retail-kpis dd{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:8px}
+.retail-delta{font-variant-numeric:tabular-nums}
+.retail-chart h3,.retail-contributions h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.retail-bar{display:grid;grid-template-columns:minmax(4rem,8rem) 1fr auto;align-items:center;gap:8px;font-size:12px;margin:7px 0}
+.retail-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.retail-bar>div{height:7px;background:#edf3ef;border-radius:6px;overflow:hidden}
+.retail-bar i{display:block;height:100%;background:#319477;border-radius:6px}
+.retail-bar i.negative{background:#bd6653}
+.retail-bar strong{font-weight:600;font-variant-numeric:tabular-nums}
+.retail-contributions{grid-column:1/-1}
+.retail-definition{padding:12px 0;border-top:1px solid #e7eee9}
+.retail-definition dt{font-weight:650}.retail-definition dd{font-size:14px;color:#526864}
+.retail-error{color:#9a3b2d}
+
+.retail-kpis>div{border-left:3px solid #71b5a0;min-width:0}
+.retail-delta strong{color:#214d3c}
+.retail-contributions{background:#f6faf8;border:1px solid #dce7e2;border-radius:14px;padding:16px}
+.retail-contributions .retail-panels{margin-bottom:0}
+.retail-result a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:460px){
+  .retail-bar{grid-template-columns:minmax(0,1fr) auto}
+  .retail-bar>div{grid-column:1/-1;grid-row:2}
+}
